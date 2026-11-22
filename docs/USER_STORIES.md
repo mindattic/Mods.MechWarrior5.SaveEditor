@@ -171,3 +171,14 @@ _Nothing recorded yet._
 | M5SE-T148 | 2026-11-20 | fix | closed | Third bughunt sweep: exhaustive search across the repo, fix every confirmed bug | bughunt; build 0 warnings |
 | M5SE-T149 | 2026-11-20 | fix | closed | NexusMods quarantine (ticket 278393): the release zip ships createdump.exe (the .NET crash-dump tool, a known LSASS-dumping LOLBin and a second exe) and three WebView2Loader.dll browser loaders the editor never uses; package.ps1 now leaves both out | package.ps1 rebuild: 1 exe, no runtimes/ |
 | M5SE-T150 | 2026-11-20 | chore | closed | Version 7.0.0: the third bughunt sweep's fixes (M5SE-T148) and a release package with one exe and no createdump.exe/WebView2 (M5SE-T149), released on GitHub only while NexusMods ticket 278393 is open | v7.0.0 |
+| M5SE-T151 | 2026-11-22 | feature | open | Clans mech pictures: read icon textures straight from the Clans IoStore when blocks are stored uncompressed | — |
+| M5SE-T152 | 2026-11-22 | feature | open | Decompress compressed IoStore blocks with an Oodle DLL the player already has (auto-found locally or picked in Settings; never downloaded or bundled) | — |
+| M5SE-T153 | 2026-11-22 | feature | open | Fall back to Mercenaries art when Clans icons cannot be read; wire both sources into the mech picture lookup | — |
+| M5SE-T154 | 2026-11-22 | feature | open | Inventory every feature of JJ MW5 Merc Save Editor v1.21.0 from the local copy and list gaps versus ours in docs/ | — |
+| M5SE-T155 | 2026-11-22 | feature | open | Make the editor stay current by reading installed mods dynamically (items, mechs, ranges) instead of hardcoded lists | — |
+| M5SE-T156 | 2026-11-22 | feature | open | Implement the first half of the listed feature gaps, each checked against the gap list | — |
+| M5SE-T157 | 2026-11-22 | feature | open | Implement the remaining listed feature gaps and mark the gap list done | — |
+| M5SE-T158 | 2026-11-22 | feature | open | Read installed Clans mods (IoStore/Oodle, unversioned properties) for items, mechs and value ranges | — |
+| M5SE-T159 | 2026-11-22 | feature | open | Add the mod compatibility report to the Clans tab, matching Mercenaries | — |
+| M5SE-T160 | 2026-11-22 | feature | open | Add add-on pack support for Clans, matching Mercenaries | — |
+| M5SE-T161 | 2026-11-22 | docs | closed | 2026-11-22 morning | — |
