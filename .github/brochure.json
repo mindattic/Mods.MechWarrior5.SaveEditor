@@ -1,0 +1,80 @@
+{
+  "$schema": "https://raw.githubusercontent.com/mindattic/MindAttic.Agency/main/shared/brochure/brochure.schema.json",
+  "name": "MW5 Save Editor",
+  "kind": "app",
+  "tagline": "One safe save editor for MechWarrior 5: Mercenaries and Clans.",
+  "summary": "MW5 Save Editor edits MechWarrior 5: Mercenaries and MechWarrior 5: Clans saves through one interface styled after the games' own HUDs, on top of a lossless save engine that never overwrites your original saves.",
+  "pitchTitle": "Your campaign, your rules, your saves intact",
+  "pitch": [
+    "Sometimes a campaign needs a nudge: a 'Mech you never found for sale, a pilot who deserves better skills, the C-Bills a bad contract cost you. MW5 Save Editor gives you that control in both MechWarrior 5 games, from one window with a **MERCENARIES** tab and a **CLANS** tab.",
+    "It starts from safety. Every save is parsed and re-serialized before editing, and if the result is not byte-for-byte identical the editor refuses to touch it. Saving an original game save writes a new save beside it and adds it to the game's load menu under the name you type. The original is never changed.",
+    "It follows your mods. For Mercenaries, every enabled mod in the Mods folder and Steam Workshop is read from its own files in the game's load order, so modded weapons, traits, 'Mechs and skill caps show up with no editor update. Opening a save lists everything that differs from vanilla and the mod behind each item.",
+    "It is a standalone Windows program, not a mod the game loads: extract the zip, run `MW5SaveEditor.exe`, and it never connects to the internet."
+  ],
+  "audience": [
+    { "title": "MechWarrior 5: Mercenaries players", "text": "Add any variant through DLC 9 with factory loadouts, refit in a hardpoint-aware Mech Lab, and tune your company, pilots and factions." },
+    { "title": "MechWarrior 5: Clans players", "text": "Set Kerenskies, Merits and Honor, repair and duplicate 'Mechs, and choose each Star pilot's skills, which Clans otherwise doesn't let you pick." },
+    { "title": "Heavily modded campaigns", "text": "The editor reads your mods' own data and warns before saving anything the game can't load." },
+    { "title": "Players who care about their saves", "text": "Lossless or nothing: originals stay identical, editor saves keep a `.bak`, and every write goes through a temp file." }
+  ],
+  "features": [
+    { "title": "One window, two games", "text": "Title-bar tabs switch between the Mercenaries and Clans editors, each keeping its own open save. Opening a `.sav` picks the right game itself." },
+    { "title": "Saves by name, not GUID", "text": "Saves are listed by their in-game names, dates and money, read from each game's own save index." },
+    { "title": "Every 'Mech, real loadouts", "text": "Mercenaries requisition covers every variant through DLC 9: Ashes & Ascension, filterable by class, hero and DLC, with factory loadouts and paint." },
+    { "title": "Hardpoint-aware Mech Lab", "text": "Refit weapons, equipment and armor within the 'Mech's hardpoints, and export or import `.mw5loadout` files." },
+    { "title": "Company, pilots and factions", "text": "C-Bills, reputation, campaign date, Cantina career paths, Arena fame, hiring and pilot skills, and faction standing from -100 to +100." },
+    { "title": "Clans resources and pilots", "text": "Kerenskies, Merits, Honor, salvage, crew and per-chassis MXP, plus any of the game's 37 pilot skills at ranks 1 to 5." },
+    { "title": "Batch everything", "text": "A checkbox on every row, Shift+click ranges and Select all. A search or filter unticks what it hides, so a batch never touches rows you can't see." },
+    { "title": "Mod support and a compatibility report", "text": "Mercenaries mods are read from their own files, add-on packs correct a mod's data, and each save lists what differs from vanilla and why." },
+    { "title": "Offline, in six languages", "text": "No network access at all. 'Mech pictures come from your own game install. English, Deutsch, Español, Français, 日本語 and Русский." }
+  ],
+  "stepsTitle": "From download to edited campaign",
+  "steps": [
+    { "title": "Download", "text": "Get `MechWarrior5.SaveEditor-<version>.zip` from either NexusMods page or the GitHub release. Windows 10 or 11, 64-bit; the .NET runtime is included." },
+    { "title": "Run it", "text": "Extract the zip anywhere and run `MW5SaveEditor.exe`. No installer, no Vortex." },
+    { "title": "Pick your save", "text": "Choose the game tab and the save by its in-game name. The compatibility report says what your mods add." },
+    { "title": "Edit and save as new", "text": "Make your changes and save. A new save appears in the game's load menu, and the original is untouched." }
+  ],
+  "quickstart": {
+    "title": "Build it from source",
+    "text": "Requires the .NET 10 SDK on Windows.",
+    "lang": "powershell",
+    "code": "git clone https://github.com/mindattic/Mods.MechWarrior5.SaveEditor.git\ncd Mods.MechWarrior5.SaveEditor\ndotnet build MechWarrior5.SaveEditor.sln -c Release\ndotnet run --project src/MechWarrior5.SaveEditor.App"
+  },
+  "screenshots": [
+    { "src": "assets/mercs-03-mechs-requisition.png", "caption": "Mercenaries Mech Logistics: tick variants in requisition and add them to cold storage", "alt": "The Mercenaries Mechs page with the company hangar on the left and four Adder variants ticked in the requisition list" },
+    { "src": "assets/nexus/06-two-themes-mercs-amber-clans-ice.png", "caption": "Two themes: Mercs amber and Clans ice", "alt": "One editor page split down the middle, amber Mercenaries theme on the left and ice-blue Clans theme on the right" },
+    { "src": "assets/mercs-06-mechlab-weapons.png", "caption": "The Mech Lab: hardpoint-aware weapon refits", "alt": "The Mech Lab on its Weapons tab" },
+    { "src": "assets/mercs-02-company.png", "caption": "Company: C-Bills, reputation, date, career paths and Arena fame", "alt": "The Mercenaries Company page" },
+    { "src": "assets/mercs-09-pilots.png", "caption": "Pilots: hire, skills, traits, portrait and XP", "alt": "The Mercenaries Pilots page" },
+    { "src": "assets/clans-02-resources.png", "caption": "Clans resources: Kerenskies, Merits, Honor, salvage, crew and MXP", "alt": "The Clans Resources page" },
+    { "src": "assets/clans-04-mechs-damaged-selected.png", "caption": "Clans 'Mechs: repair, duplicate and rename in batches", "alt": "The Clans Mechs page with damaged 'Mechs ticked" },
+    { "src": "assets/mercs-01-campaigns.png", "caption": "Saves listed by in-game name, date and money", "alt": "The Mercenaries start page listing campaign saves" },
+    { "src": "assets/mercs-11-settings-addons.png", "caption": "Settings: add-on packs for installed mods", "alt": "The Mercenaries Settings page showing add-on pack status" }
+  ],
+  "stack": ["C#", ".NET 10", "WPF", "MVVM", "Unreal save formats", "NUnit"],
+  "ecosystem": {
+    "title": "Built on the MindAttic desktop toolkit",
+    "text": "Every page, dialog and the Mech Lab share one chamfered, HUD-styled frame built on MindAttic.Components, the family's WPF control library. The lossless Unreal save engine, covering UE 4.26 tagged properties for Mercenaries and UE 5.4 compressed archives for Clans, lives in the repo's own `shared/` projects.",
+    "related": [
+      { "name": "MindAttic.Components", "text": "The WPF controls behind the HUD look" },
+      { "name": "Mods.Cyberpunk2077.ShootDodge", "text": "Max Payne 2's Shootdodge for Cyberpunk 2077" },
+      { "name": "Mods.GTFO.EZ", "text": "Easy-mode co-op for GTFO" }
+    ]
+  },
+  "status": {
+    "stage": "Released",
+    "headline": "7.0.0 on GitHub; 6.0.0 on both NexusMods pages",
+    "text": [
+      "The editor covers both games across seven releases and three full bug sweeps. 7.0.0 is on GitHub now, and goes to both NexusMods pages once NexusMods' quarantine review clears.",
+      "After that it changes only for real bugs or a new game patch."
+    ],
+    "milestone": "7.0.0 live on both NexusMods pages, out of quarantine, with editor-written saves confirmed loading in Mercenaries and in Clans."
+  },
+  "callToAction": "Take command of your campaign",
+  "links": [
+    { "label": "NexusMods: MechWarrior 5: Mercenaries", "url": "https://www.nexusmods.com/mechwarrior5mercenaries/mods/1677" },
+    { "label": "NexusMods: MechWarrior 5: Clans", "url": "https://www.nexusmods.com/mechwarrior5clans/mods/70" },
+    { "label": "Latest GitHub release", "url": "https://github.com/mindattic/Mods.MechWarrior5.SaveEditor/releases/latest" }
+  ]
+}
