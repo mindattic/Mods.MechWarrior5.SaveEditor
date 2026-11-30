@@ -189,7 +189,7 @@ _Nothing recorded yet._
 | M5SE-T166 | 2026-11-27 | feature | open | Get 7.0.0 out of the NexusMods quarantine review and onto both pages as the main file | — |
 | M5SE-T167 | 2026-11-27 | feature | open | Answer NexusMods quarantine ticket 278393 with the 7.0.0 one-exe package so the pages can serve the editor | — |
 | M5SE-T168 | 2026-11-27 | feature | open | Upload 7.0.0 to the Mercenaries and Clans pages and confirm each serves the GitHub release's bytes | — |
-| M5SE-T169 | 2026-11-27 | feature | open | Prove in each game that saves written by the editor load and play | — |
+| M5SE-T169 | 2026-11-27 | feature | open | Saves written by the editor load and play in each game with their edits intact | — |
 | M5SE-T170 | 2026-11-27 | feature | open | Clans saves edited by the editor (mission autosave clones, removed or duplicated mechs, Pilots page edits) load in game | — |
 | M5SE-T171 | 2026-11-27 | feature | open | Mercenaries saves edited by the editor load in game with their edits intact | — |
 | M5SE-T172 | 2026-11-27 | docs | open | Refresh dist/NexusMods-quarantine-letter for 7.0.0 (one exe, no createdump.exe or WebView2 loaders, the zip's SHA-256) and post it on NexusMods ticket 278393 for the owner to send | — |
@@ -197,7 +197,7 @@ _Nothing recorded yet._
 | M5SE-T174 | 2026-11-27 | chore | open | Check both NexusMods pages: main file is 7.0.0 with the GitHub zip's SHA-256, description re-pasted from docs/nexus/description.bbcode, GitHub mirror link set; fix any drift | — |
 | M5SE-T175 | 2026-11-27 | chore | open | Load a Clans save with Pilots page edits (unspent pilot XP, added skills at rank 5, a removed skill) in game and file a fix ticket for any problem | — |
 | M5SE-T176 | 2026-11-27 | chore | open | Load an editor-written Mercenaries save (added 'Mech from cold storage, Mech Lab refit, hired pilot, C-Bills and date edits) in game and file a fix ticket for any problem | — |
-| M5SE-T177 | 2026-11-27 | feature | open | Clans gets the same mod support as Mercenaries (owner 2026-11-17): mod stat reading and add-on packs | — |
+| M5SE-T177 | 2026-11-27 | feature | open | The editor reads installed Clans mods' items, 'Mechs and value ranges, and add-on packs correct or extend one mod's values, as it already does for Mercenaries | — |
 | M5SE-T178 | 2026-11-29 | feature | closed | Replace the README-rendered GitHub Page with a marketing brochure (.github/brochure.json, shared Agency generator, MAT-T356) | bbd3d85 |
 | M5SE-T179 | 2026-11-29 | chore | closed | README.md becomes the standard short pointer to the repo's MindAttic docs wiki page; its full content moves to docs/overview.md, the wiki front page (MAT-T355) | — |
 | M5SE-T180 | 2026-11-30 | feature | closed | Lossless save engine for both games: originals never overwritten, every write read back and swapped in, saves picked by their in-game names | built: shared/src/MechWarrior5.Shared, M5SE-T13, 2.0.0 safety |
@@ -226,8 +226,9 @@ _Nothing recorded yet._
 | M5SE-T203 | 2026-11-30 | feature | closed | One-exe zip, identical on GitHub and both NexusMods pages, with changelog, publish workflow and local install | built: tools/package.ps1, .github/workflows/publish.yml |
 | M5SE-T204 | 2026-11-30 | feature | closed | Self-contained folder with one exe, one Nexus description with the changelog, hash guard and local install | built: tools/package.ps1 |
 | M5SE-T205 | 2026-11-30 | feature | closed | Seven whole-number releases on GitHub; 6.0.0 on both NexusMods pages | built: tags v1.0.0..v7.0.0, b2da639, e2e9136 |
-| M5SE-T206 | 2026-11-30 | feature | open | Clans gets the same mod support as Mercenaries (owner 2026-11-17): installed Clans mods read from their own files, Clans add-on packs, released as 8.0.0 on both NexusMods pages | — |
+| M5SE-T206 | 2026-11-30 | feature | open | Clans players with mods installed see and edit their modded items, 'Mechs and values, and modded saves load in game (owner 2026-11-17) | — |
 | M5SE-T207 | 2026-11-30 | chore | open | Docs current, 8.0.0 published byte for byte on GitHub and both NexusMods pages, and the owner signs off on a modded Clans save in game | — |
 | M5SE-T208 | 2026-11-30 | docs | open | As a player reading the docs, I learn that Clans mods are read and how Clans add-on packs work: overview, user guide, ADDONS.md, the Nexus description and its changelog no longer list Clans mod stats as a limit | — |
 | M5SE-T209 | 2026-11-30 | chore | open | As a player, I download 8.0.0 from either NexusMods page or GitHub: one zip, byte for byte the same, recorded in .publish-state.json | — |
 | M5SE-T210 | 2026-11-30 | chore | open | Owner hands-on: an editor-written Clans save that uses a modded item loads in game with its edits intact | — |
+| M5SE-T211 | 2026-11-30 | chore | open | The editor installs and starts from the standard MindAttic apps location through the shared run menu, and the old install is gone | — |

@@ -10,6 +10,8 @@ status: living
 > in the tree. `docs/RELEASE.md` says which part of this the current milestone delivers.
 
 ## 1. Product definition
+In `docs/ECOSYSTEM.md` (the workspace's source), this repo is a product in the Mods family: a standalone save editor shipped on NexusMods that also installs to the standard MindAttic apps location.
+
 MW5 Save Editor is one standalone Windows program that safely edits MechWarrior 5: Mercenaries and MechWarrior 5:
 Clans saves through one interface styled after the games' own HUDs. It is for players who download it from either
 NexusMods page (Mercenaries mod 1677, Clans mod 70) or GitHub. The finished product edits everything a player would
@@ -138,7 +140,7 @@ Status is **built** (closed ticket, with evidence) or **MS-n**: the milestone in
 - **T6.2.1 Publish 7.0.0 to Nexus** — M5SE-T173 — MS-31
 - **T6.2.2 Verify both Nexus pages** — M5SE-T174 — MS-31
 
-### E7. In-game verification — M5SE-T169 — MS-31
+#### F6.9 Runs from the standard install — M5SE-T211 — MS-31 — M5SE-T169 — MS-31
 #### F7.1 Clans saves in game — M5SE-T170 — MS-31
 - **T7.1.1 Check edited mission saves in game** — M5SE-T77 — MS-31
 - **T7.1.2 Clans Pilots edits in game** — M5SE-T175 — MS-31
@@ -146,8 +148,8 @@ Status is **built** (closed ticket, with evidence) or **MS-n**: the milestone in
 - **T7.2.1 Mercenaries edited save in game** — M5SE-T176 — MS-31
   Acceptance: Given an editor-written Mercenaries save, when it is loaded in game, then every edit is intact.
 
-### E8. Clans mod parity — M5SE-T206 — MS-146
-#### F8.1 Clans mod parity — M5SE-T177 — MS-146
+### E8. Clans plays modded — M5SE-T206 — MS-146
+#### F8.1 Clans mod reading and add-on packs — M5SE-T177 — MS-146 (requires M5SE-T174: 8.0.0 work starts once 7.0.0 is verified on both pages)
 - **S8.1.1 Clans mod reader** — M5SE-T158 — MS-146
   As a Clans player with mods installed, I want the mods' items, 'Mechs and value ranges in the pickers and limits,
   so that the editor follows my Clans mods as it follows Mercenaries mods.
@@ -169,10 +171,11 @@ Status is **built** (closed ticket, with evidence) or **MS-n**: the milestone in
 - Every UI string in six languages; UI checked by an off-screen render on a copy of a real save (BIBLE §8).
 
 ## 6. Interfaces and dependencies
+- **Platform (per `docs/ECOSYSTEM.md`):** shipping: the shared run menu for the owner's install (M5SE-T211) and the GitHub-to-NexusMods publish flow for players; the plan: MindAttic.Tickets. No shared mod kit applies: it is the only MechWarrior 5 repo.
 - **Uses:** MindAttic.Components.Wpf (nuget.org) for controls; the installed games' pak/IoStore files and enabled
   mods; a player-supplied Oodle DLL; NexusMods upload API (`.github/workflows/publish.yml`, `NEXUSMODS_API_KEY`).
 - **Used by:** nothing in the workspace; `shared/` can be split back out if a second MechWarrior tool needs it.
-- **Deploy on R:** M5SE-T163 and M5SE-T164 sit in MindAttic.Agency's cross-repo deploy epic (MAT-T256), not here.
+- **Standard install:** M5SE-T163 and M5SE-T164 sit here under M5SE-T211 (E6), related to MindAttic.Agency's deploy rollout MAT-T318.
 
 ## 7. Release sequence
 1. **MS-31 — 7.0.0 on NexusMods** (active, `docs/RELEASE.md`): E6, E7. 7.0.0 out of quarantine on both pages and
@@ -185,3 +188,4 @@ Status is **built** (closed ticket, with evidence) or **MS-n**: the milestone in
 | Date | Change to scope | Ticket |
 |---|---|---|
 | 2026-11-30 | Specification written from overview, BIBLE, RELEASE, the commit log and the ticket history. Clans mod parity (M5SE-T177, owner 2026-11-17) moved out of the 7.0.0 epic into its own 8.0.0 milestone, so the Nexus release no longer waits on a large new subsystem. | MAT-T387 |
+| 2026-11-30 | MAT-T462 source-to-sea pass: 3 renamed (M5SE-T169, T206, T177), feature M5SE-T211 added for the standard install (M5SE-T163/T164 moved under it), 0 buckets dissolved, 1 requires added (M5SE-T177 after M5SE-T174), 0 platform re-points | MAT-T474 |
