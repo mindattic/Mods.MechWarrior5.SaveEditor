@@ -38,20 +38,22 @@ Clans saves through one HUD-styled interface, for players who download it from N
 
 Outside this tree: M5SE-T163 and M5SE-T164 (deploy to R:\MindAttic\Apps, then remove the C:\Apps copy) stay under the cross-repo epic MAT-T256, Unify app deploys on R:.
 
+**After this milestone** (`docs/SPEC.md` §7): MS-146 "8.0.0: Clans mod parity", epic M5SE-T206 (700) with
+M5SE-T177 Clans mod parity (790: M5SE-T158 Clans mod reader, then M5SE-T160 Clans add-on packs) and M5SE-T207 8.0.0
+polish and release (780). It is the finished product.
+
+The whole product, built and unbuilt, is in `docs/SPEC.md`; its permanent rejections are in its §2.2.
+
 ## 5. Out of scope (not before this milestone)
 A new request that lands here is filed `proposed`, never approved automatically.
-- Clans mod stat reading (items, 'Mechs and ranges from IoStore unversioned data) and Clans add-on packs — Clans
-  mods are already recognised and traced in the compatibility report; reading their stats is a large new
-  subsystem, documented as a limit in the README.
-- The rest of the "parity with JJ's editor" list: chain fire, the quest log and moving 'Mechs in or out of the
-  active bay — their save layouts can't be verified without a sample, and the game does them itself (M5SE-T121
-  notes). Changing chassis / borrowing hardpoints was skipped by design.
-- Pilot Overhaul skill-cap support — dropped by the owner on 2026-11-10 (M5SE-T111).
-- Research spikes with no user-facing bug behind them (pak non-encoded index entries, Clans SaveDate timezone,
-  a Clans Save As).
-- Open-ended bughunt sweeps — three were done (M5SE-T141/T142, T147, T148); real bugs are filed one by one.
-- Reading Clans art straight from uncompressed IoStore blocks — superseded by the Oodle-DLL route.
+- Clans mod stat reading and Clans add-on packs — wanted (owner, 2026-11-17) and scheduled as the next milestone,
+  MS-146 (8.0.0), not part of 7.0.0: reading Clans' unversioned IoStore data is a large new subsystem and the 7.0.0
+  release must not wait on it.
 - Removing the archived Mods.MechWarrior5.Shared rows from the ticket DB — rows are never deleted.
+
+Never in the product (moved to `docs/SPEC.md` §2.2): chain fire, the quest log and active-bay moves; changing chassis;
+Pilot Overhaul-specific skill-cap code; reading Clans art from uncompressed IoStore blocks; research spikes and
+open-ended bughunt sweeps.
 
 ## 6. Current verified state
 - 7.0.0 released on GitHub (e2e9136, tag v7.0.0): one-exe package (83f47ad), third bughunt sweep (478d486).
@@ -65,3 +67,6 @@ A new request that lands here is filed `proposed`, never approved automatically.
 ## 7. Decision record
 - 2026-11-27 — charter drafted from README/AGENTS/docs/tickets; Legion vote: Approve, 9/9 voters, plurality quorum reached, consensus 1.0; no dissent.
 - Triage: 24 open (excluding this triage job, M5SE-T165) → done 7 (M5SE-T10, T131, T152, T153, T155, T156, T159; containers T119, T121, T122 rolled up), duplicate 0, wont-do 11 (M5SE-T91, T111, T143, T144, T145, T151, T154, T157, T158, T160, T162), kept 1 (M5SE-T77), left in the MAT-T256 tree 2 (M5SE-T163, T164); 5 new tasks (M5SE-T172..T176).
+- 2026-11-30 — MAT-T360 consolidation: 17 open → done 0, superseded 0, wont-do 0, kept 17; spec: built 41, active 6,
+  next milestones 5 stories (MS-146). Clans mod parity (M5SE-T177) moved from the 7.0.0 epic to its own epic
+  M5SE-T206 in MS-146, so this charter and the reopened tickets now agree (MAT-T387).

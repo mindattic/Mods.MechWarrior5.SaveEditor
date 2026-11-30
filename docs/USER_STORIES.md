@@ -178,9 +178,9 @@ _Nothing recorded yet._
 | M5SE-T155 | 2026-11-22 | feature | closed | Make the editor stay current by reading installed mods dynamically (items, mechs, ranges) instead of hardcoded lists | already done: ef281e3, 811b7c6 |
 | M5SE-T156 | 2026-11-22 | feature | closed | Implement the first half of the listed feature gaps, each checked against the gap list | already done: 410508b, 9cf07b2, 53e8d2e, c799d13 |
 | M5SE-T157 | 2026-11-22 | feature | wont-do | Implement the remaining listed feature gaps and mark the gap list done | portfolio reset: remaining JJ gaps (chain fire, quest log, bay moves) unverifiable, out of scope |
-| M5SE-T158 | 2026-11-22 | feature | wont-do | Read installed Clans mods (IoStore/Oodle, unversioned properties) for items, mechs and value ranges | portfolio reset: Clans mod stat reading is outside the 7.0.0 Nexus milestone |
+| M5SE-T158 | 2026-11-22 | feature | open | As a Clans player with mods installed, I see the mods' items, 'Mechs and value ranges in the editor's pickers and limits, read from their IoStore files (Oodle, unversioned properties) like Mercenaries mods | portfolio reset: Clans mod stat reading is outside the 7.0.0 Nexus milestone |
 | M5SE-T159 | 2026-11-22 | feature | closed | Add the mod compatibility report to the Clans tab, matching Mercenaries | already done: 60bff8e |
-| M5SE-T160 | 2026-11-22 | feature | wont-do | Add add-on pack support for Clans, matching Mercenaries | portfolio reset: Clans add-on packs outside the 7.0.0 Nexus milestone |
+| M5SE-T160 | 2026-11-22 | feature | open | As a Clans player I can drop an add-on pack in Addons to correct or extend one Clans mod's values, active only while that mod is installed, enabled and a listed version, as for Mercenaries | portfolio reset: Clans add-on packs outside the 7.0.0 Nexus milestone |
 | M5SE-T161 | 2026-11-22 | docs | closed | 2026-11-22 morning | — |
 | M5SE-T162 | 2026-11-24 | fix | wont-do | Hunt the whole repo for real bugs with no time limit and fix every confirmed one | portfolio reset: open-ended bughunt sweep; three already done |
 | M5SE-T163 | 2026-11-26 | feature | open | Mods.MechWarrior5.SaveEditor: add .agent\publish.json (kind dotnet, project src\MechWarrior5.SaveEditor.App) so Get-Plan no longer skips it for its nexus.json, move run.ps1 (installs to C:\Apps\Mods.MechWarrior5.SaveEditor) onto the shared run menu, run Redeploy, and confirm the editor starts from R:\MindAttic\Apps\Mods.MechWarrior5.SaveEditor\{Debug,Release}; the Nexus release flow stays untouched. Outcome: both builds launch | — |
@@ -197,3 +197,37 @@ _Nothing recorded yet._
 | M5SE-T174 | 2026-11-27 | chore | open | Check both NexusMods pages: main file is 7.0.0 with the GitHub zip's SHA-256, description re-pasted from docs/nexus/description.bbcode, GitHub mirror link set; fix any drift | — |
 | M5SE-T175 | 2026-11-27 | chore | open | Load a Clans save with Pilots page edits (unspent pilot XP, added skills at rank 5, a removed skill) in game and file a fix ticket for any problem | — |
 | M5SE-T176 | 2026-11-27 | chore | open | Load an editor-written Mercenaries save (added 'Mech from cold storage, Mech Lab refit, hired pilot, C-Bills and date edits) in game and file a fix ticket for any problem | — |
+| M5SE-T177 | 2026-11-27 | feature | open | Clans gets the same mod support as Mercenaries (owner 2026-11-17): mod stat reading and add-on packs | — |
+| M5SE-T178 | 2026-11-29 | feature | closed | Replace the README-rendered GitHub Page with a marketing brochure (.github/brochure.json, shared Agency generator, MAT-T356) | bbd3d85 |
+| M5SE-T179 | 2026-11-29 | chore | closed | README.md becomes the standard short pointer to the repo's MindAttic docs wiki page; its full content moves to docs/overview.md, the wiki front page (MAT-T355) | — |
+| M5SE-T180 | 2026-11-30 | feature | closed | Lossless save engine for both games: originals never overwritten, every write read back and swapped in, saves picked by their in-game names | built: shared/src/MechWarrior5.Shared, M5SE-T13, 2.0.0 safety |
+| M5SE-T181 | 2026-11-30 | feature | closed | Mercenaries (UE 4.26) and Clans (UE 5.4, !GZIP) saves parse and re-serialise byte for byte; edits are lossless or refused | built: shared/src/MechWarrior5.Shared |
+| M5SE-T182 | 2026-11-30 | feature | closed | Every save and index file is written to a temp file, read back and swapped in, with .bak backups, so a crash or full disk never leaves a half-written file | built: 2.0.0 safety changelog; M5SE-T62, M5SE-T72 |
+| M5SE-T183 | 2026-11-30 | feature | closed | Saves are listed and titled by their in-game names, dates and money from the game index, and new saves are registered in it | built: Campaign.json / UserSaveMetaData readers |
+| M5SE-T184 | 2026-11-30 | feature | closed | One WPF program edits both games behind MERCENARIES / CLANS title-bar tabs, in a HUD look, six languages, offline | built: src/MechWarrior5.SaveEditor.App |
+| M5SE-T185 | 2026-11-30 | feature | closed | One window with linked game tabs, each keeping its own open save, styled on MindAttic.Components | built: ShellViewModel, 2.0.0 |
+| M5SE-T186 | 2026-11-30 | feature | closed | Tick rows (Shift+click ranges, Ctrl+A), act on them in one batch with one summary; hidden rows are never touched | built: 2.0.0 interface changelog |
+| M5SE-T187 | 2026-11-30 | feature | closed | As a player I tick rows and apply one action to all of them with one summary dialog of done and skipped | built: 2.0.0 interface changelog |
+| M5SE-T188 | 2026-11-30 | feature | closed | Every page, dialog and message in English, Deutsch, Espanol, Francais, Japanese and Russian | built: src/MechWarrior5.SaveEditor.App/Localization |
+| M5SE-T189 | 2026-11-30 | feature | closed | No network in the exe: pictures come from the installed games (Clans via a local Oodle DLL), Sarna.net opens only in the browser | built: 3.0.0, c862353, 6f12db7 |
+| M5SE-T190 | 2026-11-30 | feature | closed | Every Mercenaries edit: Mechs, Mech Lab, company, inventory, pilots, factions, mods and add-on packs | built: src/MechWarrior5.Mercs.SaveEditor.Core |
+| M5SE-T191 | 2026-11-30 | feature | closed | Add any variant through DLC 9, repair, reset or remove in batches; hardpoint-aware refits with loadout export and import | built: MechsView, LoadoutEditorWindow |
+| M5SE-T192 | 2026-11-30 | feature | closed | C-Bills, reputation, name, campaign date, company export and import, career paths and Arena fame | built: CompanyView |
+| M5SE-T193 | 2026-11-30 | feature | closed | Hire, release and edit pilots, bulk inventory with paired ammo, faction standing, mech traits and Cantina unlocks | built: PilotsView, InventoryView, FactionsView |
+| M5SE-T194 | 2026-11-30 | feature | closed | Every enabled mod read from its own files in load order, limits follow mods, add-on packs, compatibility report | built: 811b7c6, ef281e3 |
+| M5SE-T195 | 2026-11-30 | feature | closed | As a player opening a save I see everything that differs from vanilla and the mod behind each item, or why that mod is not active | built: 811b7c6 |
+| M5SE-T196 | 2026-11-30 | feature | closed | Every Clans edit: resources, Mechs, weapons and equipment, pilots, progress, compatibility report | built: src/MechWarrior5.Clans.SaveEditor.Core, App/Clans |
+| M5SE-T197 | 2026-11-30 | feature | closed | Resources, Mechs, Inventory, Pilots and Progress pages for Clans saves | built: Clans*View.xaml |
+| M5SE-T198 | 2026-11-30 | feature | closed | As a player I edit Kerenskies, Merits, Honor (moving the Honor track), salvage, crew and per-chassis MXP | built: ClansResourcesView |
+| M5SE-T199 | 2026-11-30 | feature | closed | As a player I repair, duplicate, rename and remove Mechs; deployed or queued Mechs are never removed | built: ClansMechsView, 2.0.0 Clans fixes |
+| M5SE-T200 | 2026-11-30 | feature | closed | As a player I edit stock, requisition any item seen in Clans campaigns, and add or remove ticked items in bulk | built: ClansInventoryView |
+| M5SE-T201 | 2026-11-30 | feature | closed | As a player I edit Honor level, campaign cycles and research; Honor levels follow the game's own ladder | built: ClansProgressView, a8fab90 |
+| M5SE-T202 | 2026-11-30 | feature | closed | As a player opening a Clans save I see every non-base asset traced to the installed Clans mod that ships it; Settings lists installed Clans mods | built: 60bff8e, M5SE-T159 |
+| M5SE-T203 | 2026-11-30 | feature | closed | One-exe zip, identical on GitHub and both NexusMods pages, with changelog, publish workflow and local install | built: tools/package.ps1, .github/workflows/publish.yml |
+| M5SE-T204 | 2026-11-30 | feature | closed | Self-contained folder with one exe, one Nexus description with the changelog, hash guard and local install | built: tools/package.ps1 |
+| M5SE-T205 | 2026-11-30 | feature | closed | Seven whole-number releases on GitHub; 6.0.0 on both NexusMods pages | built: tags v1.0.0..v7.0.0, b2da639, e2e9136 |
+| M5SE-T206 | 2026-11-30 | feature | open | Clans gets the same mod support as Mercenaries (owner 2026-11-17): installed Clans mods read from their own files, Clans add-on packs, released as 8.0.0 on both NexusMods pages | — |
+| M5SE-T207 | 2026-11-30 | chore | open | Docs current, 8.0.0 published byte for byte on GitHub and both NexusMods pages, and the owner signs off on a modded Clans save in game | — |
+| M5SE-T208 | 2026-11-30 | docs | open | As a player reading the docs, I learn that Clans mods are read and how Clans add-on packs work: overview, user guide, ADDONS.md, the Nexus description and its changelog no longer list Clans mod stats as a limit | — |
+| M5SE-T209 | 2026-11-30 | chore | open | As a player, I download 8.0.0 from either NexusMods page or GitHub: one zip, byte for byte the same, recorded in .publish-state.json | — |
+| M5SE-T210 | 2026-11-30 | chore | open | Owner hands-on: an editor-written Clans save that uses a modded item loads in game with its edits intact | — |

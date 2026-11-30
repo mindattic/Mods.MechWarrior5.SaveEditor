@@ -13,6 +13,12 @@ Player documentation is in
 [docs/USER_GUIDE.md](USER_GUIDE.md); the NexusMods listing text is in
 [docs/NEXUS_PAGE.md](NEXUS_PAGE.md).
 
+## Scope
+
+The complete product, everything built and everything still to build, is specified in [SPEC.md](SPEC.md), with what
+will never be in it. The current finish line is [RELEASE.md](RELEASE.md): 7.0.0 on both NexusMods pages, proven in
+both games. After it, 8.0.0 brings Clans the same mod support Mercenaries has, and the product is finished.
+
 ## Download
 
 Download `MechWarrior5.SaveEditor-<version>.zip`. The same file is in every place:
