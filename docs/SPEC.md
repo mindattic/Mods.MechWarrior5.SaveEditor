@@ -188,4 +188,4 @@ Status is **built** (closed ticket, with evidence) or **MS-n**: the milestone in
 | Date | Change to scope | Ticket |
 |---|---|---|
 | 2026-11-30 | Specification written from overview, BIBLE, RELEASE, the commit log and the ticket history. Clans mod parity (M5SE-T177, owner 2026-11-17) moved out of the 7.0.0 epic into its own 8.0.0 milestone, so the Nexus release no longer waits on a large new subsystem. | MAT-T387 |
-| 2026-11-30 | MAT-T462 source-to-sea pass: 3 renamed (M5SE-T169, T206, T177), feature M5SE-T211 added for the standard install (M5SE-T163/T164 moved under it), 0 buckets dissolved, 1 requires added (M5SE-T177 after M5SE-T174), 0 platform re-points | MAT-T474 |
+| 2026-11-30 | MAT-T462 single-source pass: 3 renamed (M5SE-T169, T206, T177), feature M5SE-T211 added for the standard install (M5SE-T163/T164 moved under it), 0 buckets dissolved, 1 requires added (M5SE-T177 after M5SE-T174), 0 platform re-points | MAT-T474 |
