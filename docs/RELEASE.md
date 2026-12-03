@@ -36,7 +36,7 @@ Clans saves through one HUD-styled interface, for players who download it from N
 | 900 | M5SE-T166 NexusMods 7.0.0 release | 7.0.0 out of quarantine and the main file on both pages | M5SE-T167 Quarantine clearance (990; task M5SE-T172), M5SE-T168 7.0.0 on both pages (980; tasks M5SE-T173, M5SE-T174) |
 | 800 | M5SE-T169 In-game verification | Edited saves proven to load in each game | M5SE-T170 Clans saves in game (890; tasks M5SE-T77, M5SE-T175), M5SE-T171 Mercenaries saves in game (880; task M5SE-T176) |
 
-Outside this tree: M5SE-T163 and M5SE-T164 (deploy to R:\MindAttic\Apps, then remove the C:\Apps copy) stay under the cross-repo epic MAT-T256, Unify app deploys on R:.
+Outside this tree: M5SE-T163 and M5SE-T164 (deploy to the Release folder, <Release folder>\Mods.MechWarrior5.SaveEditor, then remove the C:\Apps copy) stay under the cross-repo epic MAT-T256, Unify app deploys on R:.
 
 **After this milestone** (`docs/SPEC.md` §7): MS-146 "8.0.0: Clans mod parity", epic M5SE-T206 (700) with
 M5SE-T177 Clans mod parity (790: M5SE-T158 Clans mod reader, then M5SE-T160 Clans add-on packs) and M5SE-T207 8.0.0

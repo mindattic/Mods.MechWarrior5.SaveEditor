@@ -1,7 +1,7 @@
 @echo off
-rem Builds MW5 Save Editor, installs it to C:\Apps\Mods.MechWarrior5.SaveEditor and makes its desktop icon (run.ps1).
-set "APPS=C:\Apps"
-if not exist "%APPS%" set "APPS=%LOCALAPPDATA%\Programs"
+rem Builds MW5 Save Editor, installs it to <Release folder>\Mods.MechWarrior5.SaveEditor and makes its desktop icon (run.ps1).
+set "APPS="
+for /f "usebackq delims=" %%p in (`powershell -NoProfile -ExecutionPolicy Bypass -Command ". '%~dp0..\mindattic-agent-standard\shared\paths.ps1'; Get-MindAtticRelease"`) do set "APPS=%%p"
 set "APP_EXE=%APPS%\Mods.MechWarrior5.SaveEditor\MW5SaveEditor.exe"
 echo.
 echo   MW5 Save Editor

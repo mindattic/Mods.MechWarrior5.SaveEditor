@@ -1,12 +1,12 @@
 <#
 .SYNOPSIS
-  Builds MW5 Save Editor as one self-contained exe, installs it to C:\Apps\Mods.MechWarrior5.SaveEditor, and
+  Builds MW5 Save Editor as one self-contained exe, installs it to <Release folder>\Mods.MechWarrior5.SaveEditor, and
   (re)creates its Desktop and Start-menu shortcuts with the app's icon.
   It builds the latest checked-in version, not the working tree: it fetches origin, takes the newer of main and
   origin/main (origin/main when they've diverged), and builds a clean, temporary detached worktree of that commit.
   Uncommitted edits are never deployed. The shortcuts open the install folder's run.bat, rewritten on every run, which
   asks first: 1) Deploy & Run reruns this script with -Republish -Launch; 2) Run opens the installed app (deploying first
-  if nothing is installed yet). This script itself never prompts, so agents and /deploy can run it unattended.
+  if nothing is installed yet). This script itself never prompts, so agents and /release can run it unattended.
   settings.json beside the installed exe is kept across deploys.
 .PARAMETER Force
   Publish even when the installed exe was already built from the same build inputs.
@@ -23,7 +23,15 @@ $repo = $PSScriptRoot
 $name = 'Mods.MechWarrior5.SaveEditor'
 $exeName = 'MW5SaveEditor'
 $title = 'MW5 Save Editor'
-$apps = if (Test-Path 'C:\Apps') { 'C:\Apps' } else { Join-Path $env:LOCALAPPDATA 'Programs' }
+# The Release folder (MAT-T550): Get-MindAtticRelease in the workspace's mindattic-agent-standard\shared\paths.ps1.
+$pathsPs1 = $null
+for ($d = $repo; $d -and -not $pathsPs1; $d = Split-Path -Parent $d) {
+  $p = Join-Path $d 'mindattic-agent-standard\shared\paths.ps1'
+  if (Test-Path -LiteralPath $p) { $pathsPs1 = $p }
+}
+if (-not $pathsPs1) { throw 'mindattic-agent-standard\shared\paths.ps1 not found above this repo; it resolves the Release folder.' }
+. $pathsPs1
+$apps = Get-MindAtticRelease
 $dest = Join-Path $apps $name
 $exe = Join-Path $dest "$exeName.exe"
 
