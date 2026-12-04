@@ -5,15 +5,17 @@
   It builds the latest checked-in version, not the working tree: it fetches origin, takes the newer of main and
   origin/main (origin/main when they've diverged), and builds a clean, temporary detached worktree of that commit.
   Uncommitted edits are never deployed. The shortcuts open the install folder's run.bat, rewritten on every run, which
-  asks first: 1) Deploy & Run reruns this script with -Republish -Launch; 2) Run opens the installed app (deploying first
-  if nothing is installed yet). This script itself never prompts, so agents and /release can run it unattended.
+  asks first (MAT-T564): 1) Release reruns this script with no switches (it rebuilds only when the build inputs changed,
+  what /release does) and opens nothing; 2) Run opens the installed app (deploying first if nothing is installed yet);
+  3) Quit (Q too); 12 = Release, then Run (-Launch). This script itself never prompts, so agents and /release can run
+  it unattended.
   settings.json beside the installed exe is kept across deploys.
 .PARAMETER Force
   Publish even when the installed exe was already built from the same build inputs.
 .PARAMETER Launch
   Open the editor when done.
 .PARAMETER Republish
-  Same as -Force (the launcher's Deploy & Run uses it).
+  Same as -Force.
 .PARAMETER LauncherOnly
   Only write the launcher and point the shortcuts at it, then exit: nothing is fetched, built, stopped or installed.
 #>
@@ -45,19 +47,46 @@ set "DEPLOY_PS1=$repo\run.ps1"
 set "APP_EXE=%~dp0$exeName.exe"
 echo.
 echo   $title
-echo     1^) Deploy ^& Run
-echo     2^) Run
+echo     1^) Release  Build Release and install it (what /release does)
+echo     2^) Run      Start the installed copy
+echo     3^) Quit
+echo     12 = Release, then Run.
 echo.
-choice /c 12 /n /m "  Choose 1 or 2: "
-if errorlevel 2 goto run
-:deploy
+:menu
+set "PICK="
+set /p "PICK=  Choose: "
+if not defined PICK exit /b 0
+set "PICK=%PICK: =%"
+if not defined PICK exit /b 0
+if "%PICK%"=="1" goto release
+if "%PICK%"=="2" goto run
+if "%PICK%"=="12" goto releaserun
+if "%PICK%"=="21" goto releaserun
+if "%PICK%"=="3" exit /b 0
+if /i "%PICK%"=="q" exit /b 0
+echo   Pick 1, 2, 12 or 3.
+goto menu
+:release
+if not exist "%DEPLOY_PS1%" (
+    echo Repo not found at "%DEPLOY_PS1%" - nothing to release.
+    pause
+    exit /b 1
+)
+powershell -NoProfile -ExecutionPolicy Bypass -File "%DEPLOY_PS1%" %*
+if errorlevel 1 (
+    echo Release failed.
+    pause
+    exit /b 1
+)
+exit /b 0
+:releaserun
 if not exist "%DEPLOY_PS1%" (
     echo Repo not found - opening the installed copy.
     goto run
 )
-powershell -NoProfile -ExecutionPolicy Bypass -File "%DEPLOY_PS1%" -Republish -Launch %*
+powershell -NoProfile -ExecutionPolicy Bypass -File "%DEPLOY_PS1%" -Launch %*
 if errorlevel 1 (
-    echo Redeploy failed - opening the installed copy.
+    echo Release failed - opening the installed copy.
     if exist "%APP_EXE%" start "" "%APP_EXE%"
     pause
 )
@@ -66,7 +95,7 @@ exit /b 0
 if not exist "%APP_EXE%" (
     if exist "%DEPLOY_PS1%" (
         echo $title is not installed yet - deploying it first.
-        goto deploy
+        goto releaserun
     )
     echo $title is not installed and its repo is missing.
     pause
