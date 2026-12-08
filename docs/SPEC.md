@@ -164,6 +164,49 @@ Status is **built** (closed ticket, with evidence) or **MS-n**: the milestone in
 - **S8.2.2 Release 8.0.0** — M5SE-T209 — MS-146
 - **S8.2.3 Modded Clans save sign-off (owner hands-on)** — M5SE-T210 — MS-146
 
+### E9. Electron app — M5SE-T218 — planned
+Owner, 2026-12-07 (MAT-T587): Electron is the UI standard for every MindAttic app. The editor gets an Electron app on
+the shared kit (`@mindattic/electron-*` over a headless `MechWarrior5.SaveEditor.UiHost` on the NuGet
+MindAttic.Components.Electron.Host), at parity or better with the WPF app. The WPF app and everything in E1 to E8 stay:
+`MW5SaveEditor.exe` stays installed and stays the NexusMods download until the owner decides otherwise. The save engine
+(`MechWarrior5.Shared`, Mercs and Clans Core) is not touched. Band 1000; features in build order.
+#### F9.1 UI-neutral editor model — M5SE-T219 — planned (rank 1090)
+- **S9.1.1 Shared seams without WPF** (`MechWarrior5.Shared.Ui`) — M5SE-T220
+- **S9.1.2 Mercenaries page models without WPF** (`MechWarrior5.SaveEditor.Presentation`) — M5SE-T222
+- **S9.1.3 Clans models without WPF** — M5SE-T225
+- **S9.1.4 Shell and campaign models** — M5SE-T227
+- **S9.1.5 UiHost serves the editor** (Bridge contract `mw5saveeditor.contract.ts`) — M5SE-T229
+#### F9.2 Electron shell for both games — M5SE-T232 — planned (rank 1080)
+- **S9.2.1 Electron shell window** (replaces MainWindow, MercsShell, ClansShell) — M5SE-T234
+- **S9.2.2 Shared HUD pieces** (MessageDialog, MechArtLightbox, CheckList, MechArt) — M5SE-T235
+#### F9.3 Start and settings pages — M5SE-T242 — planned (rank 1070)
+- **S9.3.1 Mercenaries start page** (StartView) — M5SE-T244
+- **S9.3.2 Clans start page** (ClansStartView) — M5SE-T245
+- **S9.3.3 Settings pages** (SettingsView, ClansSettingsView) — M5SE-T246
+#### F9.4 Mercenaries pages — M5SE-T249 — planned (rank 1060)
+- **S9.4.1 Company page** (CompanyView) — M5SE-T250
+- **S9.4.2 Mechs page** (MechsView) — M5SE-T251
+- **S9.4.3 Mech Lab window** (LoadoutEditorWindow) — M5SE-T252
+- **S9.4.4 Pilots page** (PilotsView) — M5SE-T253
+- **S9.4.5 Inventory page** (InventoryView) — M5SE-T254
+- **S9.4.6 Factions page** (FactionsView) — M5SE-T255
+#### F9.5 Clans pages — M5SE-T261 — planned (rank 1050)
+- **S9.5.1 Clans Resources page** (ClansResourcesView) — M5SE-T262
+- **S9.5.2 Clans Mechs page** (ClansMechsView) — M5SE-T263
+- **S9.5.3 Clans Pilots page** (ClansPilotsView) — M5SE-T264
+- **S9.5.4 Clans Inventory page** (ClansInventoryView) — M5SE-T265
+- **S9.5.5 Clans Progress page** (ClansProgressView) — M5SE-T266
+#### F9.6 Window and file behaviour — M5SE-T270 — planned (rank 1040)
+The WPF app has no tray, deep links, single instance or saved window state, so none are added.
+- **S9.6.1 Shortcuts, close guard, open on start** (Ctrl+O/S/Shift+S, unsaved-changes guard, save path on the command
+  line) — M5SE-T271
+#### F9.7 Build and install beside WPF — M5SE-T273 — planned (rank 1030)
+- **S9.7.1 Electron build in the release** (`run.ps1` installs it to `<Release folder>\Mods.MechWarrior5.SaveEditor\Electron`;
+  `tools/package.ps1` and the Nexus zip unchanged) — M5SE-T274
+#### F9.8 Parity check and default — M5SE-T276 — planned (rank 1020)
+- **S9.8.1 Recorded parity check** (`docs/ELECTRON_PARITY.md`) — M5SE-T277
+- **S9.8.2 Electron is the local default** (shortcuts and run.bat Run; WPF stays installed) — M5SE-T279
+
 ## 5. Non-functional requirements
 - Windows 10 or 11, 64-bit; self-contained .NET 10, no install. WPF, warnings are errors.
 - Saves: lossless or refused; originals never overwritten; atomic, read-back writes (BIBLE LAW-1, LAW-2).
@@ -189,3 +232,4 @@ Status is **built** (closed ticket, with evidence) or **MS-n**: the milestone in
 |---|---|---|
 | 2026-11-30 | Specification written from overview, BIBLE, RELEASE, the commit log and the ticket history. Clans mod parity (M5SE-T177, owner 2026-11-17) moved out of the 7.0.0 epic into its own 8.0.0 milestone, so the Nexus release no longer waits on a large new subsystem. | MAT-T387 |
 | 2026-11-30 | MAT-T462 single-source pass: 3 renamed (M5SE-T169, T206, T177), feature M5SE-T211 added for the standard install (M5SE-T163/T164 moved under it), 0 buckets dissolved, 1 requires added (M5SE-T177 after M5SE-T174), 0 platform re-points | MAT-T474 |
+| 2026-12-07 | E9 Electron app added (owner, MAT-T587): an Electron UI beside the WPF one, which stays. | M5SE-T281 |
