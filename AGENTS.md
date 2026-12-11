@@ -35,7 +35,10 @@ Clans (mod 70). Every release goes to both.
    runtime DLLs, not single-file: that tripped antivirus heuristics, M5SE-T126) to `obj/package/MW5SaveEditor/`, with an `Addons` folder holding the JSON packs from `addons/`, and zips it to
    `dist/MechWarrior5.SaveEditor-<version>.zip`. That staged folder is the payload to hash. It holds exactly one exe: the script strips the runtime's
    `createdump.exe` and the `WebView2Loader.dll` strays (NexusMods quarantine review, M5SE-T149) and fails if any other
-   exe appears.
+   exe appears. It Authenticode-signs the exe when `MW5_SIGN_CERT_THUMBPRINT` (a cert in the user's store) or
+   `MW5_SIGN_PFX` + `MW5_SIGN_PFX_PASSWORD` is set, and warns that it ships unsigned otherwise (M5SE-T282). Before the
+   release goes up, `powershell -File tools/virustotal-check.ps1` (needs `VT_API_KEY`) looks the zip and its exe up on
+   VirusTotal by hash only, never uploading, and exits 1 if any engine flags them.
 2. **Hash:** the payload has no per-publish files, so pass no `-ExcludeNames`.
 3. **Version:** the canonical version is `<Version>` in `Directory.Build.props`. Whole-number versions only,
    like every MindAttic app: each release bumps the major (1.0.0, 2.0.0, 3.0.0...), never a minor or patch.

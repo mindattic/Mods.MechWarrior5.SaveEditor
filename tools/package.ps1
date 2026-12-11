@@ -49,6 +49,31 @@ Get-ChildItem $stage -Directory -Recurse | Sort-Object { $_.FullName.Length } -D
 # The zip must hold exactly one program: anything else executable is a packaging mistake, so stop before it ships.
 $exes = @(Get-ChildItem $stage -File -Recurse -Filter *.exe)
 if ($exes.Count -ne 1 -or $exes[0].Name -ne 'MW5SaveEditor.exe') { throw "Package must hold only MW5SaveEditor.exe, found: $($exes.Name -join ', ')" }
+
+# Authenticode-sign the one exe when a code-signing certificate is configured (M5SE-T282): an unsigned self-contained
+# .NET exe is what antivirus heuristics, and so the NexusMods quarantine, distrust most. Either name a certificate already
+# in the user's store (MW5_SIGN_CERT_THUMBPRINT) or a .pfx file (MW5_SIGN_PFX, password in MW5_SIGN_PFX_PASSWORD). With
+# neither set the exe ships unsigned, as before. The RFC 3161 timestamp keeps the signature valid after the certificate
+# expires; it also makes every signed build's bytes differ, so /publish's no-op guard sees each signed package as new.
+$cert = $null
+if ($env:MW5_SIGN_CERT_THUMBPRINT) {
+    $thumb = $env:MW5_SIGN_CERT_THUMBPRINT -replace '\s', ''
+    $cert = Get-ChildItem Cert:\CurrentUser\My, Cert:\LocalMachine\My -CodeSigningCert | Where-Object Thumbprint -eq $thumb | Select-Object -First 1
+    if (-not $cert) { throw "No code-signing certificate with thumbprint $thumb in CurrentUser\My or LocalMachine\My." }
+}
+elseif ($env:MW5_SIGN_PFX) {
+    $cert = [System.Security.Cryptography.X509Certificates.X509Certificate2]::new($env:MW5_SIGN_PFX, [string]$env:MW5_SIGN_PFX_PASSWORD)
+    if (-not $cert.HasPrivateKey) { throw "$env:MW5_SIGN_PFX holds no private key to sign with." }
+}
+if ($cert) {
+    $timestamp = if ($env:MW5_SIGN_TIMESTAMP_URL) { $env:MW5_SIGN_TIMESTAMP_URL } else { 'http://timestamp.digicert.com' }
+    $signature = Set-AuthenticodeSignature -FilePath $exes[0].FullName -Certificate $cert -HashAlgorithm SHA256 -TimestampServer $timestamp
+    if ($signature.Status -ne 'Valid') { throw "Signing MW5SaveEditor.exe failed: $($signature.Status) $($signature.StatusMessage)" }
+    Write-Host "Signed MW5SaveEditor.exe as $($cert.Subject)"
+}
+else {
+    Write-Warning 'MW5SaveEditor.exe is unsigned: set MW5_SIGN_CERT_THUMBPRINT or MW5_SIGN_PFX to sign it.'
+}
 Copy-Item (Join-Path $root 'THIRD-PARTY-NOTICES.md') $stage
 # Add-on packs: plain JSON data for other mods, read from the Addons folder beside the exe.
 New-Item -ItemType Directory -Force -Path (Join-Path $stage 'Addons') | Out-Null
