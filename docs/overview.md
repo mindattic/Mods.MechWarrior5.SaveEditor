@@ -5,8 +5,9 @@
 Both games are edited through one interface styled after their own HUDs. Under it sits a lossless save
 engine that never touches your original saves.
 
-**It is a standalone program, not a mod the game loads:** a self-contained folder whose `MW5SaveEditor.exe` you run
-yourself (the .NET runtime comes with it). It never connects to the internet. Download it from either NexusMods page or from GitHub (see Download
+**It is a standalone program, not a mod the game loads:** a small folder whose `MW5SaveEditor.exe` you run yourself.
+It needs Microsoft's .NET 10 Desktop Runtime, which the included `Install-Requirements.bat` installs with winget if it
+is missing. The editor itself never connects to the internet. Download it from either NexusMods page or from GitHub (see Download
 below); Vortex isn't needed.
 
 Player documentation is in
@@ -29,7 +30,8 @@ Download `MechWarrior5.SaveEditor-<version>.zip`. The same file is in every plac
 - **GitHub** (mirror and source): [latest release](https://github.com/mindattic/Mods.MechWarrior5.SaveEditor/releases/latest)
   ([all releases](https://github.com/mindattic/Mods.MechWarrior5.SaveEditor/releases))
 
-Windows 10 or 11, 64-bit; no .NET install needed. Extract it anywhere and run `MW5SaveEditor.exe`. Full steps are in the [user guide](USER_GUIDE.md#install).
+Windows 10 or 11, 64-bit, with the .NET 10 Desktop Runtime (x64). Extract it anywhere, run `Install-Requirements.bat`
+once (it installs the runtime with winget if needed), then run `MW5SaveEditor.exe`. Full steps are in the [user guide](USER_GUIDE.md#install).
 
 ## Features
 
@@ -53,7 +55,8 @@ Windows 10 or 11, 64-bit; no .NET install needed. Extract it anywhere and run `M
   Oodle-compressed: the editor uses an Oodle DLL (`oo2core*.dll`, Epic's decompression library) that is
   already on your PC, for example inside an Unreal Engine install, and never downloads or bundles one.
   Without one, Clans 'Mechs use the Mercenaries picture of the same chassis.
-- **No network access.** The program never connects to the internet. It reads only your save files and your
+- **No network access.** The program never connects to the internet. (`Install-Requirements.bat` downloads one thing,
+  Microsoft's .NET 10 Desktop Runtime through winget, and only when you run it and the runtime is missing.) It reads only your save files and your
   game's and mods' files, and writes only saves and `settings.json`.
 - **Sarna.net links.** Every 'Mech links to its page on Sarna.net, the BattleTech wiki with the fullest technical
   specs: the link icon in the requisition list, or VIEW ON SARNA.NET under any enlarged picture. Clicking opens
@@ -167,8 +170,8 @@ Mods.MechWarrior5.Shared repo they came from is archived.
 
 ## Releasing
 
-`/publish` builds `tools/package.ps1` (a self-contained folder, `MW5SaveEditor.exe` beside the .NET runtime
-DLLs, zipped to `dist/`), bumps the version, writes the changelog, and cuts a GitHub release. The release triggers
+`/publish` builds `tools/package.ps1` (the Production publish profile: a framework-dependent Release folder,
+`MW5SaveEditor.exe` beside the editor's own DLLs and `Install-Requirements.bat`, zipped to `dist/`, about 1.4 MB), bumps the version, writes the changelog, and cuts a GitHub release. The release triggers
 `.github/workflows/publish.yml`, which uploads that same zip, fetched from the release, to both NexusMods
 pages in `nexus.json`. `tools/AddonPack` generates add-on packs from a mod's files (see
 [docs/ADDONS.md](ADDONS.md)).
@@ -199,6 +202,9 @@ pages in `nexus.json`. `tools/AddonPack` generates add-on packs from a mod's fil
 The editor itself is unchanged from 7.0.0: every save edit, page and setting works exactly as before.
 
 **Download**
+- The zip is about 1.4 MB instead of 60 MB: it no longer carries a private copy of .NET. Run the new
+  `Install-Requirements.bat` once: it checks for Microsoft's .NET 10 Desktop Runtime (x64) and installs it with winget
+  if it is missing, then offers to start the editor.
 - `MW5SaveEditor.exe` can now be shipped with a digital signature, and each release is checked against VirusTotal
   before it goes up, so antivirus scanners have less reason to distrust it.
 

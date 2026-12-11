@@ -12,11 +12,16 @@ to the game, so it doesn't need Vortex. It never connects to the internet.
    ([Mercenaries](https://www.nexusmods.com/mechwarrior5mercenaries/mods/1677),
    [Clans](https://www.nexusmods.com/mechwarrior5clans/mods/70)), or the same zip from
    [GitHub](https://github.com/mindattic/Mods.MechWarrior5.SaveEditor/releases/latest).
-2. Extract it anywhere, for example your Desktop. Keep the `Addons` folder beside the exe.
-3. Double-click **MW5SaveEditor.exe**. The folder also holds the .NET runtime files it needs, so no .NET install is
-   needed; keep them together.
+2. Extract it anywhere, for example your Desktop. Keep the files and the `Addons` folder together.
+3. The first time, double-click **Install-Requirements.bat**. The editor needs Microsoft's free **.NET 10 Desktop
+   Runtime (x64)**; the script checks for it and, if it's missing, installs it with winget (Microsoft's package
+   manager, built into Windows 10 and 11). Windows may ask for permission. It then offers to start the editor. If
+   winget isn't available, install the ".NET Desktop Runtime 10" (x64) from
+   [dotnet.microsoft.com](https://dotnet.microsoft.com/download/dotnet/10.0) yourself.
+4. From then on, double-click **MW5SaveEditor.exe**.
 
-To uninstall, delete the folder. Your settings are the `settings.json` beside the exe; the editor
+To uninstall, delete the folder (the .NET runtime is a normal Windows program: remove it from Installed apps if
+nothing else needs it). Your settings are the `settings.json` beside the exe; the editor
 writes nothing anywhere else except your saves.
 
 ## Before you edit
@@ -207,6 +212,7 @@ read, and the editor won't guess.
 | --- | --- |
 | My edited save isn't in the load menu | Check the status bar after saving. If it says the save wasn't found in the index, open the folder and use the new file name, or re-save from an original. Restart the game so it rereads its index. |
 | "Can't open save" | The file isn't a campaign save, or it doesn't read back exactly. The editor refuses rather than risk it; please report the game version. |
+| Nothing happens, or Windows says .NET is missing, when I start the exe | Run **Install-Requirements.bat** in the editor's folder: it installs the .NET 10 Desktop Runtime (x64) the editor needs. |
 | Mech pictures are missing | Pictures come from your installed MechWarrior 5: Mercenaries; check the game folder in Settings. Clans pictures come from the Clans files and need an Oodle DLL (`oo2core*.dll`) already on your PC: Clans Settings shows which one is used, or lets you choose one (an Unreal Engine install has one). Without it, Clans uses the Mercenaries picture of the same chassis. |
 | A modded item or 'Mech is missing | Make sure the mod is enabled in the game's mod list, then press **Rescan game and mods** in Settings. |
 | A save "needs a mod" | See Settings, **Compatibility**: it names the mod, its version and page. Install or enable it in the game, or leave that content as it is. |
@@ -215,8 +221,10 @@ read, and the editor won't guess.
 
 ## What's new in 8.0.0
 
-- The editor works exactly as in 7.0.0. The download can carry a digital signature, and each release is checked
-  against VirusTotal before it goes up.
+- The editor works exactly as in 7.0.0.
+- The download is about 1.4 MB instead of 60 MB: it no longer carries its own copy of .NET. Run
+  **Install-Requirements.bat** once; it installs Microsoft's .NET 10 Desktop Runtime if your PC doesn't have it.
+- The download can carry a digital signature, and each release is checked against VirusTotal before it goes up.
 - This guide is up to date, including how Clans 'Mech pictures are chosen.
 
 ## What's new in 7.0.0

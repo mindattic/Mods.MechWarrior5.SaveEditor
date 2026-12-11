@@ -1,5 +1,5 @@
 [size=5][b]Download the main file on this page[/b][/size]
-The editor is a standalone program (MW5SaveEditor.exe) that you run yourself; it never connects to the internet. Download [b]MechWarrior5.SaveEditor-<version>.zip[/b] from the Files tab, extract it anywhere and run MW5SaveEditor.exe. The same zip is mirrored on [url=https://github.com/mindattic/Mods.MechWarrior5.SaveEditor/releases/latest]GitHub[/url], with the source code.
+The editor is a standalone program (MW5SaveEditor.exe) that you run yourself; it never connects to the internet. It needs Microsoft's .NET 10 Desktop Runtime: run Install-Requirements.bat once to install it. Download [b]MechWarrior5.SaveEditor-<version>.zip[/b] from the Files tab, extract it anywhere and run MW5SaveEditor.exe. The same zip is mirrored on [url=https://github.com/mindattic/Mods.MechWarrior5.SaveEditor/releases/latest]GitHub[/url], with the source code.
 
 [size=5][b]Description[/b][/size]
 One save editor for [b]MechWarrior 5: Mercenaries[/b] and [b]MechWarrior 5: Clans[/b], built from scratch around three ideas: never risk your saves, do in one click what used to take fifty, and look like it belongs in the game. Switch games with the tabs at the top; each keeps its own open save. The same download is on both pages: [url=https://www.nexusmods.com/mechwarrior5mercenaries/mods/1677]Mercenaries[/url] and [url=https://www.nexusmods.com/mechwarrior5clans/mods/70]Clans[/url].
@@ -79,8 +79,9 @@ Clans keeps its 'Mech pictures Oodle-compressed. If an Oodle DLL (oo2core*.dll, 
 [b]This is a program you run, not a mod the game loads[/b], so it doesn't need Vortex.
 [list=1]
 [*]Download [b]MechWarrior5.SaveEditor-<version>.zip[/b] (Manual Download on the Files tab), or the same zip from [url=https://github.com/mindattic/Mods.MechWarrior5.SaveEditor/releases/latest]GitHub[/url].
-[*]Extract it anywhere, for example your Desktop. Keep everything in the folder together: the exe, the .NET runtime files beside it, and the [b]Addons[/b] folder.
-[*]Double-click [b]MW5SaveEditor.exe[/b]. No .NET install is needed.
+[*]Extract it anywhere, for example your Desktop. Keep everything in the folder together, including the [b]Addons[/b] folder.
+[*]The first time, double-click [b]Install-Requirements.bat[/b]. The editor needs Microsoft's free .NET 10 Desktop Runtime (x64); the script checks for it and, if it's missing, installs it with winget (Microsoft's package manager, built into Windows 10 and 11). Windows may ask for permission. Without winget, install the ".NET Desktop Runtime 10" (x64) from [url=https://dotnet.microsoft.com/download/dotnet/10.0]dotnet.microsoft.com[/url].
+[*]Double-click [b]MW5SaveEditor.exe[/b].
 [/list]
 
 [b]Using it[/b]
@@ -96,7 +97,7 @@ Clans keeps its 'Mech pictures Oodle-compressed. If an Oodle DLL (oo2core*.dll, 
 [size=5][b]Requirements[/b][/size]
 [list]
 [*]MechWarrior 5: Mercenaries and/or MechWarrior 5: Clans on Windows (Steam or Epic). Game Pass / Microsoft Store saves live elsewhere and are untested; use Open to pick them at your own risk.
-[*]Windows 10 or 11, 64-bit. The download is self-contained.
+[*]Windows 10 or 11, 64-bit, with Microsoft's .NET 10 Desktop Runtime (x64). Install-Requirements.bat installs it for you.
 [*]No DLC or other mods required. Back up a campaign you care about before editing it, as with any save editor.
 [*]No internet access: the program never connects to the internet. It reads only your saves and your game's and mods' files; Sarna.net links open in your own browser only when you click one.
 [/list]
@@ -106,6 +107,7 @@ Clans keeps its 'Mech pictures Oodle-compressed. If an Oodle DLL (oo2core*.dll, 
 The editor itself is unchanged from 7.0.0: every save edit, page and setting works exactly as before.
 [b]Download[/b]
 [list]
+[*]The zip is about 1.4 MB instead of 60 MB: it no longer carries a private copy of .NET. Run the new Install-Requirements.bat once: it checks for Microsoft's .NET 10 Desktop Runtime (x64) and installs it with winget if it is missing, then offers to start the editor.
 [*]MW5SaveEditor.exe can now be shipped with a digital signature, and each release is checked against VirusTotal before it goes up, so antivirus scanners have less reason to distrust it.
 [/list]
 [b]Documentation[/b]

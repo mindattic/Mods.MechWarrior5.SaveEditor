@@ -20,7 +20,7 @@ through one interface styled after the games' own HUDs.
 - **Offline.** The program never connects to the internet. It reads saves and game/mod files and writes only
   saves and `settings.json`.
 - **Published for players** on both NexusMods pages (Mercenaries mod 1677, Clans mod 70) and GitHub releases,
-  as one self-contained zip.
+  as one small zip; the .NET 10 Desktop Runtime is a requirement `Install-Requirements.bat` installs.
 
 ## 3. What it is NOT {#M5SE-§3}
 - Not a mod the game loads: it is a program the player runs.
@@ -64,7 +64,9 @@ Inherits `MindAttic.HouseRules.md` by reference.
 1. **Never overwrite an original save.** Only stamped editor saves are updated in place, with a `.bak`. {#M5SE-LAW-1}
 2. **Lossless or nothing.** A save that doesn't re-serialise byte for byte is refused; every write is read back
    and swapped in through a temp file. {#M5SE-LAW-2}
-3. **No network in the exe.** Nothing is downloaded or bundled from third parties (no Oodle DLL either). {#M5SE-LAW-3}
+3. **No network in the exe.** Nothing is downloaded or bundled from third parties (no Oodle DLL either). The one
+   exception is outside the exe: `Install-Requirements.bat`, when the player runs it, installs Microsoft's .NET 10
+   Desktop Runtime through winget if it is missing (M5SE-T284). {#M5SE-LAW-3}
 4. **Read the game, don't hard-code it.** Game and mod data come from their files; a built-in list is only a
    fallback. {#M5SE-LAW-4}
 5. **One package, both pages.** Every release is one zip, byte for byte the same on GitHub and both NexusMods

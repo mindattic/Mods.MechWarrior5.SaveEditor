@@ -1,22 +1,24 @@
 <#
 .SYNOPSIS
-    Builds the release package: a self-contained win-x64 folder (MW5SaveEditor.exe beside the .NET runtime
-    and its own DLLs) plus its notices, staged in obj\package\MW5SaveEditor\ and zipped to
-    dist\MechWarrior5.SaveEditor-<version>.zip.
+    Builds the release package with the Production publish profile: a framework-dependent win-x64 folder
+    (MW5SaveEditor.exe beside the editor's own DLLs, no bundled .NET runtime) plus Install-Requirements.bat, its
+    notices and add-on packs, staged in obj\package\MW5SaveEditor\ and zipped to dist\MechWarrior5.SaveEditor-<version>.zip.
 
 .DESCRIPTION
     The staged folder is the payload /publish hashes for its no-op guard (it holds no file whose
     content changes on every publish; the git commit is kept out of the version for the same reason), and the zip is the GitHub release asset CI uploads to
-    NexusMods. Players need nothing installed: the .NET runtime is bundled. It is published as a plain
-    folder, not one single-file exe: a small launcher with 140 MB appended reads as a packer or dropper to
-    antivirus heuristics (VirusTotal flagged 3.0.0), while ordinary DLLs beside the exe don't (M5SE-T126).
+    NexusMods. The profile (src\MechWarrior5.SaveEditor.App\Properties\PublishProfiles\Production.pubxml) leaves the
+    .NET runtime out, so the zip is a few MB instead of about 60 (M5SE-T284): players need the .NET 10 Desktop
+    Runtime (x64), which Install-Requirements.bat checks for and installs with winget. It is a plain folder, not one
+    single-file exe: a launcher with its payload appended reads as a packer to antivirus heuristics (M5SE-T126).
 
 .OUTPUTS
     The zip path, on the pipeline.
 #>
 [CmdletBinding()]
 param(
-    [string]$Configuration = 'Release'
+    # The publish profile that defines the build; Production is the release players download.
+    [string]$PublishProfile = 'Production'
 )
 
 $ErrorActionPreference = 'Stop'
@@ -31,9 +33,9 @@ if (Test-Path $stage) { Remove-Item $stage -Recurse -Force }
 New-Item -ItemType Directory -Force -Path $stage, $dist | Out-Null
 
 $project = Join-Path $root 'src\MechWarrior5.SaveEditor.App\MechWarrior5.SaveEditor.App.csproj'
-dotnet publish $project -c $Configuration -r win-x64 --self-contained true -nologo `
-    -p:PublishSingleFile=false -p:SatelliteResourceLanguages=en -p:IncludeSourceRevisionInInformationalVersion=false `
-    -p:DebugType=none -p:GenerateDocumentationFile=false -o $stage
+# Every build setting (Release, win-x64, framework-dependent, no symbols or docs, English satellites only) lives in
+# the profile, so the release build is defined in one place.
+dotnet publish $project -p:PublishProfile=$PublishProfile -nologo -o $stage
 if ($LASTEXITCODE -ne 0) { throw "dotnet publish failed ($LASTEXITCODE)." }
 
 # The program and its runtime ship; build leftovers (symbols, XML docs, a WebView2 stray) don't. Nor do (M5SE-T149, the
@@ -75,6 +77,9 @@ else {
     Write-Warning 'MW5SaveEditor.exe is unsigned: set MW5_SIGN_CERT_THUMBPRINT or MW5_SIGN_PFX to sign it.'
 }
 Copy-Item (Join-Path $root 'THIRD-PARTY-NOTICES.md') $stage
+# The one thing the exe needs that the zip doesn't carry is the .NET 10 Desktop Runtime; this checks for it and installs
+# it with winget when missing (M5SE-T284).
+Copy-Item (Join-Path $PSScriptRoot 'package\Install-Requirements.bat') $stage
 # Add-on packs: plain JSON data for other mods, read from the Addons folder beside the exe.
 New-Item -ItemType Directory -Force -Path (Join-Path $stage 'Addons') | Out-Null
 Copy-Item (Join-Path $root 'addons\*.json') (Join-Path $stage 'Addons')

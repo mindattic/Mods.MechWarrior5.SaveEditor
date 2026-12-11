@@ -483,3 +483,6 @@ $RECYCLE.BIN/
 
 # Release packages built by tools/package.ps1
 dist/
+
+# The Production publish profile is the release build's definition (M5SE-T284); keep it in git.
+!src/MechWarrior5.SaveEditor.App/Properties/PublishProfiles/Production.pubxml

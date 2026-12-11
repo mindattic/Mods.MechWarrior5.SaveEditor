@@ -30,7 +30,7 @@
   ],
   "stepsTitle": "From download to edited campaign",
   "steps": [
-    { "title": "Download", "text": "Get `MechWarrior5.SaveEditor-<version>.zip` from either NexusMods page or the GitHub release. Windows 10 or 11, 64-bit; the .NET runtime is included." },
+    { "title": "Download", "text": "Get `MechWarrior5.SaveEditor-<version>.zip` from either NexusMods page or the GitHub release. Windows 10 or 11, 64-bit; run Install-Requirements.bat once to get Microsoft's .NET 10 Desktop Runtime." },
     { "title": "Run it", "text": "Extract the zip anywhere and run `MW5SaveEditor.exe`. No installer, no Vortex." },
     { "title": "Pick your save", "text": "Choose the game tab and the save by its in-game name. The compatibility report says what your mods add." },
     { "title": "Edit and save as new", "text": "Make your changes and save. A new save appears in the game's load menu, and the original is untouched." }

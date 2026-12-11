@@ -137,7 +137,11 @@ Status is **built** (closed ticket, with evidence) or **MS-n**: the milestone in
 - **T6.1.0 Signed exe and VirusTotal check** — M5SE-T282 — built
   Acceptance: Given a code-signing certificate, when `tools/package.ps1` runs, then the exe is signed; given
   `VT_API_KEY`, `tools/virustotal-check.ps1` reports each file's VirusTotal verdict without uploading it.
-- **T6.1.2 8.0.0 docs pass and version** — M5SE-T283 — MS-31
+- **T6.1.2 8.0.0 docs pass and version** — M5SE-T283 — built
+- **T6.1.3 Small Production package** — M5SE-T284 — built
+  Acceptance: Given `tools/package.ps1`, when it runs, then it publishes with the Production profile (Release,
+  framework-dependent) into a zip of a few MB holding `Install-Requirements.bat`, which installs the .NET 10 Desktop
+  Runtime with winget when it is missing and otherwise offers to start the editor.
 - **T6.1.1 Quarantine letter for 7.0.0** — M5SE-T172 — MS-31
   Acceptance: Given the 7.0.0 one-exe zip, when NexusMods ticket 278393 is answered, then the pages may serve it.
 #### F6.2 7.0.0 on both pages — M5SE-T168 — MS-31
@@ -212,7 +216,8 @@ The WPF app has no tray, deep links, single instance or saved window state, so n
 - **S9.8.2 Electron is the local default** (shortcuts and run.bat Run; WPF stays installed) — M5SE-T279
 
 ## 5. Non-functional requirements
-- Windows 10 or 11, 64-bit; self-contained .NET 10, no install. WPF, warnings are errors.
+- Windows 10 or 11, 64-bit; framework-dependent .NET 10 (the player needs the .NET 10 Desktop Runtime, which
+  `Install-Requirements.bat` installs with winget). WPF, warnings are errors.
 - Saves: lossless or refused; originals never overwritten; atomic, read-back writes (BIBLE LAW-1, LAW-2).
 - No network access in the exe (LAW-3). Every release bumps the major version (LAW-6).
 - Every UI string in six languages; UI checked by an off-screen render on a copy of a real save (BIBLE §8).
@@ -238,3 +243,4 @@ The WPF app has no tray, deep links, single instance or saved window state, so n
 | 2026-11-30 | MAT-T462 single-source pass: 3 renamed (M5SE-T169, T206, T177), feature M5SE-T211 added for the standard install (M5SE-T163/T164 moved under it), 0 buckets dissolved, 1 requires added (M5SE-T177 after M5SE-T174), 0 platform re-points | MAT-T474 |
 | 2026-12-07 | E9 Electron app added (owner, MAT-T587): an Electron UI beside the WPF one, which stays. | M5SE-T281 |
 | 2026-12-10 | Versions renumbered (owner): the NexusMods release is 8.0.0 (7.0.0's editor, current docs, an exe that can be signed); Clans mod parity is 9.0.0. Signing and the VirusTotal check added under F6.1. A Python/HTML port was considered and declined. | M5SE-T282, M5SE-T283 |
+| 2026-12-10 | The release package drops its bundled .NET runtime (60 MB to about 1.4 MB, Production publish profile); `Install-Requirements.bat` installs the .NET 10 Desktop Runtime with winget. LAW-3 notes it as the one download, outside the exe. | M5SE-T284 |

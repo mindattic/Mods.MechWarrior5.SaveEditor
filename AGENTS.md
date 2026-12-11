@@ -31,10 +31,13 @@ package and two NexusMods pages** (`targets`): MechWarrior 5: Mercenaries (mod 1
 Clans (mod 70). Every release goes to both.
 
 1. **Build:** `powershell -File tools/package.ps1` (Windows PowerShell 5.1 or `pwsh`; it writes the zip itself, the same
-   under both) writes a self-contained folder (`MW5SaveEditor.exe` beside the .NET
-   runtime DLLs, not single-file: that tripped antivirus heuristics, M5SE-T126) to `obj/package/MW5SaveEditor/`, with an `Addons` folder holding the JSON packs from `addons/`, and zips it to
-   `dist/MechWarrior5.SaveEditor-<version>.zip`. That staged folder is the payload to hash. It holds exactly one exe: the script strips the runtime's
-   `createdump.exe` and the `WebView2Loader.dll` strays (NexusMods quarantine review, M5SE-T149) and fails if any other
+   under both) publishes with the **Production** profile
+   (`src/MechWarrior5.SaveEditor.App/Properties/PublishProfiles/Production.pubxml`: Release, win-x64, framework-dependent,
+   so no bundled .NET runtime and a zip of about 1.4 MB, M5SE-T284) as a folder (`MW5SaveEditor.exe` beside its own
+   DLLs, not single-file: that tripped antivirus heuristics, M5SE-T126), plus `tools/package/Install-Requirements.bat`
+   (installs the .NET 10 Desktop Runtime with winget when missing), to `obj/package/MW5SaveEditor/`, with an `Addons` folder holding the JSON packs from `addons/`, and zips it to
+   `dist/MechWarrior5.SaveEditor-<version>.zip`. That staged folder is the payload to hash. It holds exactly one exe: the script strips the
+   runtime's `createdump.exe` (only a self-contained build has it) and the `WebView2Loader.dll` strays (NexusMods quarantine review, M5SE-T149) and fails if any other
    exe appears. It Authenticode-signs the exe when `MW5_SIGN_CERT_THUMBPRINT` (a cert in the user's store) or
    `MW5_SIGN_PFX` + `MW5_SIGN_PFX_PASSWORD` is set, and warns that it ships unsigned otherwise (M5SE-T282). Before the
    release goes up, `powershell -File tools/virustotal-check.ps1` (needs `VT_API_KEY`) looks the zip and its exe up on
