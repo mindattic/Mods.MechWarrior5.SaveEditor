@@ -16,8 +16,8 @@ Player documentation is in
 ## Scope
 
 The complete product, everything built and everything still to build, is specified in [SPEC.md](SPEC.md), with what
-will never be in it. The current finish line is [RELEASE.md](RELEASE.md): 7.0.0 on both NexusMods pages, proven in
-both games. After it, 8.0.0 brings Clans the same mod support Mercenaries has, and the product is finished.
+will never be in it. The current finish line is [RELEASE.md](RELEASE.md): 8.0.0 on both NexusMods pages, proven in
+both games. After it, 9.0.0 brings Clans the same mod support Mercenaries has, and the product is finished.
 
 ## Download
 
@@ -173,6 +173,15 @@ DLLs, zipped to `dist/`), bumps the version, writes the changelog, and cuts a Gi
 pages in `nexus.json`. `tools/AddonPack` generates add-on packs from a mod's files (see
 [docs/ADDONS.md](ADDONS.md)).
 
+- **Signing.** `tools/package.ps1` Authenticode-signs `MW5SaveEditor.exe` when a code-signing certificate is set:
+  `MW5_SIGN_CERT_THUMBPRINT` (a certificate in the Windows store) or `MW5_SIGN_PFX` with `MW5_SIGN_PFX_PASSWORD`.
+  Without one it builds an unsigned exe and says so.
+- **VirusTotal check.** `tools/virustotal-check.ps1` (needs `VT_API_KEY`) looks the zip and its exe up on VirusTotal by
+  SHA-256, without uploading anything, and fails if any engine flags them. Run it before a release goes to NexusMods,
+  which quarantines files that VirusTotal engines flag.
+- **Changelog.** The `## Changelog` below is the one changelog: the build copies it into the NexusMods description
+  (`tools/nexus-description.ps1`).
+
 ## How the save formats work
 
 - **Mercenaries** saves are header-less UE 4.26 tagged-property streams. `PersistentModelData` embeds
@@ -184,6 +193,19 @@ pages in `nexus.json`. `tools/AddonPack` generates add-on packs from a mod's fil
   [docs/research/clans-save-format.md](research/clans-save-format.md).
 
 ## Changelog
+
+### 8.0.0
+
+The editor itself is unchanged from 7.0.0: every save edit, page and setting works exactly as before.
+
+**Download**
+- `MW5SaveEditor.exe` can now be shipped with a digital signature, and each release is checked against VirusTotal
+  before it goes up, so antivirus scanners have less reason to distrust it.
+
+**Documentation**
+- The user guide, NexusMods description and project documents are brought up to date: the user guide has a What's new
+  for 7.0.0 and 8.0.0, its changelog link works again, and Clans 'Mech pictures are described as they really work
+  (Clans' own pictures with an Oodle DLL, Mercenaries pictures otherwise).
 
 ### 7.0.0
 

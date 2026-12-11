@@ -1,4 +1,4 @@
-# Screenshots for the README and the NexusMods page
+# Screenshots for the GitHub Page and the NexusMods page
 
 Every screenshot is generated from the real app, off-screen, at 1920×1080, on sandbox copies of real
 saves, so they always show the current UI:
@@ -9,7 +9,7 @@ dotnet test tests/MechWarrior5.SaveEditor.Headless.Tests --filter Category=Scree
 
 It overwrites the files in place, keeping their names:
 
-- `assets/mercs-01..10-*.png` and `assets/clans-01..10-*.png`: the README gallery.
+- `assets/mercs-01..10-*.png` and `assets/clans-01..10-*.png`: the GitHub Page gallery (`.github/brochure.json`).
 - `assets/nexus/01..06-*.png`: six feature images. The NexusMods descriptions carry no images (M5SE-T124),
   so these are spares for the GitHub Page or a future gallery.
 

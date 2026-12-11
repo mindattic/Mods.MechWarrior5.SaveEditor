@@ -132,8 +132,12 @@ Status is **built** (closed ticket, with evidence) or **MS-n**: the milestone in
 - **S5.2.1 Releases 5.0.0 and 6.0.0 on both pages** — M5SE-T136 — built
 - **S5.2.2 Release 7.0.0 on GitHub** — M5SE-T150 — built
 
-### E6. NexusMods 7.0.0 release — M5SE-T166 — MS-31
+### E6. NexusMods 8.0.0 release (named 7.0.0 until 2026-12-10) — M5SE-T166 — MS-31
 #### F6.1 Quarantine clearance — M5SE-T167 — MS-31
+- **T6.1.0 Signed exe and VirusTotal check** — M5SE-T282 — built
+  Acceptance: Given a code-signing certificate, when `tools/package.ps1` runs, then the exe is signed; given
+  `VT_API_KEY`, `tools/virustotal-check.ps1` reports each file's VirusTotal verdict without uploading it.
+- **T6.1.2 8.0.0 docs pass and version** — M5SE-T283 — MS-31
 - **T6.1.1 Quarantine letter for 7.0.0** — M5SE-T172 — MS-31
   Acceptance: Given the 7.0.0 one-exe zip, when NexusMods ticket 278393 is answered, then the pages may serve it.
 #### F6.2 7.0.0 on both pages — M5SE-T168 — MS-31
@@ -149,7 +153,7 @@ Status is **built** (closed ticket, with evidence) or **MS-n**: the milestone in
   Acceptance: Given an editor-written Mercenaries save, when it is loaded in game, then every edit is intact.
 
 ### E8. Clans plays modded — M5SE-T206 — MS-146
-#### F8.1 Clans mod reading and add-on packs — M5SE-T177 — MS-146 (requires M5SE-T174: 8.0.0 work starts once 7.0.0 is verified on both pages)
+#### F8.1 Clans mod reading and add-on packs — M5SE-T177 — MS-146 (requires M5SE-T174: 9.0.0 work starts once 8.0.0 is verified on both pages)
 - **S8.1.1 Clans mod reader** — M5SE-T158 — MS-146
   As a Clans player with mods installed, I want the mods' items, 'Mechs and value ranges in the pickers and limits,
   so that the editor follows my Clans mods as it follows Mercenaries mods.
@@ -159,9 +163,9 @@ Status is **built** (closed ticket, with evidence) or **MS-n**: the milestone in
   As a Clans player, I want an add-on pack to correct one Clans mod's values, so that a mod with wrong data still edits
   right. Acceptance: Given a pack for an installed, enabled Clans mod, when the editor starts, then its values apply;
   with the mod off, they don't.
-#### F8.2 8.0.0 polish and release — M5SE-T207 — MS-146
+#### F8.2 9.0.0 polish and release — M5SE-T207 — MS-146
 - **S8.2.1 Docs for Clans mod support** — M5SE-T208 — MS-146
-- **S8.2.2 Release 8.0.0** — M5SE-T209 — MS-146
+- **S8.2.2 Release 9.0.0** — M5SE-T209 — MS-146
 - **S8.2.3 Modded Clans save sign-off (owner hands-on)** — M5SE-T210 — MS-146
 
 ### E9. Electron app — M5SE-T218 — planned
@@ -221,10 +225,10 @@ The WPF app has no tray, deep links, single instance or saved window state, so n
 - **Standard install:** M5SE-T163 and M5SE-T164 sit here under M5SE-T211 (E6), related to MindAttic.Agency's deploy rollout MAT-T318.
 
 ## 7. Release sequence
-1. **MS-31 — 7.0.0 on NexusMods** (active, `docs/RELEASE.md`): E6, E7. 7.0.0 out of quarantine on both pages and
+1. **MS-31 — 8.0.0 on NexusMods** (active, `docs/RELEASE.md`): E6, E7. 8.0.0 out of quarantine on both pages and
    proven in both games.
-2. **MS-146 — 8.0.0: Clans mod parity** (planned): E8. Clans mods read like Mercenaries mods, Clans add-on packs,
-   ending with the 8.0.0 polish-and-release feature. When this is reached the product is finished; after it, it
+2. **MS-146 — 9.0.0: Clans mod parity** (planned): E8. Clans mods read like Mercenaries mods, Clans add-on packs,
+   ending with the 9.0.0 polish-and-release feature. When this is reached the product is finished; after it, it
    changes only for real bugs or a new game patch.
 
 ## 8. Change log
@@ -233,3 +237,4 @@ The WPF app has no tray, deep links, single instance or saved window state, so n
 | 2026-11-30 | Specification written from overview, BIBLE, RELEASE, the commit log and the ticket history. Clans mod parity (M5SE-T177, owner 2026-11-17) moved out of the 7.0.0 epic into its own 8.0.0 milestone, so the Nexus release no longer waits on a large new subsystem. | MAT-T387 |
 | 2026-11-30 | MAT-T462 single-source pass: 3 renamed (M5SE-T169, T206, T177), feature M5SE-T211 added for the standard install (M5SE-T163/T164 moved under it), 0 buckets dissolved, 1 requires added (M5SE-T177 after M5SE-T174), 0 platform re-points | MAT-T474 |
 | 2026-12-07 | E9 Electron app added (owner, MAT-T587): an Electron UI beside the WPF one, which stays. | M5SE-T281 |
+| 2026-12-10 | Versions renumbered (owner): the NexusMods release is 8.0.0 (7.0.0's editor, current docs, an exe that can be signed); Clans mod parity is 9.0.0. Signing and the VirusTotal check added under F6.1. A Python/HTML port was considered and declined. | M5SE-T282, M5SE-T283 |

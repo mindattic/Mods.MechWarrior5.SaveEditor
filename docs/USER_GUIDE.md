@@ -106,8 +106,9 @@ load-menu name, with campaign, date and Kerenskies. Autosaves are marked **AUTO*
     upgrades.
   - Mech experience (MXP) for each chassis you've earned it on.
   - Each value has quick +10, +100 and +1K buttons.
-- **Mechs.** Every mech with its picture (from an installed MechWarrior 5: Mercenaries, when there is one), variant, weight, installed gear and condition (READY or
-  DAMAGED). Tick mechs (or **Select damaged**), then:
+- **Mechs.** Every mech with its picture, variant, weight, installed gear and condition (READY or DAMAGED). The
+  picture is Clans' own when an Oodle DLL is on your PC (see [Troubleshooting](#troubleshooting)), otherwise the
+  Mercenaries picture of the same chassis from an installed MechWarrior 5: Mercenaries, otherwise its initials. Tick mechs (or **Select damaged**), then:
   - **Repair:** restores armor and every installed part to working order.
   - **Duplicate:** adds copies with the same loadout, fully repaired (up to 20 of each at a time), each
     with its own mech bay plan.
@@ -212,6 +213,21 @@ read, and the editor won't guess.
 | A batch button is greyed out | Tick at least one row first. Rows hidden by a search or filter are unticked. |
 | I want my original back | It was never changed. Load it from the game's menu. Editor saves keep their previous version as `.bak`. |
 
+## What's new in 8.0.0
+
+- The editor works exactly as in 7.0.0. The download can carry a digital signature, and each release is checked
+  against VirusTotal before it goes up.
+- This guide is up to date, including how Clans 'Mech pictures are chosen.
+
+## What's new in 7.0.0
+
+- The download holds one program, `MW5SaveEditor.exe`; two unused runtime tools that antivirus scanners disliked are gone.
+- Mercenaries: a Mech Lab refit no longer restores armor that was shot off, and negative armor can't be typed in;
+  damaged `.mw5company` and `.mw5loadout` files are refused up front instead of failing halfway.
+- Clans: removing every skill from your only skilled pilot no longer stops you adding skills again; Compatibility
+  says when its check is still running.
+- Both games: saves with unusual characters in their names open, and a corrupt save is reported instead of crashing.
+
 ## What's new in 6.0.0
 
 - Clans: a new Pilots page. Set each pilot's unspent XP and choose their skills yourself: add any of the
@@ -245,7 +261,7 @@ read, and the editor won't guess.
 - Safer saving: files are written to a temporary file first, and locked files no longer break the save list.
 - Everything translated in all six languages.
 
-The full list is in the [changelog](https://github.com/mindattic/Mods.MechWarrior5.SaveEditor#changelog).
+The full list is in the [changelog](https://github.com/mindattic/Mods.MechWarrior5.SaveEditor/blob/main/docs/overview.md#changelog).
 
 ## Credits
 

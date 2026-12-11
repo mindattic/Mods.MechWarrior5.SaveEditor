@@ -64,12 +64,12 @@
   },
   "status": {
     "stage": "Released",
-    "headline": "7.0.0 on GitHub; 6.0.0 on both NexusMods pages",
+    "headline": "8.0.0 next for both NexusMods pages; 6.0.0 there now",
     "text": [
-      "The editor covers both games across seven releases and three full bug sweeps. 7.0.0 is on GitHub now, and goes to both NexusMods pages once NexusMods' quarantine review clears.",
+      "The editor covers both games across seven releases and three full bug sweeps. 8.0.0 (the 7.0.0 editor with current docs and an exe that can be signed) goes to both NexusMods pages once NexusMods' quarantine review clears.",
       "After that it changes only for real bugs or a new game patch."
     ],
-    "milestone": "7.0.0 live on both NexusMods pages, out of quarantine, with editor-written saves confirmed loading in Mercenaries and in Clans."
+    "milestone": "8.0.0 live on both NexusMods pages, out of quarantine, with editor-written saves confirmed loading in Mercenaries and in Clans."
   },
   "callToAction": "Take command of your campaign",
   "links": [

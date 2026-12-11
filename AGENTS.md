@@ -43,7 +43,8 @@ Clans (mod 70). Every release goes to both.
 3. **Version:** the canonical version is `<Version>` in `Directory.Build.props`. Whole-number versions only,
    like every MindAttic app: each release bumps the major (1.0.0, 2.0.0, 3.0.0...), never a minor or patch.
    The owner lifted the 1.0.0 hold on 2026-11-10 and set 2.0.0 for the UI rewrite release.
-4. **Changelog:** keep a `## Changelog` section in `README.md`, newest first.
+4. **Changelog:** keep the `## Changelog` section in `docs/overview.md` (the former README; `README.md` is a wiki
+   pointer), newest first. `tools/nexus-description.ps1` copies it into the NexusMods description on every build.
 5. **Release:** cut a GitHub release with the zip attached. `.github/workflows/publish.yml` then downloads that
    release's own zip (`MechWarrior5.SaveEditor-<version>.zip`, fetched from the GitHub release so the bytes and SHA-256
    match) and uploads it as the main file to every target, using `NEXUSMODS_API_KEY`. There is no pointer zip any more

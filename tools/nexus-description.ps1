@@ -1,6 +1,7 @@
 <#
 .SYNOPSIS
-    Rewrites the Changelog section of docs\nexus\description.bbcode from README.md's "## Changelog", so the one
+    Rewrites the Changelog section of docs\nexus\description.bbcode from docs\overview.md's "## Changelog" (the
+    former README; README.md is now a pointer to the wiki, M5SE-T179), so the one
     NexusMods description (pasted on both pages) always carries every release's notes (M5SE-T132).
 
 .DESCRIPTION
@@ -15,13 +16,13 @@ param()
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 $utf8 = New-Object System.Text.UTF8Encoding($false)
-$readme = [IO.File]::ReadAllText((Join-Path $root 'README.md'), $utf8) -replace "`r`n", "`n"
+$readme = [IO.File]::ReadAllText((Join-Path $root 'docs\overview.md'), $utf8) -replace "`r`n", "`n"
 $descPath = Join-Path $root 'docs\nexus\description.bbcode'
 $desc = [IO.File]::ReadAllText($descPath, $utf8)
 $nl = if ($desc.Contains("`r`n")) { "`r`n" } else { "`n" }
 
 $m = [regex]::Match($readme, '(?ms)^## Changelog\n(.*?)(?=^## |\z)')
-if (-not $m.Success) { throw 'README.md has no "## Changelog" section.' }
+if (-not $m.Success) { throw 'docs\overview.md has no "## Changelog" section.' }
 
 function ConvertTo-Inline([string]$text) {
     $text = [regex]::Replace($text, '\[([^\]]+)\]\(([^)]+)\)', '[url=$2]$1[/url]')
