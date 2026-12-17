@@ -5,9 +5,9 @@
   It builds the latest checked-in version, not the working tree: it fetches origin, takes the newer of main and
   origin/main (origin/main when they've diverged), and builds a clean, temporary detached worktree of that commit.
   Uncommitted edits are never deployed. The shortcuts open the install folder's run.bat, rewritten on every run, which
-  asks first (MAT-T564): 1) Release reruns this script with no switches (it rebuilds only when the build inputs changed,
-  what /release does) and opens nothing; 2) Run opens the installed app (deploying first if nothing is installed yet);
-  3) Quit (Q too); 12 = Release, then Run (-Launch). This script itself never prompts, so agents and /release can run
+  asks first (MAT-T564, MAT-T702): [1] Run opens the installed app (deploying first if nothing is installed yet);
+  [2] Redeploy reruns this script with no switches (it rebuilds only when the build inputs changed, what /release
+  does) and opens nothing; [3] Exit (Q or X too); 21 = Redeploy, then Run (-Launch). This script itself never prompts, so agents and /release can run
   it unattended.
   settings.json beside the installed exe is kept across deploys.
 .PARAMETER Force
@@ -47,10 +47,10 @@ set "DEPLOY_PS1=$repo\run.ps1"
 set "APP_EXE=%~dp0$exeName.exe"
 echo.
 echo   $title
-echo     1^) Release  Build Release and install it (what /release does)
-echo     2^) Run      Start the installed copy
-echo     3^) Quit
-echo     12 = Release, then Run.
+echo     [1] Run       Start the installed copy
+echo     [2] Redeploy  Build Release and install it (what /release does)
+echo     [3] Exit
+echo     21 = Redeploy, then Run.
 echo.
 :menu
 set "PICK="
@@ -58,13 +58,17 @@ set /p "PICK=  Choose: "
 if not defined PICK exit /b 0
 set "PICK=%PICK: =%"
 if not defined PICK exit /b 0
-if "%PICK%"=="1" goto release
-if "%PICK%"=="2" goto run
-if "%PICK%"=="12" goto releaserun
+set "PICK=%PICK:[=%"
+set "PICK=%PICK:]=%"
+if not defined PICK exit /b 0
+if "%PICK%"=="1" goto run
+if "%PICK%"=="2" goto release
 if "%PICK%"=="21" goto releaserun
+if "%PICK%"=="12" goto releaserun
 if "%PICK%"=="3" exit /b 0
 if /i "%PICK%"=="q" exit /b 0
-echo   Pick 1, 2, 12 or 3.
+if /i "%PICK%"=="x" exit /b 0
+echo   Pick 1, 2, 21 or 3.
 goto menu
 :release
 if not exist "%DEPLOY_PS1%" (
