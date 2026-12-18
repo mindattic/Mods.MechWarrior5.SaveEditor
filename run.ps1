@@ -1,213 +1,93 @@
+#Requires -Version 5.1
 <#
 .SYNOPSIS
-  Builds MW5 Save Editor as one self-contained exe, installs it to <Release folder>\Mods.MechWarrior5.SaveEditor, and
-  (re)creates its Desktop and Start-menu shortcuts with the app's icon.
-  It builds the latest checked-in version, not the working tree: it fetches origin, takes the newer of main and
-  origin/main (origin/main when they've diverged), and builds a clean, temporary detached worktree of that commit.
-  Uncommitted edits are never deployed. The shortcuts open the install folder's run.bat, rewritten on every run, which
-  asks first (MAT-T564, MAT-T702): [1] Run opens the installed app (deploying first if nothing is installed yet);
-  [2] Redeploy reruns this script with no switches (it rebuilds only when the build inputs changed, what /release
-  does) and opens nothing; [3] Exit (Q or X too); 21 = Redeploy, then Run (-Launch). This script itself never prompts, so agents and /release can run
-  it unattended.
-  settings.json beside the installed exe is kept across deploys.
-.PARAMETER Force
-  Publish even when the installed exe was already built from the same build inputs.
-.PARAMETER Launch
-  Open the editor when done.
-.PARAMETER Republish
-  Same as -Force.
-.PARAMETER LauncherOnly
-  Only write the launcher and point the shortcuts at it, then exit: nothing is fetched, built, stopped or installed.
+    This repo's run menu: [1] Run  [2] Redeploy  [3] Exit  (the MindAttic standard, MAT-T279, MAT-T564, MAT-T702).
+
+.DESCRIPTION
+    Copied from MindAttic.Agency\shared\templates\run.ps1 (Write-RunPs1 in deploy-lib.ps1). run.bat beside it
+    (Write-RunBat) opens the same menu on a double-click. Everything else lives in deploy-lib.ps1's Invoke-AppRun:
+      [1] Run       the deployed copy, started the way a double-click would start it
+      [2] Redeploy  build Release and deploy it to <Release folder>\<repo> (what /release does)
+      [3] Exit
+    21 is Redeploy, then Run. An app that can play itself sets Tour below and gets [1] Play, [2] Redeploy,
+    [3] Tour, [4] Exit instead (23 is Redeploy, then Tour; -RunTour; MAT-T712).
+    -RunDebug (not on the menu) runs the repo's own Debug build: .NET from bin in this
+    console (extra arguments pass through), Unity/Unreal in the editor. Debug is never deployed.
+
+    Finding deploy-lib.ps1, first match wins:
+      1. $env:MINDATTIC_DEPLOY_LIB, the full path of a deploy-lib.ps1 (a dev copy, or a workspace elsewhere)
+      2. walking up from this folder, at each ancestor <dir>:
+           <dir>\MindAttic.Agency\shared\deploy-lib.ps1           (the canonical copy, current with main)
+           <dir>\mindattic-agent-standard\shared\deploy-lib.ps1   (the workspace-root mirror; lags until
+                                                                    sync-workspace-copy.ps1 runs)
+      3. the same two under the workspace root: $env:MINDATTIC_WORKSPACE, else Workspace in
+         %LOCALAPPDATA%\MindAttic\Setup\setup.json, else D:\Projects\MindAttic (repos in another workspace root,
+         e.g. D:\Projects\GunGreenEyes)
+
+    The repo's own differences go in the override block below (or in .agent\run.json; this block's keys win).
+
+    MW5 Save Editor's Redeploy is tools\deploy.ps1 -Out: it builds the latest checked-in main (not the working tree)
+    in a temporary worktree, with the add-on packs, and asks an open editor to close first. The script's own switches
+    still work here and run it directly (MAT-T715): -Republish (or -Force) installs even when nothing changed,
+    -Launch opens the editor afterwards, -LauncherOnly only rewrites the install folder's run.bat and the Desktop and
+    Start-menu shortcuts.
+
+.EXAMPLE
+    .\run.ps1                    the menu
+    .\run.ps1 -Redeploy -RunDebug --level 3     (a pass-through spelled like a common parameter, e.g. --verbose,
+                                                 is taken by PowerShell itself; put it in DebugArgs instead)
+    .\run.ps1 -RunRelease                       Run: the installed copy, no build
+    .\run.ps1 -Redeploy -RunRelease             Deploy & Run
+    .\run.ps1 -RunTour                          Tour: the installed copy playing itself (needs Tour below)
+    .\run.ps1 -Redeploy -DryRun  print what would be built and launched, do nothing
+    .\run.ps1 -Republish -Launch               tools\deploy.ps1: install the latest main, then open the editor
 #>
-param([switch]$Launch, [switch]$Force, [switch]$Republish, [switch]$LauncherOnly)
+param(
+    [switch]$Redeploy,
+    [switch]$RunDebug,
+    [switch]$RunRelease,
+    [switch]$RunTour,
+    [switch]$DryRun,
+    [switch]$Launch,
+    [switch]$Force,
+    [switch]$Republish,
+    [switch]$LauncherOnly,
+    [Parameter(ValueFromRemainingArguments = $true)][string[]]$AppArgs = @()
+)
 $ErrorActionPreference = 'Stop'
-$repo = $PSScriptRoot
-$name = 'Mods.MechWarrior5.SaveEditor'
-$exeName = 'MW5SaveEditor'
-$title = 'MW5 Save Editor'
-# The Release folder (MAT-T550): Get-MindAtticRelease in the workspace's mindattic-agent-standard\shared\paths.ps1.
-$pathsPs1 = $null
-for ($d = $repo; $d -and -not $pathsPs1; $d = Split-Path -Parent $d) {
-  $p = Join-Path $d 'mindattic-agent-standard\shared\paths.ps1'
-  if (Test-Path -LiteralPath $p) { $pathsPs1 = $p }
-}
-if (-not $pathsPs1) { throw 'mindattic-agent-standard\shared\paths.ps1 not found above this repo; it resolves the Release folder.' }
-. $pathsPs1
-$apps = Get-MindAtticRelease
-$dest = Join-Path $apps $name
-$exe = Join-Path $dest "$exeName.exe"
 
-$launcher = Join-Path $dest 'run.bat'
-New-Item -ItemType Directory -Force -Path $dest | Out-Null
-$launcherText = @"
-@echo off
-title $title
-rem Generated by $repo\run.ps1 - edits here are overwritten.
-set "DEPLOY_PS1=$repo\run.ps1"
-set "APP_EXE=%~dp0$exeName.exe"
-echo.
-echo   $title
-echo     [1] Run       Start the installed copy
-echo     [2] Redeploy  Build Release and install it (what /release does)
-echo     [3] Exit
-echo     21 = Redeploy, then Run.
-echo.
-:menu
-set "PICK="
-set /p "PICK=  Choose: "
-if not defined PICK exit /b 0
-set "PICK=%PICK: =%"
-if not defined PICK exit /b 0
-set "PICK=%PICK:[=%"
-set "PICK=%PICK:]=%"
-if not defined PICK exit /b 0
-if "%PICK%"=="1" goto run
-if "%PICK%"=="2" goto release
-if "%PICK%"=="21" goto releaserun
-if "%PICK%"=="12" goto releaserun
-if "%PICK%"=="3" exit /b 0
-if /i "%PICK%"=="q" exit /b 0
-if /i "%PICK%"=="x" exit /b 0
-echo   Pick 1, 2, 21 or 3.
-goto menu
-:release
-if not exist "%DEPLOY_PS1%" (
-    echo Repo not found at "%DEPLOY_PS1%" - nothing to release.
-    pause
-    exit /b 1
-)
-powershell -NoProfile -ExecutionPolicy Bypass -File "%DEPLOY_PS1%" %*
-if errorlevel 1 (
-    echo Release failed.
-    pause
-    exit /b 1
-)
-exit /b 0
-:releaserun
-if not exist "%DEPLOY_PS1%" (
-    echo Repo not found - opening the installed copy.
-    goto run
-)
-powershell -NoProfile -ExecutionPolicy Bypass -File "%DEPLOY_PS1%" -Launch %*
-if errorlevel 1 (
-    echo Release failed - opening the installed copy.
-    if exist "%APP_EXE%" start "" "%APP_EXE%"
-    pause
-)
-exit /b 0
-:run
-if not exist "%APP_EXE%" (
-    if exist "%DEPLOY_PS1%" (
-        echo $title is not installed yet - deploying it first.
-        goto releaserun
-    )
-    echo $title is not installed and its repo is missing.
-    pause
-    exit /b 1
-)
-start "" "%APP_EXE%"
-exit /b 0
-"@ -replace "`r?`n", "`r`n"  # CRLF: cmd can miss a goto label in an LF-only batch file
-# Only rewritten when it changed: the launcher is the batch file running this script, and cmd reads it as it goes.
-if (-not (Test-Path $launcher) -or (Get-Content -Raw $launcher) -ne $launcherText) {
-  Set-Content -LiteralPath $launcher -Value $launcherText -Encoding ascii -NoNewline
+# The override block: every key is optional; delete what you don't need. See deploy-lib.ps1's header for each key.
+$Override = @{
+    Exe  = 'MW5SaveEditor.exe'
+    Keep = @('settings.json', 'run.bat')
+    Plan = @{ Kind = 'outscript'; Script = "$PSScriptRoot\tools\deploy.ps1"; Param = 'Out' }
 }
 
-# A normal window (not minimized), so the launcher's menu shows.
-function New-Shortcut([string]$path) {
-  New-Item -ItemType Directory -Force -Path (Split-Path $path) | Out-Null
-  $shell = New-Object -ComObject WScript.Shell
-  $lnk = $shell.CreateShortcut($path)
-  $lnk.TargetPath = $launcher
-  $lnk.WorkingDirectory = $dest
-  $lnk.WindowStyle = 1
-  $lnk.IconLocation = "$exe,0"
-  $lnk.Description = 'Edit MechWarrior 5: Mercenaries and Clans saves.'
-  $lnk.Save()
-  Write-Host "Shortcut $path"
-}
-$desktopLnk = Join-Path ([Environment]::GetFolderPath('Desktop')) "$title.lnk"
-$startLnk = Join-Path ([Environment]::GetFolderPath('Programs')) "MindAttic\$title.lnk"
-if ($LauncherOnly) {
-  New-Shortcut $desktopLnk
-  New-Shortcut $startLnk
-  Write-Host "Wrote $launcher"
-  return
+if ($Launch -or $Force -or $Republish -or $LauncherOnly) {
+    $deploy = Join-Path $PSScriptRoot 'tools\deploy.ps1'
+    if ($DryRun) { Write-Host "  would run $deploy -Launch:$Launch -Force:$Force -Republish:$Republish -LauncherOnly:$LauncherOnly" -ForegroundColor Yellow; return }
+    & $deploy -Launch:$Launch -Force:$Force -Republish:$Republish -LauncherOnly:$LauncherOnly
+    return
 }
 
-# Windows PowerShell turns a native command's stderr into a terminating error under 'Stop', so git runs under 'Continue'.
-function Invoke-Git { $ErrorActionPreference = 'Continue'; $out = & git -C $repo @args 2>$null; if ($LASTEXITCODE -ne 0) { return $null }; $out }
-function Test-Ancestor($a, $b) { $ErrorActionPreference = 'Continue'; & git -C $repo merge-base --is-ancestor $a $b 2>$null; $LASTEXITCODE -eq 0 }
-
-$null = Invoke-Git fetch origin --quiet
-if ($LASTEXITCODE -ne 0) { Write-Host 'git fetch failed; deploying from the last fetched origin/main.' }
-$local = Invoke-Git rev-parse --verify --quiet 'refs/heads/main'
-$remote = Invoke-Git rev-parse --verify --quiet 'refs/remotes/origin/main'
-if (-not $remote) { $commit = $local }
-elseif (-not $local) { $commit = $remote }
-elseif (Test-Ancestor $local $remote) { $commit = $remote }
-elseif (Test-Ancestor $remote $local) { $commit = $local }
-else {
-  $commit = $remote
-  $unpushed = Invoke-Git log --oneline "$remote..$local" -- src shared assets Directory.Build.props global.json nuget.config
-  if ($unpushed) { Write-Warning "main has unpushed build changes that origin/main lacks; they aren't deployed:`n$($unpushed -join "`n")" }
-}
-if (-not $commit) { throw 'No main or origin/main commit to deploy.' }
-$short = $commit.Substring(0, 9)
-
-# What the exe is built from: the git tree ids of its build inputs at that commit, so a docs-only commit doesn't republish.
-$buildInputs = 'src', 'shared', 'assets', 'addons', 'Directory.Build.props', 'global.json', 'nuget.config'
-$buildKey = ($buildInputs | ForEach-Object { "$_=$(Invoke-Git rev-parse --verify --quiet "${commit}:$_")" }) -join ';'
-$stamp = Join-Path $dest 'deployed-build.txt'
-$deployedKey = if (Test-Path $stamp) { (Get-Content $stamp -TotalCount 1) } else { $null }
-$stale = $Force -or $Republish -or -not (Test-Path $exe) -or $deployedKey -ne $buildKey
-
-$snapshot = $null
-try {
-  if ($stale) {
-    $snapshot = Join-Path ([IO.Path]::GetTempPath()) "$name.deploy\$short"
-    if (Test-Path $snapshot) { $null = Invoke-Git worktree remove --force $snapshot; if (Test-Path $snapshot) { Remove-Item $snapshot -Recurse -Force } }
-    $null = Invoke-Git worktree prune
-    $null = Invoke-Git worktree add --detach $snapshot $commit
-    if ($LASTEXITCODE -ne 0) { throw "git worktree add $short failed ($LASTEXITCODE)" }
-
-    # Publish beside the snapshot first, so a failed build leaves the installed editor (and any open one) alone.
-    $staged = Join-Path $snapshot '.publish'
-    Write-Host "Publishing $title at $short"
-    dotnet publish (Join-Path $snapshot 'src\MechWarrior5.SaveEditor.App\MechWarrior5.SaveEditor.App.csproj') -c Release -r win-x64 --self-contained true `
-      -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=false `
-      -p:DebugType=None -p:GenerateDocumentationFile=false -o $staged --nologo -v quiet
-    if ($LASTEXITCODE -ne 0) { throw "dotnet publish failed ($LASTEXITCODE)" }
-
-    # Ask an open editor to close the normal way, so it can offer to save unsaved edits; never force-kill it.
-    $running = @(Get-Process $exeName -ErrorAction SilentlyContinue | Where-Object { $_.Path -and $_.Path -ieq $exe })
-    foreach ($p in $running) { $null = $p.CloseMainWindow() }
-    foreach ($p in $running) {
-      if (-not $p.WaitForExit(120000)) { throw "$title is still open (it may be asking about unsaved changes). Close it, then run this again." }
+function Find-DeployLib {
+    if ($env:MINDATTIC_DEPLOY_LIB -and (Test-Path -LiteralPath $env:MINDATTIC_DEPLOY_LIB)) { return $env:MINDATTIC_DEPLOY_LIB }
+    $roots = @()
+    $d = $PSScriptRoot
+    while ($d) { $roots += $d; $d = Split-Path -Parent $d }
+    $setup = if ($env:LOCALAPPDATA) { Join-Path $env:LOCALAPPDATA 'MindAttic\Setup\setup.json' }
+    $ws = $env:MINDATTIC_WORKSPACE
+    if (-not $ws -and $setup -and (Test-Path -LiteralPath $setup)) { try { $ws = (Get-Content -LiteralPath $setup -Raw | ConvertFrom-Json).Workspace } catch { } }
+    $roots += if ($ws) { $ws } else { 'D:\Projects\MindAttic' }
+    foreach ($r in $roots) {
+        foreach ($rel in 'MindAttic.Agency\shared\deploy-lib.ps1', 'mindattic-agent-standard\shared\deploy-lib.ps1') {
+            $p = Join-Path $r $rel
+            if (Test-Path -LiteralPath $p) { return $p }
+        }
     }
-
-    New-Item -ItemType Directory -Force $dest | Out-Null
-    Write-Host "Installing to $dest"
-    Copy-Item (Join-Path $staged '*') $dest -Recurse -Force
-    # The add-on packs sit in Addons beside the exe, as in the released zip (tools/package.ps1).
-    $addons = Join-Path $snapshot 'addons'
-    if (Test-Path $addons) {
-      New-Item -ItemType Directory -Force (Join-Path $dest 'Addons') | Out-Null
-      Copy-Item (Join-Path $addons '*.json') (Join-Path $dest 'Addons') -Force
-    }
-    Set-Content -Path $stamp -Encoding ascii -Value $buildKey, "commit=$commit"
-  } else {
-    Write-Host "$title is up to date ($short)."
-  }
-
-  New-Shortcut $desktopLnk
-  New-Shortcut $startLnk
-} finally {
-  if ($snapshot) {
-    $null = Invoke-Git worktree remove --force $snapshot
-    if (Test-Path $snapshot) { Remove-Item $snapshot -Recurse -Force -ErrorAction SilentlyContinue; $null = Invoke-Git worktree prune }
-  }
+    throw 'deploy-lib.ps1 not found: clone MindAttic.Agency beside this repo, or set MINDATTIC_DEPLOY_LIB to its path.'
 }
 
-Write-Host "Installed $exe"
-if ($Launch) { Start-Process $exe }
+. (Find-DeployLib)
+Invoke-AppRun -Repo $PSScriptRoot -Redeploy:$Redeploy -RunDebug:$RunDebug -RunRelease:$RunRelease -RunTour:$RunTour -DryRun:$DryRun `
+    -AppArgs $AppArgs -Override $Override
