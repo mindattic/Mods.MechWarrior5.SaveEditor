@@ -1,6 +1,10 @@
 <!-- mindattic:readme-pointer v1 | Generated from MindAttic.Agency/shared/readme-pointer (MAT-T355). The documentation lives on the MindAttic wiki; this repo's former README is docs/overview.md, which the wiki uses as its front page. Edit docs/, not this file. -->
 # Mods.MechWarrior5.SaveEditor
 
+<!-- mindattic:showcase -->
+**[&#9654; Watch the tour and see screenshots on mindattic.com](https://mindattic.com/projects/mods-mechwarrior5-saveeditor/)**
+<!-- /mindattic:showcase -->
+
 One save editor for MechWarrior 5: Mercenaries and MechWarrior 5: Clans - lossless save engine, follows your mods, never overwrites an original save, HUD-styled UI
 
 ## [Read the documentation &rarr;](https://mindattic.com/wiki/docs/index.php?title=Mods.MechWarrior5.SaveEditor)
