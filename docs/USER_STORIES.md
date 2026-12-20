@@ -232,3 +232,84 @@ _Nothing recorded yet._
 | M5SE-T209 | 2026-11-30 | chore | open | As a player, I download 8.0.0 from either NexusMods page or GitHub: one zip, byte for byte the same, recorded in .publish-state.json | — |
 | M5SE-T210 | 2026-11-30 | chore | open | Owner hands-on: an editor-written Clans save that uses a modded item loads in game with its edits intact | — |
 | M5SE-T211 | 2026-11-30 | chore | open | The editor installs and starts from the standard MindAttic apps location through the shared run menu, and the old install is gone | — |
+| M5SE-T212 | 2026-12-03 | fix | closed | Use the Release folder: one flat Release deploy, no C:\Apps or Debug/Release paths (MAT-T550) | f758bd3 |
+| M5SE-T213 | 2026-12-03 | chore | open | Where a non-epic ticket filed without a parent is seated and flagged, so none enters the plan unseated; move its children to where they really belong | — |
+| M5SE-T214 | 2026-12-03 | chore | closed | Where a non-epic ticket filed without a parent is seated and flagged, so none enters the plan unseated; move its children to where they really belong | children done |
+| M5SE-T215 | 2026-12-04 | fix | closed | run.bat menu: 1 Release (deploy only, what /release does), 2 Run, 3 Quit, replacing the hand-rolled 1 Deploy & Run / 2 Run (MAT-T564) | fed8f32 |
+| M5SE-T216 | 2026-12-04 | chore | closed | Where a non-epic ticket filed without a parent is seated and flagged, so none enters the plan unseated; move its children to where they really belong | children done |
+| M5SE-T217 | 2026-12-04 | feature | open | Intake works as one: wire its features together and prove the epic's acceptance end to end | — |
+| M5SE-T218 | 2026-12-07 | feature | open | The MW5 Save Editor gets an Electron desktop app (one app for Mercenaries and Clans) on the MindAttic.Components.Electron kit over a headless UiHost, at parity or better with the WPF app, which stays installed | — |
+| M5SE-T219 | 2026-12-07 | feature | open | The editor view models and shared seams run without WPF and are hosted by MechWarrior5.SaveEditor.UiHost; WPF reads the same model | — |
+| M5SE-T220 | 2026-12-07 | feature | open | Dialogs, settings, links, selection and mech art have UI-neutral seams in MechWarrior5.Shared.Ui | — |
+| M5SE-T221 | 2026-12-07 | feature | open | Move the UI-neutral services from Shared.Wpf into a new Shared.Ui and make dialogs async | — |
+| M5SE-T222 | 2026-12-07 | feature | open | The Mercenaries page view models live in MechWarrior5.SaveEditor.Presentation | — |
+| M5SE-T223 | 2026-12-07 | feature | open | New Presentation project with localization, rows and the Company, Factions and Pilots view models | — |
+| M5SE-T224 | 2026-12-07 | feature | open | Move the Mechs, MechRows, Inventory and LoadoutEditor view models into Presentation | — |
+| M5SE-T225 | 2026-12-07 | feature | open | The Clans view models live in MechWarrior5.SaveEditor.Presentation | — |
+| M5SE-T226 | 2026-12-07 | feature | open | Move the three Clans view-model files into Presentation/Clans without WPF types | — |
+| M5SE-T227 | 2026-12-07 | feature | open | The game shell, start and settings view models live in Presentation | — |
+| M5SE-T228 | 2026-12-07 | feature | open | Move ShellViewModel, MainViewModel, StartViewModel and SettingsViewModel into Presentation | — |
+| M5SE-T229 | 2026-12-07 | feature | open | MechWarrior5.SaveEditor.UiHost hosts the Presentation model on the Electron Bridge with a typed contract | — |
+| M5SE-T230 | 2026-12-07 | feature | open | New src/MechWarrior5.SaveEditor.UiHost hosts the Presentation model on MindAttic.Components.Electron.Host | — |
+| M5SE-T231 | 2026-12-07 | feature | open | src/MechWarrior5.SaveEditor.UiHost/contract/mw5saveeditor.contract.ts types every method, slice and event | — |
+| M5SE-T232 | 2026-12-07 | feature | open | src/MechWarrior5.SaveEditor.Electron opens the one-window, two-game editor shell on the kit and connects to the UiHost | — |
+| M5SE-T233 | 2026-12-07 | feature | wont-do | The Electron app opens one frameless window with the game tabs, HUD palettes and per-game sidebars, connected to the UiHost | duplicate of M5SE-T234 |
+| M5SE-T234 | 2026-12-07 | feature | open | The Electron app opens one frameless window with the game tabs, HUD palettes and per-game sidebars, connected to the UiHost | — |
+| M5SE-T235 | 2026-12-07 | feature | open | The renderer has the HUD pieces both games share: themed dialogs, check lists, mech art and the art lightbox | — |
+| M5SE-T236 | 2026-12-07 | feature | wont-do | The renderer has the HUD pieces both games share: themed dialogs, check lists, mech art and the art lightbox | duplicate of M5SE-T235 |
+| M5SE-T237 | 2026-12-07 | feature | open | Scaffold src/MechWarrior5.SaveEditor.Electron on the kit and connect main, preload and renderer to the UiHost | — |
+| M5SE-T238 | 2026-12-07 | feature | wont-do | Scaffold src/MechWarrior5.SaveEditor.Electron on the kit and connect main, preload and renderer to the UiHost | duplicate of M5SE-T237 |
+| M5SE-T239 | 2026-12-07 | feature | open | Frameless window, title bar with game tabs, Mercs and Clans HUD themes and both games' sidebars | — |
+| M5SE-T240 | 2026-12-07 | feature | wont-do | Renderer dialogs answering Bridge requests, the CheckList table, mech art and the lightbox, and the HUD controls | duplicate of M5SE-T241 |
+| M5SE-T241 | 2026-12-07 | feature | open | Renderer dialogs answering Bridge requests, the CheckList table, mech art and the lightbox, and the HUD controls | — |
+| M5SE-T242 | 2026-12-07 | feature | open | Both games' start (campaign picker) and settings pages in the Electron app, at parity or better | — |
+| M5SE-T243 | 2026-12-07 | feature | wont-do | The Mercenaries start page lists campaigns and saves and opens one | duplicate of M5SE-T244 |
+| M5SE-T244 | 2026-12-07 | feature | open | The Mercenaries start page lists campaigns and saves and opens one | — |
+| M5SE-T245 | 2026-12-07 | feature | open | The Clans start page lists campaigns and saves and opens one | — |
+| M5SE-T246 | 2026-12-07 | feature | open | Both games' settings pages: language, game folder, mods and add-ons | — |
+| M5SE-T247 | 2026-12-07 | feature | open | Port StartView.xaml and ClansStartView.xaml to renderer pages | — |
+| M5SE-T248 | 2026-12-07 | feature | open | Port SettingsView.xaml and ClansSettingsView.xaml to renderer pages | — |
+| M5SE-T249 | 2026-12-07 | feature | open | The Mercenaries editor pages and the Mech Lab in the Electron app, at parity or better | — |
+| M5SE-T250 | 2026-12-07 | feature | open | The Company page edits C-Bills, reputation, career and add-on compatibility | — |
+| M5SE-T251 | 2026-12-07 | feature | open | The Mechs page lists, filters, batch-edits and opens mechs in the Mech Lab | — |
+| M5SE-T252 | 2026-12-07 | feature | open | The Mech Lab edits a mech's loadout as a modal over the Mechs page | — |
+| M5SE-T253 | 2026-12-07 | feature | open | The Pilots page edits pilots and batch-edits checked pilots | — |
+| M5SE-T254 | 2026-12-07 | feature | open | The Inventory page lists and edits warehouse items | — |
+| M5SE-T255 | 2026-12-07 | feature | open | The Factions page edits faction reputation | — |
+| M5SE-T256 | 2026-12-07 | feature | open | Port CompanyView.xaml to pages/mercs/CompanyPage.tsx | — |
+| M5SE-T257 | 2026-12-07 | feature | open | Port MechsView.xaml to pages/mercs/MechsPage.tsx | — |
+| M5SE-T258 | 2026-12-07 | feature | open | Port LoadoutEditorWindow.xaml to a renderer modal | — |
+| M5SE-T259 | 2026-12-07 | feature | open | Port PilotsView.xaml to pages/mercs/PilotsPage.tsx | — |
+| M5SE-T260 | 2026-12-07 | feature | open | Port InventoryView.xaml and FactionsView.xaml to renderer pages | — |
+| M5SE-T261 | 2026-12-07 | feature | open | The Clans editor pages in the Electron app, at parity or better | — |
+| M5SE-T262 | 2026-12-07 | feature | open | The Clans Resources page edits the clan's resources | — |
+| M5SE-T263 | 2026-12-07 | feature | open | The Clans Mechs page lists and batch-edits mechs | — |
+| M5SE-T264 | 2026-12-07 | feature | open | The Clans Pilots page edits pilots | — |
+| M5SE-T265 | 2026-12-07 | feature | open | The Clans Inventory page edits warehouse items | — |
+| M5SE-T266 | 2026-12-07 | feature | open | The Clans Progress page edits campaign progress | — |
+| M5SE-T267 | 2026-12-07 | feature | open | Port ClansResourcesView.xaml and ClansProgressView.xaml to renderer pages | — |
+| M5SE-T268 | 2026-12-07 | feature | open | Port ClansMechsView.xaml to pages/clans/MechsPage.tsx | — |
+| M5SE-T269 | 2026-12-07 | feature | open | Port ClansPilotsView.xaml and ClansInventoryView.xaml to renderer pages | — |
+| M5SE-T270 | 2026-12-07 | feature | open | The Electron window keeps the WPF app's shortcuts, close guard and command-line save | — |
+| M5SE-T271 | 2026-12-07 | feature | open | Ctrl+O, Ctrl+S and Ctrl+Shift+S, the unsaved-changes guard on close, and a save path on the command line | — |
+| M5SE-T272 | 2026-12-07 | feature | open | Keyboard shortcuts, close confirmation and the command-line save in the Electron app | — |
+| M5SE-T273 | 2026-12-07 | chore | open | run.ps1 builds the UiHost and the Electron app and installs them beside MW5SaveEditor.exe | — |
+| M5SE-T274 | 2026-12-07 | chore | open | run.ps1 and /release build and install the Electron app to R:\Apps\Mods.MechWarrior5.SaveEditor beside the WPF exe | — |
+| M5SE-T275 | 2026-12-07 | chore | open | run.ps1 builds and installs the UiHost and Electron app beside the WPF exe | — |
+| M5SE-T276 | 2026-12-07 | chore | open | A recorded parity check, then the Electron app becomes the local default; the WPF app stays installed | — |
+| M5SE-T277 | 2026-12-07 | chore | open | Every WPF page, window and dialog is checked against the Electron app and the result recorded | — |
+| M5SE-T278 | 2026-12-07 | chore | open | Walk both UIs on save copies and record parity in docs/ELECTRON_PARITY.md | — |
+| M5SE-T279 | 2026-12-07 | chore | open | After the parity check, the Desktop and Start-menu shortcuts and run.bat Run open the Electron app | — |
+| M5SE-T280 | 2026-12-07 | chore | open | Point run.bat Run and the shortcuts at the Electron app | — |
+| M5SE-T281 | 2026-12-07 | docs | closed | docs/SPEC.md gets an Electron app section listing the epic's features and stories | e11673a |
+| M5SE-T282 | 2026-12-10 | chore | closed | Keep the exe for NexusMods: package.ps1 Authenticode-signs MW5SaveEditor.exe when a signing cert is configured, and a VirusTotal hash check runs on the zip before upload (owner chose this over a Python port, 2026-12-10) | 0e4f855 |
+| M5SE-T283 | 2026-12-10 | docs | closed | Run through the mod, bring every doc in line with the code, and bump the version to 8.0.0 (owner, 2026-12-10) | 9625890 |
+| M5SE-T284 | 2026-12-10 | feature | closed | Production publish profile: framework-dependent Release build (no bundled .NET runtime) for the smallest zip, plus a dependency script in the zip that checks for the .NET 10 Desktop Runtime and installs it with winget when missing (owner, 2026-12-10) | 7e4b739 |
+| M5SE-T285 | 2026-12-10 | chore | open | Both NexusMods pages (Mercs 1677, Clans 70) were deleted (owner, 2026-12-10). Ask Nexus support to restore them (cite ticket 278393); otherwise remake both from docs/NEXUS_PAGE.md and docs/nexus/*, upload dist/MechWarrior5.SaveEditor-8.0.0.zip, then put the new modId, modUid, fileId and URLs in nexus.json and replace the 1677/70 links across docs and description.bbcode. Old values: Mercs modUid 13310103651981 fileId 8404995; Clans modUid 29785598197830 fileId 8353350. | — |
+| M5SE-T286 | 2026-12-17 | feature | closed | run.bat and the installed launcher menu become [1] Run [2] Redeploy [3] Exit (21 = Redeploy, then Run), matching the workspace standard (MAT-T702) | 317e05f |
+| M5SE-T287 | 2026-12-17 | chore | closed | Where a non-epic ticket filed without a parent is seated and flagged, so none enters the plan unseated; move its children to where they really belong | children done |
+| M5SE-T288 | 2026-12-18 | fix | closed | run.ps1 had only -Launch/-Force/-Republish/-LauncherOnly and no CmdletBinding, so -Redeploy/-RunRelease/-DryRun were swallowed and a dry run did a real git fetch + worktree build; move it onto the shared run menu, keeping the launcher/republish paths (MAT-T715) | 093678d |
+| M5SE-T289 | 2026-12-18 | chore | closed | Where a non-epic ticket filed without a parent is seated and flagged, so none enters the plan unseated; move its children to where they really belong | children done |
+| M5SE-T290 | 2026-12-19 | feature | open | Every caller of Mods.MechWarrior5.SaveEditor's WPF app is listed in docs/ELECTRON-PORT.md as kept, repointed or shimmed, and src/MechWarrior5.SaveEditor.Electron/contract.ts with its generated C# declares every method and state path the WPF UI uses (MAT-T732, mindattic-agent-standard/docs/ELECTRON-STANDARD.md section 8 feature 1) | — |
+| M5SE-T291 | 2026-12-19 | docs | open | Mods.MechWarrior5.SaveEditor: write docs/ELECTRON-PORT.md, the caller inventory for the Electron port (mindattic-agent-standard/docs/ELECTRON-STANDARD.md section 6): grep the workspace D:\Projects\MindAttic (plus R:\Apps shortcuts, Auto.GamePlay's TourGroup entries and MindAttic.Scheduler jobs) for the exe built from Mods.MechWarrior5.SaveEditor/src/MechWarrior5.SaveEditor.App (and shared/src/MechWarrior5.Shared.Wpf, two shells), its command-line switches, named pipes, mutexes, x:// protocol, app-bus source names and every x:Name/AutomationId a tour, test or doc names; list each with file:line and mark it kept (UiHost or kit keeps it), repointed (a proposed task filed in the caller's repo) or shimmed (MindAttic.Components.Electron.Shim). Also record each WPF window/view with its XAML line count and the MainWindow size/min size for createApp({ window }). Shared.Wpf lives in the Mods.MechWarrior5.Shared subtree: list what else consumes it. Acceptance: docs-only commit; the repo still builds (dotnet build) | — |
+| M5SE-T292 | 2026-12-19 | feature | open | After the owner signs off the parity check (M5SE-T276), Mods.MechWarrior5.SaveEditor/src/MechWarrior5.SaveEditor.App (and shared/src/MechWarrior5.Shared.Wpf, two shells) with its tests, its MindAttic.Components.Wpf reference and App.xaml is deleted in one task and beside is removed from .agent/publish.json (MAT-T732 amends this epic's 'WPF stays installed'; mindattic-agent-standard/docs/ELECTRON-STANDARD.md section 1 rule 4) | — |
