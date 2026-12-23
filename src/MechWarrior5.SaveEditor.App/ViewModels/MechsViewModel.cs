@@ -195,12 +195,12 @@ public sealed partial class MechsViewModel : ObservableObject
 
     /// <summary>Adds every ticked variant in one pass and reports the outcome once.</summary>
     [RelayCommand]
-    private void AddSelected()
+    private async Task AddSelected()
     {
         var picks = _catalog.Where(r => r.IsChecked).Select(r => r.Variant).ToList();
         if (picks.Count == 0)
         {
-            _dialogs.Show(Loc.Text("nothing_selected", "Nothing selected"), Loc.Text("nothing_selected_text", "Tick the mechs you want (Shift+click selects a range, Ctrl+A selects everything shown), then add them."));
+            await _dialogs.Show(Loc.Text("nothing_selected", "Nothing selected"), Loc.Text("nothing_selected_text", "Tick the mechs you want (Shift+click selects a range, Ctrl+A selects everything shown), then add them."));
             return;
         }
 
@@ -229,7 +229,7 @@ public sealed partial class MechsViewModel : ObservableObject
         var message = added.Count > 0
             ? Loc.Text("requisition_done_text", "New mechs arrive with their factory loadouts. Save to write them to the campaign file.")
             : Loc.Text("requisition_none", "No mechs were added.");
-        _dialogs.Show(
+        await _dialogs.Show(
             added.Count > 0 ? Loc.Text("requisition_complete", "Requisition complete") : Loc.Text("requisition_failed", "Requisition failed"),
             message,
             skipped.Count == 0 ? DialogTone.Success : added.Count > 0 ? DialogTone.Warning : DialogTone.Error,
@@ -255,7 +255,7 @@ public sealed partial class MechsViewModel : ObservableObject
     }
 
     [RelayCommand]
-    private void RemoveSelected()
+    private async Task RemoveSelected()
     {
         var picks = Hangar.Where(r => r.IsChecked).ToList();
         if (picks.Count == 0)
@@ -266,48 +266,48 @@ public sealed partial class MechsViewModel : ObservableObject
         var cold = picks.Count(p => p.IsColdStorage);
         if (cold == 0)
         {
-            _dialogs.Show(Loc.Text("nothing_to_remove", "Nothing to remove"), Loc.Text("nothing_to_remove_text", "Only cold-storage mechs can be removed. MechBay mechs stay because your lances and pilots refer to them."), DialogTone.Warning);
+            await _dialogs.Show(Loc.Text("nothing_to_remove", "Nothing to remove"), Loc.Text("nothing_to_remove_text", "Only cold-storage mechs can be removed. MechBay mechs stay because your lances and pilots refer to them."), DialogTone.Warning);
             return;
         }
 
-        if (!_dialogs.Confirm(Loc.Text("remove_mechs", "Remove mechs"), Loc.Text("remove_mechs_text", "Remove {0} mech(s) from cold storage? This can't be undone after you save.", cold), Loc.Instance["remove"], DialogTone.Error))
+        if (!await _dialogs.Confirm(Loc.Text("remove_mechs", "Remove mechs"), Loc.Text("remove_mechs_text", "Remove {0} mech(s) from cold storage? This can't be undone after you save.", cold), Loc.Instance["remove"], DialogTone.Error))
         {
             return;
         }
 
         var result = _doc.Hangar.RemoveFromColdStorage(picks.Select(p => p.Record));
         RebuildHangar();
-        Report(Loc.Text("removed_cold", "Removed from cold storage"), result, r => $"{r.Code} {r.Variant?.ChassisName}");
+        await Report(Loc.Text("removed_cold", "Removed from cold storage"), result, r => $"{r.Code} {r.Variant?.ChassisName}");
     }
 
     [RelayCommand]
-    private void ResetSelected()
+    private async Task ResetSelected()
     {
         var picks = Hangar.Where(r => r.IsChecked).Select(r => r.Record).ToList();
         if (picks.Count == 0
-            || !_dialogs.Confirm(Loc.Text("reset_stock", "Reset to stock"), Loc.Text("reset_stock_text", "Replace the loadout of {0} mech(s) with their factory configuration? Installed weapons and equipment are not returned to inventory.", picks.Count), Loc.Text("reset", "Reset")))
+            || !await _dialogs.Confirm(Loc.Text("reset_stock", "Reset to stock"), Loc.Text("reset_stock_text", "Replace the loadout of {0} mech(s) with their factory configuration? Installed weapons and equipment are not returned to inventory.", picks.Count), Loc.Text("reset", "Reset")))
         {
             return;
         }
 
-        Report(Loc.Text("reset_stock_done", "Reset to stock loadout"), _doc.Hangar.ResetToStock(picks), r => $"{r.Code} {r.Variant?.ChassisName}");
+        await Report(Loc.Text("reset_stock_done", "Reset to stock loadout"), _doc.Hangar.ResetToStock(picks), r => $"{r.Code} {r.Variant?.ChassisName}");
     }
 
     /// <summary>Opens the Mech Lab for the given row, or for the single ticked hangar mech.</summary>
     [RelayCommand]
-    public void EditLoadout(HangarMechViewModel? row)
+    public async Task EditLoadout(HangarMechViewModel? row)
     {
         var picks = Hangar.Where(r => r.IsChecked).ToList();
         row ??= picks.Count == 1 ? picks[0] : null;
         if (row is null)
         {
-            _dialogs.Show(Loc.Text("pick_one", "Pick one mech"), Loc.Text("pick_one_text", "Tick exactly one hangar mech (or double-click it) to open it in the Mech Lab."));
+            await _dialogs.Show(Loc.Text("pick_one", "Pick one mech"), Loc.Text("pick_one_text", "Tick exactly one hangar mech (or double-click it) to open it in the Mech Lab."));
             return;
         }
 
         if (!row.Record.IsEditable)
         {
-            _dialogs.Show(Loc.Text("cant_edit_mech", "Can't edit this mech"), Loc.Text("cant_edit_mech_text", "Its data uses a layout this editor can't safely rewrite."), DialogTone.Warning);
+            await _dialogs.Show(Loc.Text("cant_edit_mech", "Can't edit this mech"), Loc.Text("cant_edit_mech_text", "Its data uses a layout this editor can't safely rewrite."), DialogTone.Warning);
             return;
         }
 
@@ -318,21 +318,21 @@ public sealed partial class MechsViewModel : ObservableObject
     }
 
     [RelayCommand]
-    private void RepairSelected() =>
+    private Task RepairSelected() =>
         Repair(Hangar.Where(r => r.IsChecked).Select(r => r.Record).ToList());
 
     [RelayCommand]
-    private void RepairAll() => Repair(Hangar.Select(r => r.Record).ToList());
+    private Task RepairAll() => Repair(Hangar.Select(r => r.Record).ToList());
 
-    private void Repair(List<MechRecord> picks)
+    private async Task Repair(List<MechRecord> picks)
     {
         if (picks.Count > 0)
         {
-            Report(Loc.Text("repaired", "Repaired"), _doc.Hangar.Repair(picks), r => $"{r.Code} {r.Variant?.ChassisName}");
+            await Report(Loc.Text("repaired", "Repaired"), _doc.Hangar.Repair(picks), r => $"{r.Code} {r.Variant?.ChassisName}");
         }
     }
 
-    private void Report(string title, BatchResult<MechRecord> result, Func<MechRecord, string> label)
+    private async Task Report(string title, BatchResult<MechRecord> result, Func<MechRecord, string> label)
     {
         var sections = new List<DialogSection>();
         if (result.Succeeded.Count > 0)
@@ -352,7 +352,7 @@ public sealed partial class MechsViewModel : ObservableObject
         }
         else
         {
-            _dialogs.Show(title, Loc.Text("save_to_keep_changes", "Save to keep the changes."), result.Succeeded.Count > 0 ? DialogTone.Warning : DialogTone.Error, [.. sections]);
+            await _dialogs.Show(title, Loc.Text("save_to_keep_changes", "Save to keep the changes."), result.Succeeded.Count > 0 ? DialogTone.Warning : DialogTone.Error, [.. sections]);
         }
 
         ClearHangarSelection();

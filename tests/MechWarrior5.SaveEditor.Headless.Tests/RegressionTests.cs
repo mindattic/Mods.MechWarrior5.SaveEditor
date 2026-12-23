@@ -352,8 +352,8 @@ public class RegressionTests
             Assert.That(withoutArt, Is.Empty, "variants whose data asset names no picture the paks hold");
             Assert.That(undecoded, Is.Empty, "chassis whose picture doesn't decode");
             Assert.That(atlas, Is.Not.Null);
-            Assert.That(atlas!.PixelWidth, Is.GreaterThanOrEqualTo(128));
-            Assert.That(atlas.IsFrozen, Is.True, "pictures cross threads");
+            Assert.That(atlas!.Width, Is.GreaterThanOrEqualTo(128));
+            Assert.That(MechWarrior5.Shared.Wpf.Services.MechPicture.ToBitmap(atlas)!.IsFrozen, Is.True, "pictures cross threads");
             Assert.That(timberWolf, Is.Not.Null, "a Clans chassis finds its Mercenaries picture by name");
             Assert.That(unknown, Is.Null);
         });

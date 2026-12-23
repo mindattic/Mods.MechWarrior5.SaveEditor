@@ -279,9 +279,9 @@ public sealed partial class MainViewModel : ObservableObject
             : CampaignLibrary.DefaultSaveRoot;
 
     /// <summary>Opens a save; returns false if the user cancelled or the file was rejected.</summary>
-    public bool OpenPath(string path)
+    public async Task<bool> OpenPath(string path)
     {
-        if (!ConfirmLeaveDocument())
+        if (!await ConfirmLeaveDocument())
         {
             return false;
         }
@@ -293,7 +293,7 @@ public sealed partial class MainViewModel : ObservableObject
         }
         catch (Exception e) when (e is SaveFormatException or IOException or UnauthorizedAccessException)
         {
-            _dialogs.Show(Loc.Text("cant_open_save", "Can't open save"), e.Message, DialogTone.Error);
+            await _dialogs.Show(Loc.Text("cant_open_save", "Can't open save"), e.Message, DialogTone.Error);
             return false;
         }
 
@@ -310,16 +310,16 @@ public sealed partial class MainViewModel : ObservableObject
     }
 
     /// <summary>Called by the main window before closing.</summary>
-    public bool ConfirmLeaveDocument()
+    public async Task<bool> ConfirmLeaveDocument()
     {
         if (Document is null || !IsDirty)
         {
             return true;
         }
 
-        return _dialogs.AskSaveChanges(SaveTitle!) switch
+        return await _dialogs.AskSaveChanges(SaveTitle!) switch
         {
-            true => TrySave(null),
+            true => await TrySave(null),
             false => true,
             null => false,
         };
@@ -328,30 +328,30 @@ public sealed partial class MainViewModel : ObservableObject
     public void ShowToast(string message) => Toast = message;
 
     [RelayCommand]
-    private void Browse()
+    private async Task Browse()
     {
-        if (_dialogs.PickSaveToOpen(DefaultFolder) is { } path)
+        if (await _dialogs.PickSaveToOpen(DefaultFolder) is { } path)
         {
-            OpenPath(path);
+            await OpenPath(path);
         }
     }
 
     [RelayCommand(CanExecute = nameof(HasDocument))]
-    private void Save() => TrySave(null);
+    private async Task Save() => await TrySave(null);
 
     [RelayCommand(CanExecute = nameof(HasDocument))]
-    private void SaveAs()
+    private async Task SaveAs()
     {
-        if (_dialogs.PickSaveAs(Document!.FilePath) is { } path)
+        if (await _dialogs.PickSaveAs(Document!.FilePath) is { } path)
         {
-            TrySave(path);
+            await TrySave(path);
         }
     }
 
     [RelayCommand(CanExecute = nameof(HasDocument))]
-    private void Close()
+    private async Task Close()
     {
-        if (!ConfirmLeaveDocument())
+        if (!await ConfirmLeaveDocument())
         {
             return;
         }
@@ -396,9 +396,9 @@ public sealed partial class MainViewModel : ObservableObject
     }
 
     /// <summary>Saves to <paramref name="path"/>, or by default to a new save (originals) or in place (editor saves).</summary>
-    private bool TrySave(string? path)
+    private async Task<bool> TrySave(string? path)
     {
-        if (!ConfirmAssetsResolve())
+        if (!await ConfirmAssetsResolve())
         {
             return false;
         }
@@ -410,7 +410,7 @@ public sealed partial class MainViewModel : ObservableObject
         }
         catch (Exception e) when (e is SaveFormatException or IOException or UnauthorizedAccessException)
         {
-            _dialogs.Show(Loc.Text("save_failed", "Save failed"), Loc.Text("save_failed_text", "Nothing was written. {0}", e.Message), DialogTone.Error);
+            await _dialogs.Show(Loc.Text("save_failed", "Save failed"), Loc.Text("save_failed_text", "Nothing was written. {0}", e.Message), DialogTone.Error);
             return false;
         }
 
@@ -447,7 +447,7 @@ public sealed partial class MainViewModel : ObservableObject
     /// Warns before saving when the edits added references the installed game and enabled mods don't
     /// have (references that were already unresolved, e.g. from disabled mods, don't count).
     /// </summary>
-    private bool ConfirmAssetsResolve()
+    private async Task<bool> ConfirmAssetsResolve()
     {
         if (_mechs.Game is not { } game || Document is not { } doc)
         {
@@ -456,7 +456,7 @@ public sealed partial class MainViewModel : ObservableObject
 
         doc.Hangar.Commit();
         var introduced = SaveValidator.Introduced(SaveValidator.FindMissing(doc.File, game.AssetNames), _baselineMissing);
-        return introduced.Count == 0 || _dialogs.Confirm(
+        return introduced.Count == 0 || await _dialogs.Confirm(
             Loc.Text("unknown_assets", "Unknown game assets"),
             Loc.Text("unknown_assets_text", "Your edits reference {0} asset(s) that aren't in the installed game or its enabled mods. The game may not load them. Save anyway?", introduced.Count)
             + "\n\n"

@@ -8,6 +8,9 @@ namespace MechWarrior5.SaveEditor.App;
 
 public partial class MainWindow : Window
 {
+    private bool _askingToExit;
+    private bool _exitConfirmed;
+
     public MainWindow()
     {
         InitializeComponent();
@@ -34,12 +37,45 @@ public partial class MainWindow : Window
     protected override void OnClosing(CancelEventArgs e)
     {
         CommitFocusedText();
-        if (DataContext is ShellViewModel shell && !shell.ConfirmExit())
+        if (_askingToExit)
         {
             e.Cancel = true;
         }
+        else if (!_exitConfirmed && DataContext is ShellViewModel shell)
+        {
+            // WPF wants the answer before this returns. The WPF dialogs have it by then; any other
+            // dialog service answers later, so stay open and close again once it has.
+            var confirm = shell.ConfirmExit();
+            if (confirm.IsCompleted)
+            {
+                e.Cancel = !confirm.GetAwaiter().GetResult();
+            }
+            else
+            {
+                e.Cancel = true;
+                CloseWhenConfirmed(confirm);
+            }
+        }
 
         base.OnClosing(e);
+    }
+
+    private async void CloseWhenConfirmed(Task<bool> confirm)
+    {
+        _askingToExit = true;
+        try
+        {
+            _exitConfirmed = await confirm;
+        }
+        finally
+        {
+            _askingToExit = false;
+        }
+
+        if (_exitConfirmed)
+        {
+            Close();
+        }
     }
 
     private void OnMinimize(object sender, RoutedEventArgs e) => WindowState = WindowState.Minimized;

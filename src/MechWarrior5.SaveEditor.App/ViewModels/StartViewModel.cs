@@ -41,11 +41,11 @@ public sealed partial class StartViewModel : ObservableObject
     }
 
     [RelayCommand]
-    private void Open(SaveInfo? save)
+    private async Task Open(SaveInfo? save)
     {
         if (save is not null)
         {
-            _main.OpenPath(save.Path);
+            await _main.OpenPath(save.Path);
         }
     }
 

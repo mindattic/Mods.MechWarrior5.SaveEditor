@@ -7,7 +7,7 @@ using MechWarrior5.SaveEditor.App.Clans.ViewModels;
 using MechWarrior5.SaveEditor.App.Services;
 using MechWarrior5.SaveEditor.App.ViewModels;
 using MechWarrior5.Shared.Saves;
-using MechWarrior5.Shared.Wpf.Services;
+using MechWarrior5.Shared.Ui.Services;
 using MechWarrior5.Shared.Wpf.Theme;
 using ClansPage = MechWarrior5.SaveEditor.App.Clans.ViewModels.Page;
 using MercsPage = MechWarrior5.SaveEditor.App.ViewModels.Page;
@@ -81,7 +81,7 @@ public partial class UiHeadlessTests
     {
         var (_, save) = SaveFixtures.MercsSaveOfKind("Manual");
         var (shell, window, dialogs) = Launch(clansFolder: null);
-        shell.OpenPath(save);
+        shell.OpenPath(save).GetAwaiter().GetResult();
         WaitForGameData(shell.Mercs);
         Assert.That(shell.Mercs.HasDocument, Is.True, string.Join(" | ", dialogs.Shown));
 
@@ -115,7 +115,7 @@ public partial class UiHeadlessTests
         AssertRenders(window, "Clans start");
         Assert.That(shell.Clans.Start.Saves, Is.Not.Empty, "start page lists the saves");
 
-        shell.OpenPath(save);
+        shell.OpenPath(save).GetAwaiter().GetResult();
         Assert.That(shell.Game, Is.EqualTo(Game.Clans), "a Clans save opens in the Clans editor");
         foreach (var page in Enum.GetValues<ClansPage>().Where(p => p != ClansPage.Start))
         {
@@ -153,8 +153,8 @@ public partial class UiHeadlessTests
         var (folder, clansSave) = SaveFixtures.ClansFolderCopy();
         var (shell, window, _) = Launch(clansFolder: folder);
 
-        shell.OpenPath(mercsSave);
-        shell.OpenPath(clansSave);
+        shell.OpenPath(mercsSave).GetAwaiter().GetResult();
+        shell.OpenPath(clansSave).GetAwaiter().GetResult();
         var clansTheme = ThemeManager.Current;
         shell.IsMercsGame = true;
         AssertRenders(window, "back to Mercenaries");

@@ -12,7 +12,8 @@ namespace MechWarrior5.SaveEditor.App;
 
 public partial class App : Application
 {
-    protected override void OnStartup(StartupEventArgs e)
+    // async void: it runs on the dispatcher, so a failure in the awaited open still reaches OnUnhandledException.
+    protected override async void OnStartup(StartupEventArgs e)
     {
         base.OnStartup(e);
         DispatcherUnhandledException += OnUnhandledException;
@@ -46,13 +47,13 @@ public partial class App : Application
 
         if (e.Args.FirstOrDefault(File.Exists) is { } path)
         {
-            shell.OpenPath(path);
+            await shell.OpenPath(path);
         }
     }
 
     private static void OnUnhandledException(object sender, DispatcherUnhandledExceptionEventArgs e)
     {
-        new DialogService().Show(
+        _ = new DialogService().Show(
             Loc.Text("unexpected_error", "Unexpected error"),
             Loc.Text("unexpected_error_text", "{0}\n\nYour save on disk was not modified. Use Save As to keep any edits in a separate file.", e.Exception.Message),
             DialogTone.Error);

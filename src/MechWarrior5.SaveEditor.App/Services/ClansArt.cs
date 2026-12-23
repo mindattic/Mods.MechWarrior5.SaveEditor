@@ -1,6 +1,4 @@
 using System.IO;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
 using MechWarrior5.Mercs.SaveEditor.Core.Catalog;
 using MechWarrior5.Shared.Assets;
 
@@ -80,7 +78,7 @@ public sealed class ClansArt
     }
 
     /// <summary>The chassis' picture ("Shadow Hawk IIC" is <c>Shadowhawkiic_Icon_UIX</c>), or null.</summary>
-    public BitmapSource? Load(string chassis)
+    public DecodedTexture? Load(string chassis)
     {
         if (!_icons.TryGetValue(Key(chassis), out var icon))
         {
@@ -92,14 +90,7 @@ public sealed class ClansArt
             var package = icon.Container.Read(icon.Chunk, (method, data, size) =>
                 string.Equals(method, "Oodle", StringComparison.OrdinalIgnoreCase) ? _oodle.Decompress(data, size)
                     : throw new InvalidDataException($"unsupported compression {method}"));
-            if (TextureDecoder.DecodeZen(package) is not { } picture)
-            {
-                return null;
-            }
-
-            var bitmap = BitmapSource.Create(picture.Width, picture.Height, 96, 96, PixelFormats.Bgra32, null, picture.Bgra, picture.Width * 4);
-            bitmap.Freeze();
-            return bitmap;
+            return TextureDecoder.DecodeZen(package);
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException or InvalidDataException or ArgumentException or MechWarrior5.Shared.Unreal.SaveFormatException)
         {

@@ -1,10 +1,12 @@
 using System.IO;
 using System.Windows;
 using Microsoft.Win32;
+using MechWarrior5.Shared.Ui.Services;
 using MechWarrior5.Shared.Wpf.Dialogs;
 
 namespace MechWarrior5.Shared.Wpf.Services;
 
+/// <summary>The WPF dialogs. They are modal, so every task returned here is already complete.</summary>
 public sealed class DialogService : IDialogService
 {
     /// <summary>Translates this service's own wording: (key, English) to text. The app sets it; English by default.</summary>
@@ -12,7 +14,7 @@ public sealed class DialogService : IDialogService
 
     private static string SaveFilter => Text("dlg_save_filter", "MW5 campaign save (*.sav)|*.sav|All files (*.*)|*.*");
 
-    public string? PickSaveToOpen(string? initialFolder)
+    public Task<string?> PickSaveToOpen(string? initialFolder)
     {
         var dialog = new OpenFileDialog
         {
@@ -20,10 +22,10 @@ public sealed class DialogService : IDialogService
             Filter = SaveFilter,
             InitialDirectory = Directory.Exists(initialFolder) ? initialFolder : string.Empty,
         };
-        return dialog.ShowDialog(Owner) == true ? dialog.FileName : null;
+        return Task.FromResult(dialog.ShowDialog(Owner) == true ? dialog.FileName : null);
     }
 
-    public string? PickSaveAs(string currentPath)
+    public Task<string?> PickSaveAs(string currentPath)
     {
         var dialog = new SaveFileDialog
         {
@@ -33,36 +35,39 @@ public sealed class DialogService : IDialogService
             FileName = Path.GetFileName(currentPath),
             OverwritePrompt = true,
         };
-        return dialog.ShowDialog(Owner) == true ? dialog.FileName : null;
+        return Task.FromResult(dialog.ShowDialog(Owner) == true ? dialog.FileName : null);
     }
 
-    public string? PickFileToOpen(string title, string filter)
+    public Task<string?> PickFileToOpen(string title, string filter)
     {
         var dialog = new OpenFileDialog { Title = title, Filter = filter };
-        return dialog.ShowDialog(Owner) == true ? dialog.FileName : null;
+        return Task.FromResult(dialog.ShowDialog(Owner) == true ? dialog.FileName : null);
     }
 
-    public string? PickFileToSave(string title, string defaultName, string filter)
+    public Task<string?> PickFileToSave(string title, string defaultName, string filter)
     {
         var dialog = new SaveFileDialog { Title = title, Filter = filter, FileName = defaultName, OverwritePrompt = true };
-        return dialog.ShowDialog(Owner) == true ? dialog.FileName : null;
+        return Task.FromResult(dialog.ShowDialog(Owner) == true ? dialog.FileName : null);
     }
 
-    public void Show(string title, string message, DialogTone tone = DialogTone.Info, params DialogSection[] sections) =>
+    public Task Show(string title, string message, DialogTone tone = DialogTone.Info, params DialogSection[] sections)
+    {
         MessageDialog.Run(Owner, new MessageDialogModel(title, message, tone, sections, Text("dlg_ok", "OK"), null, null));
+        return Task.CompletedTask;
+    }
 
-    public bool Confirm(string title, string message, string confirmText, DialogTone tone = DialogTone.Warning) =>
-        MessageDialog.Run(Owner, new MessageDialogModel(title, message, tone, [], confirmText, Text("dlg_cancel", "Cancel"), null)) == true;
+    public Task<bool> Confirm(string title, string message, string confirmText, DialogTone tone = DialogTone.Warning) =>
+        Task.FromResult(MessageDialog.Run(Owner, new MessageDialogModel(title, message, tone, [], confirmText, Text("dlg_cancel", "Cancel"), null)) == true);
 
-    public bool? AskSaveChanges(string fileName) =>
-        MessageDialog.Run(Owner, new MessageDialogModel(
+    public Task<bool?> AskSaveChanges(string fileName) =>
+        Task.FromResult(MessageDialog.Run(Owner, new MessageDialogModel(
             Text("dlg_unsaved_changes", "Unsaved changes"),
             string.Format(System.Globalization.CultureInfo.CurrentCulture, Text("dlg_save_changes_first", "Save your changes to {0} first?"), fileName),
             DialogTone.Warning,
             [],
             Text("dlg_save", "Save"),
             Text("dlg_cancel", "Cancel"),
-            Text("dlg_discard", "Discard")));
+            Text("dlg_discard", "Discard"))));
 
     private static Window? Owner => Application.Current?.MainWindow is { IsLoaded: true } w ? w : null;
 }

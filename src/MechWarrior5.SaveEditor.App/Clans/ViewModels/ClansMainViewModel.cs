@@ -184,7 +184,7 @@ public sealed partial class ClansMainViewModel : ObservableObject
 
     public void SaveSettings() => _settings.Save();
 
-    public void ShowError(string message) => _dialogs.Show(Loc.Text("error", "Error"), message, DialogTone.Error);
+    public Task ShowError(string message) => _dialogs.Show(Loc.Text("error", "Error"), message, DialogTone.Error);
 
     public void ShowToast(string message)
     {
@@ -200,9 +200,9 @@ public sealed partial class ClansMainViewModel : ObservableObject
         RefreshSummary();
     }
 
-    public void OpenPath(string path)
+    public async Task OpenPath(string path)
     {
-        if (!ConfirmLeaveDocument())
+        if (!await ConfirmLeaveDocument())
         {
             return;
         }
@@ -214,7 +214,7 @@ public sealed partial class ClansMainViewModel : ObservableObject
         }
         catch (Exception e) when (e is SaveFormatException or IOException or UnauthorizedAccessException or InvalidOperationException)
         {
-            _dialogs.Show(Loc.Text("cant_open_save", "Can't open save"), e.Message, DialogTone.Error);
+            await _dialogs.Show(Loc.Text("cant_open_save", "Can't open save"), e.Message, DialogTone.Error);
             return;
         }
 
@@ -258,17 +258,17 @@ public sealed partial class ClansMainViewModel : ObservableObject
     }
 
     /// <summary>Asks about unsaved edits; false means stay.</summary>
-    public bool ConfirmLeaveDocument()
+    public async Task<bool> ConfirmLeaveDocument()
     {
         if (!IsDirty || Document is null)
         {
             return true;
         }
 
-        switch (_dialogs.AskSaveChanges(SaveName))
+        switch (await _dialogs.AskSaveChanges(SaveName))
         {
             case true:
-                return SaveCore();
+                return await SaveCore();
             case false:
                 return true;
             default:
@@ -298,21 +298,21 @@ public sealed partial class ClansMainViewModel : ObservableObject
     }
 
     [RelayCommand]
-    private void Browse()
+    private async Task Browse()
     {
-        if (_dialogs.PickSaveToOpen(SaveFolder) is { } path)
+        if (await _dialogs.PickSaveToOpen(SaveFolder) is { } path)
         {
-            OpenPath(path);
+            await OpenPath(path);
         }
     }
 
     [RelayCommand]
-    private void Save() => SaveCore();
+    private async Task Save() => await SaveCore();
 
     [RelayCommand]
-    private void Close()
+    private async Task Close()
     {
-        if (ConfirmLeaveDocument())
+        if (await ConfirmLeaveDocument())
         {
             Document = null;
             Compatibility = [];
@@ -321,7 +321,7 @@ public sealed partial class ClansMainViewModel : ObservableObject
         }
     }
 
-    private bool SaveCore()
+    private async Task<bool> SaveCore()
     {
         if (Document is null)
         {
@@ -330,7 +330,7 @@ public sealed partial class ClansMainViewModel : ObservableObject
 
         if (string.IsNullOrWhiteSpace(SaveName))
         {
-            _dialogs.Show(Loc.Text("clans_name_the_save", "Name the save"), Loc.Text("clans_name_the_save_text", "Give the save a name; it is how the game's load menu will list it."), DialogTone.Warning);
+            await _dialogs.Show(Loc.Text("clans_name_the_save", "Name the save"), Loc.Text("clans_name_the_save_text", "Give the save a name; it is how the game's load menu will list it."), DialogTone.Warning);
             return false;
         }
 
@@ -352,7 +352,7 @@ public sealed partial class ClansMainViewModel : ObservableObject
         }
         catch (Exception e) when (e is SaveFormatException or IOException or UnauthorizedAccessException or InvalidOperationException)
         {
-            _dialogs.Show(Loc.Text("save_failed", "Save failed"), Loc.Text("clans_save_failed_text", "Nothing was overwritten. {0}", e.Message), DialogTone.Error);
+            await _dialogs.Show(Loc.Text("save_failed", "Save failed"), Loc.Text("clans_save_failed_text", "Nothing was overwritten. {0}", e.Message), DialogTone.Error);
             return false;
         }
     }

@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>MechWarrior5.Shared.Ui</RootNamespace>
+    <Description>UI-neutral seams of the MechWarrior 5 editors: async dialogs, 'Mech picture source, settings, Sarna links, tickable rows. No WPF.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\MechWarrior5.Shared\MechWarrior5.Shared.csproj" />
+  </ItemGroup>
+
+</Project>

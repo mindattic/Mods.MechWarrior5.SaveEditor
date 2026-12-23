@@ -29,7 +29,7 @@ public partial class UiHeadlessTests
             editor.MaxArmorCommand.Execute(null);
         });
         var (shell, window, dialogs) = Launch(clansFolder: null, lab);
-        shell.OpenPath(save);
+        shell.OpenPath(save).GetAwaiter().GetResult();
         WaitForGameData(shell.Mercs);
         var m = shell.Mercs;
         Assert.That(m.HasDocument, Is.True, string.Join(" | ", dialogs.Shown));
@@ -161,7 +161,7 @@ public partial class UiHeadlessTests
         var (folder, save) = SaveFixtures.ClansSaveOfKind("ManualSave");
         var (shell, window, dialogs) = Launch(clansFolder: folder);
         shell.IsClansGame = true;
-        shell.OpenPath(save);
+        shell.OpenPath(save).GetAwaiter().GetResult();
         var c = shell.Clans;
         Assert.That(c.HasDocument, Is.True, string.Join(" | ", dialogs.Shown));
 

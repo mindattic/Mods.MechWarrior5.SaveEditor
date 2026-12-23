@@ -204,15 +204,15 @@ public sealed partial class CompanyViewModel : ObservableObject
     private void MaxCBills() => CBills = GameRules.Limits.MaxCBills;
 
     [RelayCommand]
-    private void MoveDate()
+    private async Task MoveDate()
     {
         if (!DateTime.TryParseExact(DateText.Trim(), "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out var date))
         {
-            _dialogs.Show(Loc.Text("invalid_date", "Invalid date"), Loc.Text("invalid_date_text", "Use the form YYYY-MM-DD, e.g. 3049-05-01."), DialogTone.Error);
+            await _dialogs.Show(Loc.Text("invalid_date", "Invalid date"), Loc.Text("invalid_date_text", "Use the form YYYY-MM-DD, e.g. 3049-05-01."), DialogTone.Error);
             return;
         }
 
-        if (!_dialogs.Confirm(Loc.Text("move_calendar_title", "Move the calendar"),
+        if (!await _dialogs.Confirm(Loc.Text("move_calendar_title", "Move the calendar"),
                 Loc.Text("move_calendar_text", "Move the campaign to {0:d MMMM yyyy}? Payroll, injuries, contracts and every other dated event move with it, so their timing is kept.", date),
                 Loc.Text("move_date", "Move date")))
         {
@@ -226,12 +226,12 @@ public sealed partial class CompanyViewModel : ObservableObject
         }
         catch (ArgumentOutOfRangeException e)
         {
-            _dialogs.Show(Loc.Text("invalid_date", "Invalid date"), e.Message.Split(" (Parameter")[0], DialogTone.Error);
+            await _dialogs.Show(Loc.Text("invalid_date", "Invalid date"), e.Message.Split(" (Parameter")[0], DialogTone.Error);
             return;
         }
 
         OnPropertyChanged(nameof(CampaignDate));
-        _dialogs.Show(Loc.Text("calendar_moved", "Calendar moved"), days == 0
+        await _dialogs.Show(Loc.Text("calendar_moved", "Calendar moved"), days == 0
             ? Loc.Text("calendar_same", "The campaign is already on that date.")
             : days > 0
                 ? Loc.Text("calendar_forward", "Moved {0:N0} days forward. Save to keep it.", days)
@@ -239,10 +239,10 @@ public sealed partial class CompanyViewModel : ObservableObject
     }
 
     [RelayCommand]
-    private void Export()
+    private async Task Export()
     {
         var name = string.Concat(CompanyName.Split(Path.GetInvalidFileNameChars())) + CompanyPackage.Extension;
-        if (_dialogs.PickFileToSave(Loc.Text("dlg_export_company", "Export company"), name, $"MW5 company (*{CompanyPackage.Extension})|*{CompanyPackage.Extension}") is not { } path)
+        if (await _dialogs.PickFileToSave(Loc.Text("dlg_export_company", "Export company"), name, $"MW5 company (*{CompanyPackage.Extension})|*{CompanyPackage.Extension}") is not { } path)
         {
             return;
         }
@@ -254,19 +254,19 @@ public sealed partial class CompanyViewModel : ObservableObject
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException)
         {
-            _dialogs.Show(Loc.Text("cant_export", "Can't export"), e.Message, DialogTone.Error);
+            await _dialogs.Show(Loc.Text("cant_export", "Can't export"), e.Message, DialogTone.Error);
             return;
         }
 
-        _dialogs.Show(Loc.Text("company_exported", "Company exported"),
+        await _dialogs.Show(Loc.Text("company_exported", "Company exported"),
             Loc.Text("company_exported_text", "{0} mechs, {1} pilots and {2} inventory stacks written to {3}.", package.Mechs.Count, package.Pilots.Count, package.Inventory.Count, Path.GetFileName(path)),
             DialogTone.Success);
     }
 
     [RelayCommand]
-    private void Import()
+    private async Task Import()
     {
-        if (_dialogs.PickFileToOpen(Loc.Text("dlg_import_company", "Import company"), $"MW5 company (*{CompanyPackage.Extension})|*{CompanyPackage.Extension}") is not { } path)
+        if (await _dialogs.PickFileToOpen(Loc.Text("dlg_import_company", "Import company"), $"MW5 company (*{CompanyPackage.Extension})|*{CompanyPackage.Extension}") is not { } path)
         {
             return;
         }
@@ -278,11 +278,11 @@ public sealed partial class CompanyViewModel : ObservableObject
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException or InvalidDataException or System.Text.Json.JsonException)
         {
-            _dialogs.Show(Loc.Text("cant_import", "Can't import"), e.Message, DialogTone.Error);
+            await _dialogs.Show(Loc.Text("cant_import", "Can't import"), e.Message, DialogTone.Error);
             return;
         }
 
-        if (!_dialogs.Confirm(Loc.Text("import_company_title", "Import company"),
+        if (!await _dialogs.Confirm(Loc.Text("import_company_title", "Import company"),
                 Loc.Text("import_company_text", "Add {0}'s {1} mechs (to cold storage), {2} pilots and {3} inventory stacks to this campaign?", package.Company, package.Mechs.Count, package.Pilots.Count, package.Inventory.Count),
                 Loc.Text("import_button", "Import")))
         {
@@ -296,7 +296,7 @@ public sealed partial class CompanyViewModel : ObservableObject
         Add(Loc.Instance["inventory"], report.Inventory);
         _imported();
         Refresh();
-        _dialogs.Show(Loc.Text("company_imported", "Company imported"), Loc.Text("save_to_keep", "Save to keep it."),
+        await _dialogs.Show(Loc.Text("company_imported", "Company imported"), Loc.Text("save_to_keep", "Save to keep it."),
             sections.Any(s => s.Tone == DialogTone.Warning) ? DialogTone.Warning : DialogTone.Success, [.. sections]);
 
         void Add(string what, BatchResult<string> result)

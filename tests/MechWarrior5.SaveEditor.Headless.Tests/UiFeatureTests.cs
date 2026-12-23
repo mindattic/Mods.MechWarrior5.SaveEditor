@@ -6,7 +6,7 @@ using MechWarrior5.Mercs.SaveEditor.Core.Saves;
 using MechWarrior5.SaveEditor.App.Localization;
 using MechWarrior5.SaveEditor.App.Services;
 using MechWarrior5.SaveEditor.App.ViewModels;
-using MechWarrior5.Shared.Wpf.Services;
+using MechWarrior5.Shared.Ui.Services;
 using ClansPage = MechWarrior5.SaveEditor.App.Clans.ViewModels.Page;
 using MercsPage = MechWarrior5.SaveEditor.App.ViewModels.Page;
 
@@ -27,7 +27,7 @@ public partial class UiHeadlessTests
         var (folder, save) = SaveFixtures.MercsSaveOfKind("Manual");
         var hash = SaveFixtures.Hash(save);
         var (shell, _, dialogs) = Launch(clansFolder: null);
-        shell.OpenPath(save);
+        shell.OpenPath(save).GetAwaiter().GetResult();
         var m = shell.Mercs;
 
         m.Company!.CBills = 4_242_424;
@@ -64,12 +64,12 @@ public partial class UiHeadlessTests
         var (_, second) = SaveFixtures.MercsSaveOfKind("Manual");
         var firstHash = SaveFixtures.Hash(first);
         var (shell, _, dialogs) = Launch(clansFolder: null);
-        shell.OpenPath(first);
+        shell.OpenPath(first).GetAwaiter().GetResult();
         var m = shell.Mercs;
 
         m.Company!.CBills = 7_777;
         dialogs.SaveChangesAnswer = null;
-        Assert.That(shell.Mercs.OpenPath(second), Is.False, "Cancel keeps the open save");
+        Assert.That(shell.Mercs.OpenPath(second).GetAwaiter().GetResult(), Is.False, "Cancel keeps the open save");
         Assert.Multiple(() =>
         {
             Assert.That(m.Document!.FilePath, Is.EqualTo(first));
@@ -78,7 +78,7 @@ public partial class UiHeadlessTests
         });
 
         dialogs.SaveChangesAnswer = true;
-        Assert.That(shell.Mercs.OpenPath(second), Is.True, "Save, then open the other save");
+        Assert.That(shell.Mercs.OpenPath(second).GetAwaiter().GetResult(), Is.True, "Save, then open the other save");
         var written = Directory.EnumerateFiles(Path.GetDirectoryName(first)!, "*.sav")
             .Where(f => f != first && EditorStamp.FileHasStamp(f)).ToList();
         Assert.Multiple(() =>
@@ -91,7 +91,7 @@ public partial class UiHeadlessTests
 
         m.Company!.CBills = 1;
         dialogs.SaveChangesAnswer = false;
-        Assert.That(shell.Mercs.OpenPath(first), Is.True, "Discard opens the other save");
+        Assert.That(shell.Mercs.OpenPath(first).GetAwaiter().GetResult(), Is.True, "Discard opens the other save");
         Assert.That(m.Company!.CBills, Is.Not.EqualTo(1), "the discarded edit is gone");
         Assert.That(dialogs.SaveChangesAsked, Is.EqualTo(3));
     }
@@ -102,7 +102,7 @@ public partial class UiHeadlessTests
         var (folder, save) = SaveFixtures.MercsCampaignCopy();
         var (_, other) = SaveFixtures.MercsSaveOfKind("Manual");
         var (shell, _, dialogs) = Launch(clansFolder: null);
-        shell.OpenPath(save);
+        shell.OpenPath(save).GetAwaiter().GetResult();
         var package = Path.Combine(folder, "company" + CompanyPackage.Extension);
         dialogs.SaveFilePick = package;
         shell.Mercs.Company!.ExportCommand.Execute(null);
@@ -118,7 +118,7 @@ public partial class UiHeadlessTests
         File.SetAttributes(locked, FileAttributes.Normal);
         Assert.That(dialogs.Errors, Has.Count.EqualTo(1), "read-only export reported");
 
-        shell.OpenPath(other);
+        shell.OpenPath(other).GetAwaiter().GetResult();
         var mechsBefore = shell.Mercs.Document!.Hangar.Mechs.Count;
         var pilotsBefore = shell.Mercs.Document.Roster.Pilots.Count;
         dialogs.OpenFilePick = package;
@@ -159,7 +159,7 @@ public partial class UiHeadlessTests
             importedWeapons.AddRange(editor.Weapons.Select(w => $"{w.Slot}:{w.Selected.Item?.Asset}"));
         });
         (var shell, _, dialogs) = Launch(clansFolder: null, windows);
-        shell.OpenPath(save);
+        shell.OpenPath(save).GetAwaiter().GetResult();
         shell.Mercs.NavigateCommand.Execute(MercsPage.Mechs);
         var mechs = (App.ViewModels.MechsViewModel)shell.Mercs.CurrentView!;
         mechs.EditLoadoutCommand.Execute(mechs.Hangar.First(h => h.Record.IsEditable));
@@ -179,7 +179,7 @@ public partial class UiHeadlessTests
     {
         var (_, save) = SaveFixtures.MercsCampaignCopy();
         var (shell, _, dialogs) = Launch(clansFolder: null);
-        shell.OpenPath(save);
+        shell.OpenPath(save).GetAwaiter().GetResult();
         var company = shell.Mercs.Company!;
         Assume.That(company.HasMechTraits, Is.True, "save has no mech-trait unlocks");
 
@@ -220,7 +220,7 @@ public partial class UiHeadlessTests
     {
         var (_, save) = SaveFixtures.MercsCampaignCopy();
         var (shell, _, dialogs) = Launch(clansFolder: null);
-        shell.OpenPath(save);
+        shell.OpenPath(save).GetAwaiter().GetResult();
         shell.Mercs.NavigateCommand.Execute(MercsPage.Pilots);
         var pilots = shell.Mercs.Pilots!;
         var movable = pilots.Pilots.Where(p => !p.IsPlayer).ToList();
@@ -266,14 +266,14 @@ public partial class UiHeadlessTests
         try
         {
             // Owned DLC only is remembered in settings.json.
-            shell.OpenPath(mercsSave);
+            shell.OpenPath(mercsSave).GetAwaiter().GetResult();
             shell.Mercs.NavigateCommand.Execute(MercsPage.Mechs);
             var mechs = (App.ViewModels.MechsViewModel)shell.Mercs.CurrentView!;
             var dlcOnly = !mechs.OwnedDlcOnly;
             mechs.OwnedDlcOnly = dlcOnly;
 
             // Every language: switch, render every page of both games, no raw keys or format errors.
-            shell.OpenPath(clansSave);
+            shell.OpenPath(clansSave).GetAwaiter().GetResult();
             foreach (var language in Loc.Languages)
             {
                 settings.Language = language;
@@ -320,7 +320,7 @@ public partial class UiHeadlessTests
     {
         var (_, save) = SaveFixtures.MercsCampaignCopy();
         var (shell, _, _) = Launch(clansFolder: null);
-        shell.OpenPath(save);
+        shell.OpenPath(save).GetAwaiter().GetResult();
         var m = shell.Mercs;
         try
         {
@@ -360,7 +360,7 @@ public partial class UiHeadlessTests
     {
         var (_, save) = SaveFixtures.MercsCampaignCopy();
         var (shell, _, _) = Launch(clansFolder: null);
-        shell.OpenPath(save);
+        shell.OpenPath(save).GetAwaiter().GetResult();
         var mechs = shell.Mercs.Mechs!;
         var rows = mechs.CatalogView.Cast<CatalogMechViewModel>().ToList();
         var keep = rows.First(r => r.Variant.ChassisName.Length > 3);

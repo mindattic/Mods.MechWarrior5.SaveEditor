@@ -32,7 +32,7 @@ public partial class UiHeadlessTests
         var (shell, window, _) = Launch(clansFolder: null, new FakeEditorWindows(editor => lab = editor));
         Size(window);
         Shot(window, assets, "mercs-01-campaigns");
-        shell.OpenPath(mercsSave);
+        shell.OpenPath(mercsSave).GetAwaiter().GetResult();
         WaitForGameData(shell.Mercs);
 
         shell.Mercs.NavigateCommand.Execute(MercsPage.Company);
@@ -87,7 +87,7 @@ public partial class UiHeadlessTests
         Size(window);
         shell.IsClansGame = true;
         Shot(window, assets, "clans-01-campaigns");
-        shell.OpenPath(clansSave);
+        shell.OpenPath(clansSave).GetAwaiter().GetResult();
         shell.Clans.SaveName = "Smoke Jaguar Reinforced";
 
         shell.Clans.NavigateCommand.Execute(ClansPage.Resources);

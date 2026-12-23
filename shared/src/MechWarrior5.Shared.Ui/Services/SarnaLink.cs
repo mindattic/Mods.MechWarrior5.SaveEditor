@@ -1,6 +1,6 @@
 using System.Diagnostics;
 
-namespace MechWarrior5.Shared.Wpf.Services;
+namespace MechWarrior5.Shared.Ui.Services;
 
 /// <summary>
 /// Links to a 'Mech's page on Sarna.net (the BattleTech wiki, the fullest technical reference). The editor only builds

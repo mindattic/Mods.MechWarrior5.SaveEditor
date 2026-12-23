@@ -18,7 +18,7 @@ public partial class MechsView : UserControl
             && DataContext is MechsViewModel vm)
         {
             // No tick change here: CheckList already toggled the row on each of the two clicks, which cancel out.
-            vm.EditLoadout(row);
+            vm.EditLoadoutCommand.Execute(row);
             e.Handled = true;
         }
     }

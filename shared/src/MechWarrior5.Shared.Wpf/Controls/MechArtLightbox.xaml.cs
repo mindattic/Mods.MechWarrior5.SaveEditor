@@ -2,6 +2,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media.Imaging;
+using MechWarrior5.Shared.Ui.Services;
 using MechWarrior5.Shared.Wpf.Behaviors;
 using MechWarrior5.Shared.Wpf.Services;
 
@@ -81,7 +82,7 @@ public partial class MechArtLightbox : UserControl
         BitmapSource? source;
         try
         {
-            source = MechArt.Service is { } service ? await service.GetAsync(key) : null;
+            source = MechArt.Service is { } service ? MechPicture.ToBitmap(await service.GetAsync(key)) : null;
         }
         catch (Exception)
         {

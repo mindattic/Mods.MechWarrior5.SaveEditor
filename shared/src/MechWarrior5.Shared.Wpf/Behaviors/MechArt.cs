@@ -1,6 +1,7 @@
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
+using MechWarrior5.Shared.Ui.Services;
 using MechWarrior5.Shared.Wpf.Services;
 
 namespace MechWarrior5.Shared.Wpf.Behaviors;
@@ -39,7 +40,7 @@ public static class MechArt
         System.Windows.Media.ImageSource? source;
         try
         {
-            source = await Service.GetAsync(key);
+            source = MechPicture.ToBitmap(await Service.GetAsync(key));
         }
         catch (Exception)
         {

@@ -2,7 +2,7 @@ using System.Windows;
 using MechWarrior5.SaveEditor.App.Clans.ViewModels;
 using MechWarrior5.SaveEditor.App.ViewModels;
 using MechWarrior5.Shared.Wpf.Dialogs;
-using MechWarrior5.Shared.Wpf.Services;
+using MechWarrior5.Shared.Ui.Services;
 using ClansPage = MechWarrior5.SaveEditor.App.Clans.ViewModels.Page;
 using MercsPage = MechWarrior5.SaveEditor.App.ViewModels.Page;
 
@@ -31,7 +31,7 @@ public partial class UiHeadlessTests
         var (shell, window, _) = Launch(clansFolder: null, new FakeEditorWindows(editor => lab = editor));
         Size(window);
         Shot(window, folder, "m00-start");
-        shell.OpenPath(mercsSave);
+        shell.OpenPath(mercsSave).GetAwaiter().GetResult();
         WaitForGameData(shell.Mercs);
         foreach (var page in new[] { MercsPage.Company, MercsPage.Mechs, MercsPage.Inventory, MercsPage.Pilots, MercsPage.Factions, MercsPage.Settings })
         {
@@ -86,7 +86,7 @@ public partial class UiHeadlessTests
         Size(window);
         shell.IsClansGame = true;
         Shot(window, folder, "c00-start");
-        shell.OpenPath(clansSave);
+        shell.OpenPath(clansSave).GetAwaiter().GetResult();
         foreach (var page in new[] { ClansPage.Resources, ClansPage.Mechs, ClansPage.Inventory, ClansPage.Progress, ClansPage.Settings })
         {
             shell.Clans.NavigateCommand.Execute(page);

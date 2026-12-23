@@ -296,12 +296,12 @@ public sealed partial class PilotsViewModel : ObservableObject
 
     /// <summary>Hires a recruit modelled on the selected pilot; rename them in the panel.</summary>
     [RelayCommand]
-    private void Hire()
+    private async Task Hire()
     {
         var template = Selected?.Pilot ?? (_doc.Roster.Pilots.Count > 0 ? _doc.Roster.Pilots[0] : null);
         if (template is null || !_doc.Roster.CanHire)
         {
-            _dialogs.Show(Loc.Text("cant_hire", "Can't hire"), Loc.Text("cant_hire_text", "This save has no pilot to model a recruit on."), DialogTone.Warning);
+            await _dialogs.Show(Loc.Text("cant_hire", "Can't hire"), Loc.Text("cant_hire_text", "This save has no pilot to model a recruit on."), DialogTone.Warning);
             return;
         }
 
@@ -310,10 +310,10 @@ public sealed partial class PilotsViewModel : ObservableObject
     }
 
     [RelayCommand]
-    private void Release()
+    private async Task Release()
     {
         if (Selected is not { } pilot
-            || !_dialogs.Confirm(Loc.Text("release_pilot", "Release pilot"), Loc.Text("release_pilot_text", "Release {0} from the company?", pilot.Name), Loc.Instance["release"], DialogTone.Error))
+            || !await _dialogs.Confirm(Loc.Text("release_pilot", "Release pilot"), Loc.Text("release_pilot_text", "Release {0} from the company?", pilot.Name), Loc.Instance["release"], DialogTone.Error))
         {
             return;
         }
@@ -321,7 +321,7 @@ public sealed partial class PilotsViewModel : ObservableObject
         var result = _doc.Roster.Release([pilot.Pilot]);
         if (result.Skipped.Count > 0)
         {
-            _dialogs.Show(Loc.Text("cant_release", "Can't release"), $"{pilot.Name}: {result.Skipped[0].Reason}.", DialogTone.Warning);
+            await _dialogs.Show(Loc.Text("cant_release", "Can't release"), $"{pilot.Name}: {result.Skipped[0].Reason}.", DialogTone.Warning);
             return;
         }
 

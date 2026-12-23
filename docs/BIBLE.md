@@ -39,13 +39,15 @@ through one interface styled after the games' own HUDs.
     Data, Addons)                Data)
                  \                         /
         shared/: MechWarrior5.Shared (Unreal save engine, pak/IoStore
-        reading, editor stamp) + MechWarrior5.Shared.Wpf (theme, dialogs, images)
+        reading, editor stamp) + MechWarrior5.Shared.Ui (UI-neutral seams)
+        + MechWarrior5.Shared.Wpf (theme, dialogs, images)
 ```
 ### 4.1 Projects
 - `src/MechWarrior5.SaveEditor.App` — the WPF app: shell, Mercenaries views, `Clans/` pages, `Localization/`
   (six languages), `Services/` (settings, Oodle locator, art).
 - `src/MechWarrior5.Mercs.SaveEditor.Core`, `src/MechWarrior5.Clans.SaveEditor.Core` — per-game save logic.
-- `shared/src/MechWarrior5.Shared`, `shared/src/MechWarrior5.Shared.Wpf` — game-neutral code, folded in from the
+- `shared/src/MechWarrior5.Shared`, `shared/src/MechWarrior5.Shared.Ui` (no WPF: async dialog, picture and settings
+  seams), `shared/src/MechWarrior5.Shared.Wpf` — game-neutral code, folded in from the
   archived Mods.MechWarrior5.Shared repo (M5SE-T90); split back out with `git subtree split --prefix shared`.
 - `tests/` and `shared/tests/` — NUnit tests, including a headless RenderTargetBitmap UI harness.
 - `tools/package.ps1` (release zip, signs the exe when a certificate is set), `tools/virustotal-check.ps1`,

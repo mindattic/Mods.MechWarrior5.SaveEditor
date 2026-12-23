@@ -157,14 +157,15 @@ dotnet run --project src/MechWarrior5.SaveEditor.App
 | Project | What it is |
 | --- | --- |
 | `shared/src/MechWarrior5.Shared` | Lossless Unreal save engine: UE4 tagged properties (Mercs), and UE 5.4 type-name tags plus the `!GZIP` chunk archive and GVAS (Clans) |
-| `shared/src/MechWarrior5.Shared.Wpf` | MW5 HUD theme, check-list multi-select, 'Mech picture behavior and lightbox, dialogs, settings |
+| `shared/src/MechWarrior5.Shared.Ui` | UI-neutral seams, no WPF: async `IDialogService`, `IMechArtSource` (pixels), settings, Sarna links, tickable rows |
+| `shared/src/MechWarrior5.Shared.Wpf` | MW5 HUD theme, check-list multi-select, 'Mech picture behavior and lightbox, dialogs |
 | `src/MechWarrior5.Mercs.SaveEditor.Core` | MW5 Mercenaries save model, editors, catalogs, game-data scanner |
 | `src/MechWarrior5.Clans.SaveEditor.Core` | MW5 Clans save model: inventory actors, mechs, progress, load-menu index |
 | `src/MechWarrior5.SaveEditor.App` | The WPF/MVVM app (`MW5SaveEditor.exe`): one shell per game |
 | `tests/` | NUnit tests (real-save tests are `[Explicit]` and read copies from `MW5_SAVE_DIR`) |
 
 `shared/` holds the game-neutral projects both games use: `MechWarrior5.Shared` (the lossless Unreal
-save engine, pak reading, texture decoding, the editor stamp) and `MechWarrior5.Shared.Wpf` (theme,
+save engine, pak reading, texture decoding, the editor stamp), `MechWarrior5.Shared.Ui` (the UI-neutral services and seams) and `MechWarrior5.Shared.Wpf` (theme,
 dialogs, the 'Mech picture behavior), with their tests in `shared/tests`. They are ordinary projects of this repo; the former
 Mods.MechWarrior5.Shared repo they came from is archived.
 

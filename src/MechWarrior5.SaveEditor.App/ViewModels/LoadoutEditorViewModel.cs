@@ -252,10 +252,10 @@ public sealed partial class LoadoutEditorViewModel : ObservableObject
     }
 
     [RelayCommand]
-    private void Export()
+    private async Task Export()
     {
         var name = $"{Mech.Code}{LoadoutFile.Extension}";
-        if (_dialogs.PickFileToSave(Loc.Text("dlg_export_loadout", "Export loadout"), name, $"MW5 loadout (*{LoadoutFile.Extension})|*{LoadoutFile.Extension}") is not { } path)
+        if (await _dialogs.PickFileToSave(Loc.Text("dlg_export_loadout", "Export loadout"), name, $"MW5 loadout (*{LoadoutFile.Extension})|*{LoadoutFile.Extension}") is not { } path)
         {
             return;
         }
@@ -266,14 +266,14 @@ public sealed partial class LoadoutEditorViewModel : ObservableObject
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException)
         {
-            _dialogs.Show(Loc.Text("cant_export", "Can't export"), e.Message, DialogTone.Error);
+            await _dialogs.Show(Loc.Text("cant_export", "Can't export"), e.Message, DialogTone.Error);
         }
     }
 
     [RelayCommand]
-    private void Import()
+    private async Task Import()
     {
-        if (_dialogs.PickFileToOpen(Loc.Text("dlg_import_loadout", "Import loadout"), $"MW5 loadout (*{LoadoutFile.Extension})|*{LoadoutFile.Extension}") is not { } path)
+        if (await _dialogs.PickFileToOpen(Loc.Text("dlg_import_loadout", "Import loadout"), $"MW5 loadout (*{LoadoutFile.Extension})|*{LoadoutFile.Extension}") is not { } path)
         {
             return;
         }
@@ -285,7 +285,7 @@ public sealed partial class LoadoutEditorViewModel : ObservableObject
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException or InvalidDataException or System.Text.Json.JsonException)
         {
-            _dialogs.Show(Loc.Text("cant_import_loadout", "Can't import loadout"), e.Message, DialogTone.Error);
+            await _dialogs.Show(Loc.Text("cant_import_loadout", "Can't import loadout"), e.Message, DialogTone.Error);
             return;
         }
 
@@ -302,7 +302,7 @@ public sealed partial class LoadoutEditorViewModel : ObservableObject
 
         if (dropped.Count > 0 || !string.Equals(file.Variant, Mech.Asset, StringComparison.OrdinalIgnoreCase))
         {
-            _dialogs.Show(
+            await _dialogs.Show(
                 Loc.Text("loadout_imported", "Loadout imported"),
                 Loc.Text("loadout_imported_text", "Built for {0}. Review it, then Apply.", file.Variant.Replace("_MDA", string.Empty, StringComparison.Ordinal)),
                 DialogTone.Warning,
@@ -311,12 +311,12 @@ public sealed partial class LoadoutEditorViewModel : ObservableObject
     }
 
     [RelayCommand]
-    private void Apply()
+    private async Task Apply()
     {
         var over = Armor.Where(a => a.IsOverMax).Select(a => $"{a.Label}: {a.Front + a.Rear} / {a.Max}").ToList();
         if (over.Count > 0)
         {
-            _dialogs.Show(Loc.Text("armor_over", "Armor over the limit"), Loc.Text("armor_over_text", "Lower these locations before applying."), DialogTone.Error,
+            await _dialogs.Show(Loc.Text("armor_over", "Armor over the limit"), Loc.Text("armor_over_text", "Lower these locations before applying."), DialogTone.Error,
                 new DialogSection(Loc.Text("over_maximum", "OVER MAXIMUM"), DialogTone.Error, over));
             return;
         }

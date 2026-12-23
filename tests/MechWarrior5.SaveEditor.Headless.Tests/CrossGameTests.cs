@@ -33,10 +33,10 @@ public partial class UiHeadlessTests
         var (shell, _, dialogs) = Launch(clansFolder: folder);
         // Opened from the "wrong" tab, each file still lands in its own game's editor.
         shell.IsMercsGame = true;
-        shell.OpenPath(clansSave);
+        shell.OpenPath(clansSave).GetAwaiter().GetResult();
         Assert.That(shell.Game, Is.EqualTo(Game.Clans));
         shell.IsClansGame = true;
-        shell.OpenPath(mercsSave);
+        shell.OpenPath(mercsSave).GetAwaiter().GetResult();
 
         Assert.Multiple(() =>
         {
@@ -53,8 +53,8 @@ public partial class UiHeadlessTests
         var (mercsFolder, mercsSave) = SaveFixtures.MercsCampaignCopy();
         var (clansFolder, clansSave) = SaveFixtures.ClansFolderCopy();
         var (shell, _, dialogs) = Launch(clansFolder: clansFolder);
-        shell.OpenPath(mercsSave);
-        shell.OpenPath(clansSave);
+        shell.OpenPath(mercsSave).GetAwaiter().GetResult();
+        shell.OpenPath(clansSave).GetAwaiter().GetResult();
         var clansBefore = HashFolder(clansFolder);
         var mercsBefore = HashFolder(mercsFolder);
 
@@ -116,13 +116,13 @@ public partial class UiHeadlessTests
         var (clansFolder, clansSave) = SaveFixtures.ClansFolderCopy();
         var (shell, window, _) = Launch(clansFolder: clansFolder);
 
-        shell.OpenPath(clansSave);
+        shell.OpenPath(clansSave).GetAwaiter().GetResult();
         shell.Clans.NavigateCommand.Execute(ClansPage.Mechs);
         AssertRenders(window, "Clans mechs before");
         var rowsBefore = Rows(shell);
 
         // The Mercenaries catalog is rebuilt from the installed game in the background.
-        shell.OpenPath(mercsSave);
+        shell.OpenPath(mercsSave).GetAwaiter().GetResult();
         WaitForGameData(shell.Mercs);
         shell.Mercs.NavigateCommand.Execute(MercsPage.Mechs);
         AssertRenders(window, "Mercenaries mechs");
@@ -135,7 +135,7 @@ public partial class UiHeadlessTests
         {
             Assert.That(Rows(shell), Is.EqualTo(rowsBefore), "the Mercenaries scan changed the Clans mech list");
             Assert.That(shell.Clans.IsDirty, Is.False);
-            Assert.That(new MechWarrior5.Shared.Wpf.Services.JsonSettings<App.Services.AppSettings>(_settingsDir).Current.ClansSaveFolder, Is.EqualTo(clansFolder),
+            Assert.That(new MechWarrior5.Shared.Ui.Services.JsonSettings<App.Services.AppSettings>(_settingsDir).Current.ClansSaveFolder, Is.EqualTo(clansFolder),
                 "Mercenaries work changed the Clans save folder setting");
         });
     }
@@ -147,7 +147,7 @@ public partial class UiHeadlessTests
         var (clansFolder, clansSave) = SaveFixtures.ClansFolderCopy();
         var (shell, window, _) = Launch(clansFolder: clansFolder);
 
-        shell.OpenPath(mercsSave);
+        shell.OpenPath(mercsSave).GetAwaiter().GetResult();
         WaitForGameData(shell.Mercs);
         shell.Mercs.NavigateCommand.Execute(MercsPage.Mechs);
         AssertRenders(window, "Mercenaries mechs");
@@ -162,7 +162,7 @@ public partial class UiHeadlessTests
         lightbox.Close();
         Assert.That(lightbox.IsOpen, Is.False);
 
-        shell.OpenPath(clansSave);
+        shell.OpenPath(clansSave).GetAwaiter().GetResult();
         shell.Clans.NavigateCommand.Execute(ClansPage.Mechs);
         AssertRenders(window, "Clans mechs");
         ClickFirstPicture(window, out var clansTitle);
@@ -222,7 +222,7 @@ public partial class UiHeadlessTests
             var path = Path.Combine(bad, name);
             File.WriteAllBytes(path, bytes);
             var errorsBefore = dialogs.Errors.Count;
-            Assert.That(() => shell.OpenPath(path), Throws.Nothing, $"{name} crashed the open");
+            Assert.That(() => shell.OpenPath(path).GetAwaiter().GetResult(), Throws.Nothing, $"{name} crashed the open");
             Assert.Multiple(() =>
             {
                 Assert.That(dialogs.Errors.Count, Is.EqualTo(errorsBefore + 1), $"{name} was not refused with a message");
@@ -254,9 +254,9 @@ public partial class UiHeadlessTests
     private static void ClickFirstPicture(Window window, out string title)
     {
         var button = Descendants(window).OfType<MindAttic.Components.Wpf.Controls.MaButton>()
-            .First(b => b.Command == MechArt.ShowCommand && b.IsVisible && b.CommandParameter is Shared.Wpf.Services.MechArtKey);
+            .First(b => b.Command == MechArt.ShowCommand && b.IsVisible && b.CommandParameter is Shared.Ui.Services.MechArtKey);
         Assert.That(button.IsEnabled, Is.True, "the picture button is clickable");
-        title = ((Shared.Wpf.Services.MechArtKey)button.CommandParameter).Chassis;
+        title = ((Shared.Ui.Services.MechArtKey)button.CommandParameter).Chassis;
         // OnClick is what a mouse click ends in: it raises Click and runs the button's command.
         typeof(System.Windows.Controls.Primitives.ButtonBase)
             .GetMethod("OnClick", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)!

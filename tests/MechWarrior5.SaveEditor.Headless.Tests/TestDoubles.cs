@@ -1,6 +1,6 @@
 using MechWarrior5.SaveEditor.App.Services;
 using MechWarrior5.SaveEditor.App.ViewModels;
-using MechWarrior5.Shared.Wpf.Services;
+using MechWarrior5.Shared.Ui.Services;
 
 namespace MechWarrior5.SaveEditor.Headless.Tests;
 
@@ -25,29 +25,31 @@ internal sealed class FakeDialogs : IDialogService
 
     public int SaveChangesAsked { get; private set; }
 
-    public string? PickSaveToOpen(string? initialFolder) => null;
+    public Task<string?> PickSaveToOpen(string? initialFolder) => Task.FromResult<string?>(null);
 
-    public string? PickSaveAs(string currentPath) => SaveAsPick;
+    public Task<string?> PickSaveAs(string currentPath) => Task.FromResult(SaveAsPick);
 
-    public string? PickFileToOpen(string title, string filter) => OpenFilePick;
+    public Task<string?> PickFileToOpen(string title, string filter) => Task.FromResult(OpenFilePick);
 
-    public string? PickFileToSave(string title, string defaultName, string filter) => SaveFilePick;
+    public Task<string?> PickFileToSave(string title, string defaultName, string filter) => Task.FromResult(SaveFilePick);
 
-    public void Show(string title, string message, DialogTone tone = DialogTone.Info, params DialogSection[] sections)
+    public Task Show(string title, string message, DialogTone tone = DialogTone.Info, params DialogSection[] sections)
     {
         Shown.Add($"{title}: {message}");
         if (tone == DialogTone.Error)
         {
             Errors.Add($"{title}: {message}");
         }
+
+        return Task.CompletedTask;
     }
 
-    public bool Confirm(string title, string message, string confirmText, DialogTone tone = DialogTone.Warning) => true;
+    public Task<bool> Confirm(string title, string message, string confirmText, DialogTone tone = DialogTone.Warning) => Task.FromResult(true);
 
-    public bool? AskSaveChanges(string fileName)
+    public Task<bool?> AskSaveChanges(string fileName)
     {
         SaveChangesAsked++;
-        return SaveChangesAnswer;
+        return Task.FromResult(SaveChangesAnswer);
     }
 }
 

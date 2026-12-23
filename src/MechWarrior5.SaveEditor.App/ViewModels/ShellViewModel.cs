@@ -65,7 +65,7 @@ public sealed partial class ShellViewModel : ObservableObject
     }
 
     /// <summary>Opens a save in the editor for its game: Clans saves are <c>!GZIP</c> archives.</summary>
-    public void OpenPath(string path)
+    public async Task OpenPath(string path)
     {
         var isClans = false;
         try
@@ -83,16 +83,16 @@ public sealed partial class ShellViewModel : ObservableObject
         Game = isClans ? Game.Clans : Game.Mercs;
         if (isClans)
         {
-            Clans.OpenPath(path);
+            await Clans.OpenPath(path);
         }
         else
         {
-            Mercs.OpenPath(path);
+            await Mercs.OpenPath(path);
         }
     }
 
     /// <summary>Asks about unsaved edits in either game before the window closes.</summary>
-    public bool ConfirmExit() => Mercs.ConfirmLeaveDocument() && Clans.ConfirmLeaveDocument();
+    public async Task<bool> ConfirmExit() => await Mercs.ConfirmLeaveDocument() && await Clans.ConfirmLeaveDocument();
 
     /// <summary>The theme follows the game tab: Mercs amber for Mercenaries, Clans ice for Clans.</summary>
     private static void ApplyTheme(Game game)

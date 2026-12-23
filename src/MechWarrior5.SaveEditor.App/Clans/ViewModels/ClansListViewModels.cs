@@ -119,18 +119,18 @@ public sealed partial class MechsViewModel : ObservableObject
     }
 
     [RelayCommand]
-    private void Repair() => Run(Loc.Text("clans_repaired", "Repaired"), picks => _doc.Inventory.RepairMechs(picks));
+    private Task Repair() => Run(Loc.Text("clans_repaired", "Repaired"), picks => _doc.Inventory.RepairMechs(picks));
 
     [RelayCommand]
-    private void Duplicate()
+    private async Task Duplicate()
     {
         var copies = Math.Clamp(Copies, 1, 20);
         Copies = copies;
-        Run(Loc.Text("clans_duplicated", "Duplicated x{0}", copies), picks => _doc.Inventory.DuplicateMechs(picks, copies));
+        await Run(Loc.Text("clans_duplicated", "Duplicated x{0}", copies), picks => _doc.Inventory.DuplicateMechs(picks, copies));
     }
 
     [RelayCommand]
-    private void Remove()
+    private async Task Remove()
     {
         var picks = Picked();
         // Mechs live in the company, not on the Inventory page, and a count reads better than "mech(s)".
@@ -138,21 +138,21 @@ public sealed partial class MechsViewModel : ObservableObject
             ? Loc.Text("clans_remove_mech_one", "Remove 1 mech from your company? A mech that is deployed or in the mech bay's work queue is kept.")
             : Loc.Text("clans_remove_mechs_many", "Remove {0} mechs from your company? Mechs that are deployed or in the mech bay's work queue are kept.", picks.Count);
         if (picks.Count == 0
-            || !_dialogs.Confirm(Loc.Text("remove_mechs", "Remove mechs"), question, Loc.Text("remove", "Remove"), DialogTone.Error))
+            || !await _dialogs.Confirm(Loc.Text("remove_mechs", "Remove mechs"), question, Loc.Text("remove", "Remove"), DialogTone.Error))
         {
             return;
         }
 
-        Run(Loc.Text("clans_removed", "Removed"), _ => _doc.Inventory.RemoveMechs(picks));
+        await Run(Loc.Text("clans_removed", "Removed"), _ => _doc.Inventory.RemoveMechs(picks));
     }
 
     [RelayCommand]
-    private void Rename()
+    private async Task Rename()
     {
         var picks = Picked();
         if (picks.Count == 0)
         {
-            Nothing();
+            await Nothing();
             return;
         }
 
@@ -166,12 +166,12 @@ public sealed partial class MechsViewModel : ObservableObject
             : Loc.Text("clans_named", "Named {0} mech(s) \"{1}\".", picks.Count, name));
     }
 
-    private void Run(string title, Func<IReadOnlyList<ClansMech>, BatchResult> action)
+    private async Task Run(string title, Func<IReadOnlyList<ClansMech>, BatchResult> action)
     {
         var picks = Picked();
         if (picks.Count == 0)
         {
-            Nothing();
+            await Nothing();
             return;
         }
 
@@ -196,10 +196,10 @@ public sealed partial class MechsViewModel : ObservableObject
 
         sections.Add(new DialogSection(Loc.Text("section_skipped", "SKIPPED ({0})", result.Skipped.Count), DialogTone.Warning,
             [.. result.Skipped.Select(s => $"{s.Item}: {s.Reason}")]));
-        _dialogs.Show(title, Loc.Text("clans_save_to_keep_changes", "Save to keep the changes."), result.Succeeded.Count > 0 ? DialogTone.Success : DialogTone.Warning, [.. sections]);
+        await _dialogs.Show(title, Loc.Text("clans_save_to_keep_changes", "Save to keep the changes."), result.Succeeded.Count > 0 ? DialogTone.Success : DialogTone.Warning, [.. sections]);
     }
 
-    private void Nothing() =>
+    private Task Nothing() =>
         _dialogs.Show(Loc.Text("nothing_selected", "Nothing selected"), Loc.Text("clans_tick_mechs", "Tick the mechs to change (Shift+click ticks a range, Ctrl+A ticks everything shown)."));
 
     private List<ClansMech> Picked() => [.. Rows.Where(r => r.IsChecked).Select(r => r.Mech)];
@@ -325,11 +325,11 @@ public sealed partial class InventoryViewModel : ObservableObject
     }
 
     [RelayCommand]
-    private void AddItem()
+    private async Task AddItem()
     {
         if (ItemToAdd is not { } item)
         {
-            _dialogs.Show(Loc.Text("clans_pick_item", "Pick an item"), Loc.Text("clans_pick_item_text", "Choose a weapon or piece of equipment to add."));
+            await _dialogs.Show(Loc.Text("clans_pick_item", "Pick an item"), Loc.Text("clans_pick_item_text", "Choose a weapon or piece of equipment to add."));
             return;
         }
 
@@ -340,7 +340,7 @@ public sealed partial class InventoryViewModel : ObservableObject
     }
 
     [RelayCommand]
-    private void AddToTicked(string? amount)
+    private async Task AddToTicked(string? amount)
     {
         if (!int.TryParse(amount, out var delta))
         {
@@ -350,7 +350,7 @@ public sealed partial class InventoryViewModel : ObservableObject
         var picks = Rows.Where(r => r.IsChecked).ToList();
         if (picks.Count == 0)
         {
-            _dialogs.Show(Loc.Text("nothing_selected", "Nothing selected"), Loc.Text("clans_tick_items", "Tick the items to change (Shift+click ticks a range, Ctrl+A ticks everything shown)."));
+            await _dialogs.Show(Loc.Text("nothing_selected", "Nothing selected"), Loc.Text("clans_tick_items", "Tick the items to change (Shift+click ticks a range, Ctrl+A ticks everything shown)."));
             return;
         }
 
@@ -363,11 +363,11 @@ public sealed partial class InventoryViewModel : ObservableObject
     }
 
     [RelayCommand]
-    private void RemoveTicked()
+    private async Task RemoveTicked()
     {
         var picks = Rows.Where(r => r.IsChecked).Select(r => r.Asset).ToHashSet(StringComparer.Ordinal);
         if (picks.Count == 0
-            || !_dialogs.Confirm(Loc.Text("remove_items", "Remove items"), Loc.Text("clans_remove_items_text", "Remove {0} item type(s) from the inventory? Installed gear on mechs is not affected.", picks.Count), Loc.Text("remove", "Remove"), DialogTone.Error))
+            || !await _dialogs.Confirm(Loc.Text("remove_items", "Remove items"), Loc.Text("clans_remove_items_text", "Remove {0} item type(s) from the inventory? Installed gear on mechs is not affected.", picks.Count), Loc.Text("remove", "Remove"), DialogTone.Error))
         {
             return;
         }

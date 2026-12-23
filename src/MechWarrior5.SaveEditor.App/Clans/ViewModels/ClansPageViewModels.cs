@@ -33,11 +33,11 @@ public sealed partial class StartViewModel(ClansMainViewModel main, string folde
     }
 
     [RelayCommand]
-    private void Open(SaveEntry? save)
+    private async Task Open(SaveEntry? save)
     {
         if (save is not null)
         {
-            main.OpenPath(save.Path);
+            await main.OpenPath(save.Path);
         }
     }
 
@@ -217,16 +217,16 @@ public sealed partial class PilotCard : ObservableObject
     }
 
     [RelayCommand]
-    private void AddSkill()
+    private async Task AddSkill()
     {
         if (SkillToAdd is { } choice)
         {
-            Change(() => _pilot.SetSkill(choice.Asset, 1));
+            await Change(() => _pilot.SetSkill(choice.Asset, 1));
         }
     }
 
     [RelayCommand]
-    private void MaxSkills() => Change(() =>
+    private Task MaxSkills() => Change(() =>
     {
         foreach (var skill in _pilot.Skills)
         {
@@ -240,9 +240,9 @@ public sealed partial class PilotCard : ObservableObject
         _main.MarkDirty();
     }
 
-    internal void Remove(string asset) => Change(() => _pilot.RemoveSkill(asset));
+    internal Task Remove(string asset) => Change(() => _pilot.RemoveSkill(asset));
 
-    private void Change(Action edit)
+    private async Task Change(Action edit)
     {
         try
         {
@@ -250,7 +250,7 @@ public sealed partial class PilotCard : ObservableObject
         }
         catch (InvalidOperationException e)
         {
-            _main.ShowError(e.Message);
+            await _main.ShowError(e.Message);
             return;
         }
 
@@ -303,7 +303,7 @@ public sealed partial class SkillRow(PilotCard pilot, string asset, int rank) : 
     }
 
     [RelayCommand]
-    private void Remove() => pilot.Remove(Asset);
+    private Task Remove() => pilot.Remove(Asset);
 }
 
 /// <summary>Research and campaign clock, read from the save.</summary>
@@ -412,7 +412,7 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
 
     /// <summary>Pick an oo2core*.dll already on this PC; it is checked before use and never copied.</summary>
     [RelayCommand]
-    private void ChooseOodle()
+    private async Task ChooseOodle()
     {
         var dialog = new Microsoft.Win32.OpenFileDialog
         {
@@ -426,7 +426,7 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
 
         if (MechWarrior5.Shared.Assets.Oodle.TryLoad(dialog.FileName, out var error) is null)
         {
-            main.ShowError(Loc.Text("clans_art_bad_oodle", "That file can't be used: {0}", error ?? "?"));
+            await main.ShowError(Loc.Text("clans_art_bad_oodle", "That file can't be used: {0}", error ?? "?"));
             return;
         }
 

@@ -1,6 +1,6 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 
-namespace MechWarrior5.Shared.Wpf.ViewModels;
+namespace MechWarrior5.Shared.Ui.ViewModels;
 
 /// <summary>A list row that can be ticked for batch actions.</summary>
 public abstract partial class SelectableItem : ObservableObject

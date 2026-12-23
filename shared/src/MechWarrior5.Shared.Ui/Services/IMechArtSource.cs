@@ -1,6 +1,6 @@
-using System.Windows.Media.Imaging;
+using MechWarrior5.Shared.Assets;
 
-namespace MechWarrior5.Shared.Wpf.Services;
+namespace MechWarrior5.Shared.Ui.Services;
 
 /// <summary>
 /// Which 'Mech picture to show: the variant's own data asset when known (e.g. <c>AS7-D_MDA</c>), else any picture
@@ -11,9 +11,9 @@ public sealed record MechArtKey(string? Asset, string Chassis, Uri? Page = null)
 
 /// <summary>
 /// Supplies 'Mech pictures from local files only (the player's installed game); never the network.
-/// Returns frozen bitmaps, or null when there is no picture.
+/// Returns the decoded pixels (BGRA, 4 bytes each, top row first), or null when there is no picture; callers must not change them.
 /// </summary>
 public interface IMechArtSource
 {
-    Task<BitmapSource?> GetAsync(MechArtKey key);
+    Task<DecodedTexture?> GetAsync(MechArtKey key);
 }

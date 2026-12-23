@@ -1,7 +1,5 @@
 using System.Collections.Concurrent;
 using System.IO;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
 using MechWarrior5.Mercs.SaveEditor.Core.Catalog;
 using MechWarrior5.Shared.Assets;
 using MechWarrior5.Shared.Unreal;
@@ -15,8 +13,8 @@ namespace MechWarrior5.SaveEditor.App.Services;
 /// </summary>
 public sealed class GameArtSource(MechCatalog catalog) : IMechArtSource, IDisposable
 {
-    private readonly ConcurrentDictionary<GameTexture, Lazy<Task<BitmapSource?>>> _pictures = new();
-    private readonly ConcurrentDictionary<string, Lazy<Task<BitmapSource?>>> _clansPictures = new(StringComparer.OrdinalIgnoreCase);
+    private readonly ConcurrentDictionary<GameTexture, Lazy<Task<DecodedTexture?>>> _pictures = new();
+    private readonly ConcurrentDictionary<string, Lazy<Task<DecodedTexture?>>> _clansPictures = new(StringComparer.OrdinalIgnoreCase);
     private readonly Dictionary<string, PakFile> _paks = new(StringComparer.OrdinalIgnoreCase);
     private readonly Lock _gate = new();
     private GameData? _game;
@@ -74,13 +72,13 @@ public sealed class GameArtSource(MechCatalog catalog) : IMechArtSource, IDispos
         return _clans;
     }
 
-    public Task<BitmapSource?> GetAsync(MechArtKey key) =>
+    public Task<DecodedTexture?> GetAsync(MechArtKey key) =>
         key.Asset is null ? ClansThenMercsAsync(key) : MercsAsync(key);
 
-    private async Task<BitmapSource?> ClansThenMercsAsync(MechArtKey key)
+    private async Task<DecodedTexture?> ClansThenMercsAsync(MechArtKey key)
     {
         if (await _clans is { } clans
-            && await _clansPictures.GetOrAdd(key.Chassis, chassis => new Lazy<Task<BitmapSource?>>(() => Task.Run(() => clans.Load(chassis)))).Value is { } own)
+            && await _clansPictures.GetOrAdd(key.Chassis, chassis => new Lazy<Task<DecodedTexture?>>(() => Task.Run(() => clans.Load(chassis)))).Value is { } own)
         {
             return own;
         }
@@ -88,11 +86,11 @@ public sealed class GameArtSource(MechCatalog catalog) : IMechArtSource, IDispos
         return await MercsAsync(key);
     }
 
-    private Task<BitmapSource?> MercsAsync(MechArtKey key)
+    private Task<DecodedTexture?> MercsAsync(MechArtKey key)
     {
         if (catalog.Game is not { } game)
         {
-            return Task.FromResult<BitmapSource?>(null);
+            return Task.FromResult<DecodedTexture?>(null);
         }
 
         if (!ReferenceEquals(game, _game))
@@ -107,8 +105,8 @@ public sealed class GameArtSource(MechCatalog catalog) : IMechArtSource, IDispos
         }
 
         return Find(game, key) is { } texture
-            ? _pictures.GetOrAdd(texture, t => new Lazy<Task<BitmapSource?>>(() => Task.Run(() => Load(t)))).Value
-            : Task.FromResult<BitmapSource?>(null);
+            ? _pictures.GetOrAdd(texture, t => new Lazy<Task<DecodedTexture?>>(() => Task.Run(() => Load(t)))).Value
+            : Task.FromResult<DecodedTexture?>(null);
     }
 
     public void Dispose()
@@ -133,7 +131,7 @@ public sealed class GameArtSource(MechCatalog catalog) : IMechArtSource, IDispos
             .FirstOrDefault(t => t is not null);
     }
 
-    private BitmapSource? Load(GameTexture texture)
+    private DecodedTexture? Load(GameTexture texture)
     {
         byte[] uasset, uexp;
         byte[]? ubulk;
@@ -157,14 +155,7 @@ public sealed class GameArtSource(MechCatalog catalog) : IMechArtSource, IDispos
             return null;
         }
 
-        if (TextureDecoder.Decode(uasset, uexp, ubulk) is not { } picture)
-        {
-            return null;
-        }
-
-        var bitmap = BitmapSource.Create(picture.Width, picture.Height, 96, 96, PixelFormats.Bgra32, null, picture.Bgra, picture.Width * 4);
-        bitmap.Freeze();
-        return bitmap;
+        return TextureDecoder.Decode(uasset, uexp, ubulk);
     }
 
     private void Close()

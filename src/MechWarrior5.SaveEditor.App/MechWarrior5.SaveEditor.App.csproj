@@ -20,6 +20,7 @@
   <ItemGroup>
     <ProjectReference Include="..\MechWarrior5.Mercs.SaveEditor.Core\MechWarrior5.Mercs.SaveEditor.Core.csproj" />
     <ProjectReference Include="..\MechWarrior5.Clans.SaveEditor.Core\MechWarrior5.Clans.SaveEditor.Core.csproj" />
+    <ProjectReference Include="..\..\shared\src\MechWarrior5.Shared.Ui\MechWarrior5.Shared.Ui.csproj" />
     <ProjectReference Include="..\..\shared\src\MechWarrior5.Shared.Wpf\MechWarrior5.Shared.Wpf.csproj" />
   </ItemGroup>
 
@@ -29,8 +30,9 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Using Include="MechWarrior5.Shared.Ui.Services" />
+    <Using Include="MechWarrior5.Shared.Ui.ViewModels" />
     <Using Include="MechWarrior5.Shared.Wpf.Services" />
-    <Using Include="MechWarrior5.Shared.Wpf.ViewModels" />
   </ItemGroup>
 
 </Project>

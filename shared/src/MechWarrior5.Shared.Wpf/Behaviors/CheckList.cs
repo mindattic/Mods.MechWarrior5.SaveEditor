@@ -3,7 +3,7 @@ using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Input;
 using System.Windows.Media;
-using MechWarrior5.Shared.Wpf.ViewModels;
+using MechWarrior5.Shared.Ui.ViewModels;
 
 namespace MechWarrior5.Shared.Wpf.Behaviors;
 

@@ -1,7 +1,6 @@
-using System.IO;
 using System.Text.Json;
 
-namespace MechWarrior5.Shared.Wpf.Services;
+namespace MechWarrior5.Shared.Ui.Services;
 
 /// <summary>
 /// Settings as a plain <c>settings.json</c> beside the program; nothing else is written. A missing,

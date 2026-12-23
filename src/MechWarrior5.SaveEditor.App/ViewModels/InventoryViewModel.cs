@@ -209,7 +209,7 @@ public sealed partial class InventoryViewModel : ObservableObject
     }
 
     [RelayCommand]
-    private void AddSelected()
+    private async Task AddSelected()
     {
         var picks = _catalog.Where(p => p.IsChecked).Select(p => p.Definition).ToList();
         if (picks.Count == 0)
@@ -245,7 +245,7 @@ public sealed partial class InventoryViewModel : ObservableObject
                 [.. result.Skipped.Select(s => $"{Names.Humanize(s.Item.Asset)}: {s.Reason}")]));
         }
 
-        _dialogs.Show(Loc.Text("inventory_updated", "Inventory updated"), Loc.Text("inventory_updated_text", "Save to write the new stock to the campaign file."),
+        await _dialogs.Show(Loc.Text("inventory_updated", "Inventory updated"), Loc.Text("inventory_updated_text", "Save to write the new stock to the campaign file."),
             result.Skipped.Count == 0 ? DialogTone.Success : DialogTone.Warning, [.. sections]);
     }
 
@@ -268,11 +268,11 @@ public sealed partial class InventoryViewModel : ObservableObject
     }
 
     [RelayCommand]
-    private void RemoveSelected()
+    private async Task RemoveSelected()
     {
         var picks = Items.Where(i => i.IsChecked).ToList();
         if (picks.Count == 0
-            || !_dialogs.Confirm(Loc.Text("remove_items", "Remove items"), Loc.Text("remove_items_text", "Remove {0} inventory stack(s)?", picks.Count), Loc.Instance["remove"], DialogTone.Error))
+            || !await _dialogs.Confirm(Loc.Text("remove_items", "Remove items"), Loc.Text("remove_items_text", "Remove {0} inventory stack(s)?", picks.Count), Loc.Instance["remove"], DialogTone.Error))
         {
             return;
         }
