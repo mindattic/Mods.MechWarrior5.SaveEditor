@@ -1,0 +1,18 @@
+import { createApp } from "@mindattic/electron-main";
+import { savePath } from "./savePath";
+
+// Unpackaged, the first argument is this app's folder, which is not a file.
+const save = savePath(process.argv.slice(1));
+
+void createApp({
+  name: "mw5saveeditor",
+  title: "MechWarrior 5 // Save Editor",
+  bridgeRole: "electron",
+  window: { width: 1440, height: 900, minWidth: 1100, minHeight: 680 },
+  backend: {
+    appName: "Mods.MechWarrior5.SaveEditor",
+    exeName: "MechWarrior5.SaveEditor.UiHost.exe",
+    devPath: "../MechWarrior5.SaveEditor.UiHost/bin/Debug/net10.0/MechWarrior5.SaveEditor.UiHost.exe",
+    args: save === undefined ? [] : [save],
+  },
+});

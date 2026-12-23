@@ -55,6 +55,9 @@ through one interface styled after the games' own HUDs.
   `EditorThread`, publishes them as state slices (`Slices/`: `shell`, `dialog`, `mercs.*`, `clans.*`; a page's slice is null
   unless it is on screen) and maps each command to a host method (`Methods/`). Dialogs and the Mech Lab are slices the
   renderer answers; while one is open every other edit is refused as busy.
+- `src/MechWarrior5.SaveEditor.Electron` — the Electron app (M5SE-T237), in progress: main starts the UiHost, handing it a save
+  named on the command line; the renderer's typed hooks (`src/renderer/host.ts`) read the UiHost's own contract. The kit
+  is packed into `kit/` by MindAttic.Components' `electron/tools/publish-kit.ps1`.
 - `src/MechWarrior5.Mercs.SaveEditor.Core`, `src/MechWarrior5.Clans.SaveEditor.Core` — per-game save logic.
 - `shared/src/MechWarrior5.Shared`, `shared/src/MechWarrior5.Shared.Ui` (no WPF: async dialog, picture and settings
   seams), `shared/src/MechWarrior5.Shared.Wpf` — game-neutral code, folded in from the
