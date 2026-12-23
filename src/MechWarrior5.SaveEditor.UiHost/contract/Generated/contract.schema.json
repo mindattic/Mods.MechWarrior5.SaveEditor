@@ -2857,6 +2857,45 @@
         },
         "gameDataSummary": {
           "type": "string"
+        },
+        "company": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "cBillsText": {
+                  "type": "string"
+                },
+                "campaignDate": {
+                  "type": "string"
+                },
+                "gameVersion": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "name",
+                "cBillsText",
+                "campaignDate",
+                "gameVersion"
+              ],
+              "additionalProperties": false,
+              "description": "What the sidebar and status bar show of the open company, whatever the page; null without a save."
+            },
+            {
+              "type": "null"
+            }
+          ]
         }
       },
       "required": [
@@ -2871,7 +2910,8 @@
         "isDirty",
         "toast",
         "dlcSummary",
-        "gameDataSummary"
+        "gameDataSummary",
+        "company"
       ],
       "additionalProperties": false
     },

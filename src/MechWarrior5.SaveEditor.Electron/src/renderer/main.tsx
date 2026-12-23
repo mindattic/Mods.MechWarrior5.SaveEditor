@@ -1,13 +1,29 @@
 import "@mindattic/electron-react/styles.css";
 import "@mindattic/electron-shell/styles.css";
-import { defineApp, mountApp } from "@mindattic/electron-shell";
+import "./theme/fonts.css";
+import "./theme/palettes.css";
+import "./theme/theme.css";
+import "./hud/hud.css";
+import "./shell/shell.css";
+import { createBridge } from "@mindattic/electron-react";
+import { defineApp, restoreTheme, ShellRoot } from "@mindattic/electron-shell";
+import { createRoot } from "react-dom/client";
 import contract from "../../contract";
-import { HomePage } from "./pages/HomePage";
+import { registerHudButtons } from "./hud/buttons";
+import { EditorWindow } from "./shell/EditorWindow";
 
-const app = defineApp({
-  name: "MW5 Save Editor",
-  pages: [{ id: "home", title: "Home", path: "/", component: HomePage }],
-});
+// No pages: which one is open is the UiHost's state (mercs.main and clans.main), not a route of the kit's router.
+const app = defineApp({ name: "MW5 Save Editor" });
+const bridge = createBridge({ role: "electron" });
+const root = document.getElementById("root");
+if (!root) throw new Error("index.html has no #root.");
 
-// The app has no deep-link scheme, so Main has no handler for the router to ask.
-mountApp(app, "#root", { contract, role: "electron", deepLinks: false });
+registerHudButtons();
+restoreTheme();
+// ShellRoot instead of mountApp, which only fills the window with the kit's own frame. The app has no deep-link scheme,
+// so Main has no handler for the router to ask.
+createRoot(root).render(
+  <ShellRoot app={app} bridge={bridge} contract={contract} deepLinks={false}>
+    <EditorWindow />
+  </ShellRoot>,
+);

@@ -346,6 +346,13 @@ public sealed record DialogRequest(
     [property: JsonPropertyName("defaultPath"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string? DefaultPath = null,
     [property: JsonPropertyName("filters"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] IReadOnlyList<DialogFilter>? Filters = null);
 
+/// <summary>What the sidebar and status bar show of the open company, whatever the page; null without a save.</summary>
+public sealed record CompanySummarySlice(
+    [property: JsonPropertyName("name")] string Name,
+    [property: JsonPropertyName("cBillsText")] string CBillsText,
+    [property: JsonPropertyName("campaignDate")] string CampaignDate,
+    [property: JsonPropertyName("gameVersion")] string? GameVersion);
+
 public sealed record MercsMainSlice(
     [property: JsonPropertyName("page")] MercsPage Page,
     [property: JsonPropertyName("hasDocument")] bool HasDocument,
@@ -358,7 +365,8 @@ public sealed record MercsMainSlice(
     [property: JsonPropertyName("isDirty")] bool IsDirty,
     [property: JsonPropertyName("toast")] string? Toast,
     [property: JsonPropertyName("dlcSummary")] string DlcSummary,
-    [property: JsonPropertyName("gameDataSummary")] string GameDataSummary);
+    [property: JsonPropertyName("gameDataSummary")] string GameDataSummary,
+    [property: JsonPropertyName("company")] CompanySummarySlice? Company);
 
 /// <param name="LastWrite">ISO 8601 time.</param>
 public sealed record MercsSaveSlice(

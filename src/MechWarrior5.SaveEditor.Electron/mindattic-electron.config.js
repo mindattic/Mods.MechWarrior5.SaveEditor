@@ -8,10 +8,19 @@ export default {
   main: { bundle: [/^@mindattic\//] },
   renderer: {
     config: {
-      // contract.ts reads the UiHost's contract from outside this folder: it imports this app's Bridge, not one
-      // installed beside it, and the dev server may serve it.
+      // Three things are read from outside this folder, so the dev server may serve them: the UiHost's contract (which
+      // imports this app's Bridge, not one installed beside it), the English strings and the HUD font.
       resolve: { dedupe: ["@mindattic/electron-bridge"] },
-      server: { fs: { allow: [folder("."), folder("../MechWarrior5.SaveEditor.UiHost/contract")] } },
+      server: {
+        fs: {
+          allow: [
+            folder("."),
+            folder("../MechWarrior5.SaveEditor.UiHost/contract"),
+            folder("../MechWarrior5.SaveEditor.Presentation/Localization"),
+            folder("../../shared/src/MechWarrior5.Shared.Wpf/Assets/Fonts"),
+          ],
+        },
+      },
     },
   },
   builder: {

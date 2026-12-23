@@ -18,7 +18,8 @@ public static class MercsSlices
         state.Set(Mw5SaveEditorStatePaths.MercsSettings, main.CurrentView is SettingsViewModel settings ? Of(settings) : null);
         state.Set(Mw5SaveEditorStatePaths.MercsMain, new MercsMainSlice(
             main.Page.As<MercsPage>(), main.HasDocument, main.FileName, main.SaveTitle, main.WindowTitle, main.SaveName, main.SaveLabel,
-            main.IsOriginal, main.IsDirty, main.Toast, main.DlcSummary, main.GameDataSummary));
+            main.IsOriginal, main.IsDirty, main.Toast, main.DlcSummary, main.GameDataSummary,
+            main.Company is { } open ? new CompanySummarySlice(open.CompanyName, open.CBillsText, open.CampaignDate, open.GameVersion) : null));
     }
 
     private static MercsStartSlice Of(StartViewModel vm) => new(

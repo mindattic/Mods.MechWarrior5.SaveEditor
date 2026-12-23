@@ -1,0 +1,171 @@
+/* The HUD looks both games share, from Controls.xaml of MechWarrior5.Shared.Wpf: line glyphs, text styles, cut corners
+   and the variants of the kit's Button that hud/buttons.ts registers. */
+
+.hud-glyph {
+  flex: none;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+}
+.hud-glyph path {
+  vector-effect: non-scaling-stroke;
+}
+
+.hud-label {
+  color: var(--hud-text-muted);
+  font-size: 14px;
+  font-weight: 600;
+}
+.hud-readout {
+  color: var(--hud-accent-hot);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+/* Cuts the top-left and bottom-right corners by --hud-cut. The clip takes the element's 1px border off there, so the
+   pseudo-elements draw it back along each cut, in whatever colour the border has now. */
+.hud-chamfer {
+  --hud-cut: 8px;
+  --hud-cut-tl: var(--hud-cut);
+  --hud-cut-br: var(--hud-cut);
+
+  position: relative;
+  clip-path: polygon(
+    var(--hud-cut-tl) 0,
+    100% 0,
+    100% calc(100% - var(--hud-cut-br)),
+    calc(100% - var(--hud-cut-br)) 100%,
+    0 100%,
+    0 var(--hud-cut-tl)
+  );
+}
+.hud-chamfer::before,
+.hud-chamfer::after {
+  position: absolute;
+  height: 0;
+  border: 0 solid;
+  border-color: inherit;
+  content: "";
+  transform: rotate(-45deg);
+  pointer-events: none;
+}
+.hud-chamfer::before {
+  top: calc(var(--hud-cut-tl) - 1px);
+  left: -1px;
+  width: calc(var(--hud-cut-tl) * 1.4142);
+  border-top-width: 1px;
+  transform-origin: 0 0;
+}
+.hud-chamfer::after {
+  right: -1px;
+  bottom: calc(var(--hud-cut-br) - 1px);
+  width: calc(var(--hud-cut-br) * 1.4142);
+  border-bottom-width: 1px;
+  transform-origin: 100% 100%;
+}
+
+/* Every HUD button: the border shows focus, since the cut corners would clip a ring around it. */
+.hud-btn {
+  --ma-btn-bg: var(--hud-panel-raised);
+  --ma-btn-border: var(--hud-line-bright);
+  --ma-btn-hover-bg: var(--ma-btn-bg);
+  --ma-btn-hover-border: var(--hud-accent);
+  --ma-btn-disabled-bg: var(--ma-btn-bg);
+  --ma-btn-disabled-fg: var(--ma-btn-fg);
+  --ma-btn-disabled-border: var(--ma-btn-border);
+  --ma-btn-pad-y: 0;
+
+  font-weight: 700;
+}
+.hud-btn:active:not(:disabled) {
+  background: var(--hud-accent-wash);
+}
+.hud-btn:disabled {
+  opacity: 0.38;
+}
+.ma-kit .hud-btn:focus-visible {
+  border-color: var(--hud-accent-hot);
+  outline: none;
+}
+
+/* The one filled action (Button.Command). */
+.hud-btn--command {
+  --ma-btn-bg: var(--hud-accent-gradient);
+  --ma-btn-fg: var(--hud-void);
+  --ma-btn-border: var(--hud-accent-hot);
+  --ma-btn-hover-border: var(--hud-text);
+
+  font-size: 18px;
+}
+.hud-btn--command:active:not(:disabled) {
+  background: var(--hud-accent);
+}
+
+/* A page in the sidebar (Nav.Item); the open one has aria-current. */
+.hud-btn--nav {
+  --ma-btn-bg: transparent;
+  --ma-btn-fg: var(--hud-text-muted);
+  --ma-btn-hover-fg: var(--hud-text);
+  --ma-btn-pad-x: 0;
+  --ma-btn-height: 52px;
+
+  justify-content: flex-start;
+  gap: 14px;
+  width: 100%;
+  padding: 0 12px 0 22px;
+  border: 0;
+  font-size: 19px;
+}
+.hud-btn--nav:disabled {
+  opacity: 0.35;
+}
+.hud-btn--nav[aria-current="page"] {
+  --ma-btn-bg: var(--hud-accent-wash);
+  --ma-btn-fg: var(--hud-accent-hot);
+  --ma-btn-hover-fg: var(--hud-accent-hot);
+
+  box-shadow: inset 4px 0 0 var(--hud-accent);
+}
+.ma-kit .hud-btn--nav:focus-visible {
+  outline: 1px solid var(--hud-accent-hot);
+  outline-offset: -1px;
+}
+
+/* A game tab of the title bar (Tab.Game). */
+.hud-btn--tab {
+  --ma-btn-height: 30px;
+  --ma-btn-pad-x: 18px;
+  --ma-btn-bg: var(--hud-panel);
+  --ma-btn-fg: var(--hud-text-muted);
+  --ma-btn-border: var(--hud-line);
+  --ma-btn-hover-fg: var(--hud-text);
+  --ma-btn-hover-border: var(--hud-accent-dim);
+  --ma-btn-pressed-bg: var(--hud-accent-wash);
+  --ma-btn-pressed-fg: var(--hud-accent-hot);
+  --ma-btn-pressed-border: var(--hud-accent);
+
+  font-size: 16px;
+}
+
+/* A window button (Button.Chrome). */
+.hud-btn--caption {
+  --ma-btn-height: 30px;
+  --ma-btn-pad-x: 0;
+  --ma-btn-bg: transparent;
+  --ma-btn-fg: var(--hud-text-muted);
+  --ma-btn-hover-bg: var(--hud-panel-raised);
+  --ma-btn-hover-fg: var(--hud-text);
+
+  width: 46px;
+  border: 0;
+  cursor: default;
+}
+.hud-btn--caption-close {
+  --ma-btn-hover-bg: #b3361f;
+}
+.ma-kit .hud-btn--caption:focus-visible {
+  outline: 1px solid var(--hud-accent-hot);
+  outline-offset: -1px;
+}

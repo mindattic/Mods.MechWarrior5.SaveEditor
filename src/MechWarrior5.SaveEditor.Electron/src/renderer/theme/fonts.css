@@ -1,0 +1,22 @@
+/* Rajdhani (SIL OFL), the HUD typeface: the same files the WPF theme embeds. It has no Cyrillic or Japanese, which the
+   system fonts in theme.css fill in. */
+@font-face {
+  font-family: "Rajdhani";
+  font-weight: 400;
+  src: url("../../../../../shared/src/MechWarrior5.Shared.Wpf/Assets/Fonts/Rajdhani-Regular.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Rajdhani";
+  font-weight: 500;
+  src: url("../../../../../shared/src/MechWarrior5.Shared.Wpf/Assets/Fonts/Rajdhani-Medium.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Rajdhani";
+  font-weight: 600;
+  src: url("../../../../../shared/src/MechWarrior5.Shared.Wpf/Assets/Fonts/Rajdhani-SemiBold.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Rajdhani";
+  font-weight: 700;
+  src: url("../../../../../shared/src/MechWarrior5.Shared.Wpf/Assets/Fonts/Rajdhani-Bold.ttf") format("truetype");
+}

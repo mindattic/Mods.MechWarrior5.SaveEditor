@@ -1,0 +1,54 @@
+/* Both games' HUD palettes, from Palette.Mercs.xaml and Palette.Clans.xaml of MechWarrior5.Shared.Wpf. EditorWindow sets
+   data-game on the root element from the shell slice's theme, which swaps every --hud-* colour live. */
+
+/* MERCS: gunmetal panels, amber command accents, white readouts. */
+:root[data-game="mercs"] {
+  --hud-void: #07090b;
+  --hud-base: #0c1014;
+  --hud-panel: #12181e;
+  --hud-panel-raised: #19212a;
+  --hud-line: #27323d;
+  --hud-line-bright: #3a4856;
+  --hud-accent: #f2a51a;
+  --hud-accent-hot: #ffc24a;
+  --hud-accent-dim: #7a5410;
+  --hud-text: #e8eaec;
+  --hud-text-muted: #8d99a5;
+  --hud-text-faint: #56626e;
+  --hud-danger: #e4573d;
+  --hud-ok: #86c25b;
+  --hud-info: #4fb3d9;
+  --hud-accent-wash: #f2a51a22;
+  --hud-danger-wash: #e4573d22;
+  --hud-ok-wash: #86c25b22;
+  --hud-panel-gradient: linear-gradient(to bottom, #161d24 0%, #0f1419 100%);
+  --hud-header-gradient: linear-gradient(to right, #1b232c 0%, #10161c 60%, #0c1014 100%);
+  --hud-accent-gradient: linear-gradient(to bottom, #ffb933 0%, #e08e0b 100%);
+  --hud-grid-line: #16202a59;
+}
+
+/* CLANS: cold steel panels, ice-cyan accents, white readouts. */
+:root[data-game="clans"] {
+  --hud-void: #05080c;
+  --hud-base: #0a0f15;
+  --hud-panel: #101822;
+  --hud-panel-raised: #17222e;
+  --hud-line: #223244;
+  --hud-line-bright: #35506a;
+  --hud-accent: #4fd1e8;
+  --hud-accent-hot: #a6f2ff;
+  --hud-accent-dim: #1f6676;
+  --hud-text: #e9f3f8;
+  --hud-text-muted: #8fa4b5;
+  --hud-text-faint: #526577;
+  --hud-danger: #ff5a4e;
+  --hud-ok: #7fd48b;
+  --hud-info: #b79cff;
+  --hud-accent-wash: #4fd1e822;
+  --hud-danger-wash: #e4573d22;
+  --hud-ok-wash: #86c25b22;
+  --hud-panel-gradient: linear-gradient(to bottom, #142130 0%, #0c131b 100%);
+  --hud-header-gradient: linear-gradient(to right, #182634 0%, #0f1823 60%, #0a0f15 100%);
+  --hud-accent-gradient: linear-gradient(to bottom, #7fe3f2 0%, #2fb3cc 100%);
+  --hud-grid-line: #15263a59;
+}

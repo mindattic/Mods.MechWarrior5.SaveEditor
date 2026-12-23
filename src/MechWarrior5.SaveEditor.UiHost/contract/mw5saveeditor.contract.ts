@@ -82,7 +82,19 @@ const document = {
 };
 
 const mercsMain = t
-  .object({ page: mercsPage, ...document, toast: text(), dlcSummary: t.string(), gameDataSummary: t.string() })
+  .object({
+    page: mercsPage,
+    ...document,
+    toast: text(),
+    dlcSummary: t.string(),
+    gameDataSummary: t.string(),
+    company: t.nullable(
+      t
+        .object({ name: t.string(), cBillsText: t.string(), campaignDate: t.string(), gameVersion: text() })
+        .named('CompanySummarySlice')
+        .describe('What the sidebar and status bar show of the open company, whatever the page; null without a save.'),
+    ),
+  })
   .named('MercsMainSlice');
 
 const mercsStart = t

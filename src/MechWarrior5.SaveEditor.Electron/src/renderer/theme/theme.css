@@ -1,0 +1,73 @@
+/* The kit's tokens on the HUD palette, so every kit control (toasts, tooltips, menus, fields) wears the game's colours.
+   Two attributes outrank the kit's own [data-theme] rules, whichever kit theme is set. */
+:root[data-game][data-theme] {
+  color-scheme: dark;
+
+  --ma-chrome: var(--hud-panel);
+  --ma-surface: var(--hud-panel-raised);
+  --ma-hover: var(--hud-panel-raised);
+  --ma-hover-strong: var(--hud-line);
+  --ma-chrome-border: var(--hud-line);
+  --ma-text: var(--hud-text);
+  --ma-muted: var(--hud-text-muted);
+  --ma-disabled-text: var(--hud-text-faint);
+  --ma-accent: var(--hud-accent);
+  --ma-accent-hover: var(--hud-accent-hot);
+  --ma-on-accent: var(--hud-void);
+  --ma-accent-border: var(--hud-accent-hot);
+  --ma-accent-disabled: var(--hud-accent-dim);
+  --ma-on-accent-disabled: var(--hud-text-muted);
+  --ma-tile-hover: var(--hud-accent-wash);
+  --ma-control-border: var(--hud-line-bright);
+  --ma-field-border: var(--hud-line-bright);
+  --ma-focus: var(--hud-accent-hot);
+  --ma-good: var(--hud-ok);
+  --ma-warn: var(--hud-accent);
+  --ma-bad: var(--hud-danger);
+  --ma-other: var(--hud-info);
+  --ma-link: var(--hud-accent);
+  --ma-chart-grid: var(--hud-line);
+  --ma-panel-drop-indicator: var(--hud-accent);
+
+  --ma-font-family: "Rajdhani", "Segoe UI", "Yu Gothic UI", "Meiryo", sans-serif;
+  --ma-font-weight-regular: 400;
+  --ma-font-weight-semibold: 700;
+  --ma-text-xs: 14px;
+  --ma-text-sm: 15px;
+  --ma-text-md: 16px;
+  --ma-text-base: 17px;
+  --ma-text-lg: 18px;
+  --ma-text-heading: 19px;
+  --ma-text-title: 24px;
+  --ma-text-stat: 28px;
+  --ma-control-height-sm: 30px;
+  --ma-control-height: 36px;
+  --ma-control-height-lg: 42px;
+
+  /* The HUD cuts corners instead of rounding them. */
+  --ma-radius-xs: 0;
+  --ma-radius-sm: 0;
+  --ma-radius-md: 0;
+  --ma-radius-button: 0;
+  --ma-radius-lg: 0;
+  --ma-radius-xl: 0;
+  --ma-radius-badge: 0;
+  --ma-radius-pill: 0;
+}
+
+:root[data-game] ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+:root[data-game] ::-webkit-scrollbar-track {
+  background: var(--hud-void);
+}
+:root[data-game] ::-webkit-scrollbar-thumb {
+  background: var(--hud-line-bright);
+}
+:root[data-game] ::-webkit-scrollbar-thumb:hover {
+  background: var(--hud-accent);
+}
+:root[data-game] ::-webkit-scrollbar-thumb:active {
+  background: var(--hud-accent-hot);
+}

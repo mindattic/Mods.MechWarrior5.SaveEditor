@@ -8,7 +8,8 @@ void createApp({
   name: "mw5saveeditor",
   title: "MechWarrior 5 // Save Editor",
   bridgeRole: "electron",
-  window: { width: 1440, height: 900, minWidth: 1100, minHeight: 680 },
+  // The renderer draws the title bar; the colour is the Mercenaries palette's base, shown until its first paint.
+  window: { width: 1440, height: 900, minWidth: 1100, minHeight: 680, frameless: true, backgroundColor: "#0c1014" },
   backend: {
     appName: "Mods.MechWarrior5.SaveEditor",
     exeName: "MechWarrior5.SaveEditor.UiHost.exe",

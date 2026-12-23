@@ -1,0 +1,207 @@
+/* The window's layout, from MainWindow.xaml, MercsShell.xaml and ClansShell.xaml. */
+.editor-window {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--hud-base);
+  color: var(--hud-text);
+}
+
+/* Title bar */
+.editor-titlebar {
+  flex: none;
+  gap: 18px;
+  height: 42px;
+  padding-left: 12px;
+  border-bottom-color: var(--hud-line);
+  background: var(--hud-void);
+  white-space: pre;
+}
+.editor-titlebar .ma-titlebar__fill {
+  justify-content: flex-start;
+}
+.editor-titlebar .ma-titlebar__actions {
+  gap: 0;
+}
+.editor-titlebar__save {
+  overflow: hidden;
+  color: var(--hud-text-muted);
+  font-weight: 600;
+  text-overflow: ellipsis;
+}
+.editor-titlebar__dirty {
+  flex: none;
+  margin-left: 10px;
+  color: var(--hud-accent-hot);
+  font-size: 15px;
+  font-weight: 700;
+}
+.editor-titlebar__brand {
+  display: flex;
+  flex: none;
+  gap: 10px;
+  align-items: center;
+  margin-left: auto;
+  padding-left: 18px;
+  color: var(--hud-text-muted);
+  font-size: 19px;
+  font-weight: 600;
+}
+.editor-titlebar__brand b {
+  color: var(--hud-accent);
+  font-weight: 700;
+}
+
+/* Two buttons as one control: equal widths, one shared 1px seam, only the outer corners cut. */
+.editor-game-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.editor-game-tabs > .hud-chamfer {
+  --hud-cut: 10px;
+}
+.editor-game-tabs > .hud-chamfer:first-child {
+  --hud-cut-br: 0px;
+}
+.editor-game-tabs > .hud-chamfer:last-child {
+  --hud-cut-tl: 0px;
+
+  margin-left: -1px;
+}
+.editor-game-tabs > [aria-pressed="true"] {
+  z-index: 1;
+}
+
+/* Sidebar and page */
+.editor-body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+.editor-sidebar {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  width: 250px;
+  border-right: 1px solid var(--hud-line);
+  background: var(--hud-void);
+}
+.editor-sidebar__header {
+  padding: 22px 18px 18px 22px;
+}
+.editor-sidebar__title {
+  margin: 2px 0 12px;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+#CampaignName {
+  font-size: 22px;
+}
+.editor-sidebar__date {
+  margin-top: 4px;
+  color: var(--hud-text-muted);
+  font-size: 16px;
+}
+/* In a window too short for all of it the pages first draw closer together, then scroll. */
+.editor-sidebar__nav {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  padding-top: 8px;
+  overflow-y: auto;
+}
+.editor-sidebar__nav > .hud-btn {
+  flex: 0 1 52px;
+  min-height: 40px;
+}
+.editor-sidebar__gap {
+  flex: 1;
+}
+.editor-sidebar__save {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  padding: 12px 18px 18px;
+}
+.editor-sidebar__row + .hud-btn {
+  margin-top: 8px;
+}
+.editor-sidebar__row {
+  margin-top: 8px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.editor-sidebar__row > .hud-btn {
+  --ma-btn-pad-x: 8px;
+}
+.editor-sidebar__original {
+  margin: 0 0 10px;
+  padding: 8px 10px;
+  border: 1px solid var(--hud-accent-dim);
+  background: var(--hud-accent-wash);
+  color: var(--hud-accent-hot);
+  font-size: 15px;
+  line-height: 1.25;
+}
+.editor-sidebar__original::before,
+.editor-sidebar__original::after {
+  border-color: var(--hud-accent);
+}
+.editor-sidebar__name.ma-field {
+  margin: 4px 0 10px;
+  border-color: var(--hud-line);
+  border-bottom-width: 2px;
+  background: var(--hud-void);
+}
+.editor-sidebar__name.ma-field:hover {
+  border-color: var(--hud-line-bright);
+}
+.editor-sidebar__name.ma-field:focus-within {
+  border-color: var(--hud-accent);
+  box-shadow: none;
+}
+.editor-sidebar__name .ma-field__input {
+  font-size: 18px;
+  font-weight: 600;
+}
+.editor-sidebar__hint {
+  margin-top: 4px;
+  color: var(--hud-text-muted);
+}
+
+/* A faint tactical grid lies under every page. */
+.editor-page {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  overflow: auto;
+  background:
+    linear-gradient(var(--hud-grid-line) 1px, transparent 1px) 0 0 / 32px 32px,
+    linear-gradient(to right, var(--hud-grid-line) 1px, transparent 1px) 0 0 / 32px 32px,
+    var(--hud-base);
+}
+
+/* Status bar */
+.editor-status {
+  display: flex;
+  flex: none;
+  gap: 18px;
+  align-items: center;
+  height: 30px;
+  padding: 0 16px;
+  border-top: 1px solid var(--hud-line);
+  background: var(--hud-void);
+  color: var(--hud-text-muted);
+  font-size: 16px;
+  white-space: nowrap;
+}
+.editor-status__toast {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
