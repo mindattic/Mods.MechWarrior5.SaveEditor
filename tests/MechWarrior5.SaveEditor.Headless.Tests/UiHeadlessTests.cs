@@ -3,13 +3,13 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Threading;
 using MechWarrior5.Mercs.SaveEditor.Core.Catalog;
-using MechWarrior5.SaveEditor.App.Clans.ViewModels;
+using MechWarrior5.SaveEditor.Presentation.Clans;
 using MechWarrior5.SaveEditor.App.Services;
 using MechWarrior5.SaveEditor.App.ViewModels;
 using MechWarrior5.Shared.Saves;
 using MechWarrior5.Shared.Ui.Services;
 using MechWarrior5.Shared.Wpf.Theme;
-using ClansPage = MechWarrior5.SaveEditor.App.Clans.ViewModels.Page;
+using ClansPage = MechWarrior5.SaveEditor.Presentation.Clans.Page;
 using MercsPage = MechWarrior5.SaveEditor.App.ViewModels.Page;
 
 namespace MechWarrior5.SaveEditor.Headless.Tests;
@@ -127,7 +127,7 @@ public partial class UiHeadlessTests
         var resources = (ResourcesViewModel)shell.Clans.CurrentView!;
         resources.Currencies[0].Amount = 7_654_321;
         shell.Clans.NavigateCommand.Execute(ClansPage.Mechs);
-        var mechs = (MechWarrior5.SaveEditor.App.Clans.ViewModels.MechsViewModel)shell.Clans.CurrentView!;
+        var mechs = (MechWarrior5.SaveEditor.Presentation.Clans.MechsViewModel)shell.Clans.CurrentView!;
         var before = mechs.Rows.Count;
         mechs.Rows[0].IsChecked = true;
         mechs.DuplicateCommand.Execute(null);
@@ -180,7 +180,7 @@ public partial class UiHeadlessTests
         _ = art.StartClans(null);
         Shared.Wpf.Behaviors.MechArt.Service = art;
         var mercs = new MainViewModel(catalog, ItemCatalog.LoadBuiltIn(), PilotCatalog.LoadBuiltIn(), dialogs, settings, windows ?? new EditorWindows());
-        var shell = new ShellViewModel(mercs, new ClansMainViewModel(dialogs, settings), settings);
+        var shell = new ShellViewModel(mercs, new ClansMainViewModel(dialogs, settings, art), settings);
         var window = new App.MainWindow { DataContext = shell, Left = -4000, Top = 0, Width = 1440, Height = 900, ShowActivated = false };
         window.Show();
         return (shell, window, dialogs);

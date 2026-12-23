@@ -1,7 +1,6 @@
 using System.IO;
 using CommunityToolkit.Mvvm.ComponentModel;
-using MechWarrior5.SaveEditor.App.Clans.ViewModels;
-using MechWarrior5.SaveEditor.App.Services;
+using MechWarrior5.SaveEditor.Presentation.Clans;
 using MechWarrior5.Shared.Unreal;
 using MechWarrior5.Shared.Wpf.Theme;
 

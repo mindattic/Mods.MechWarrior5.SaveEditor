@@ -2,12 +2,12 @@ using System.Windows;
 using System.Windows.Media;
 using MechWarrior5.Mercs.SaveEditor.Core.Catalog;
 using MechWarrior5.Mercs.SaveEditor.Core.Game;
-using MechWarrior5.SaveEditor.App.Clans.ViewModels;
+using MechWarrior5.SaveEditor.Presentation.Clans;
 using MechWarrior5.SaveEditor.App.ViewModels;
 using MechWarrior5.Shared.Wpf.Behaviors;
 using MechWarrior5.Shared.Wpf.Controls;
 using ClansDocument = MechWarrior5.Clans.SaveEditor.Core.Game.ClansDocument;
-using ClansPage = MechWarrior5.SaveEditor.App.Clans.ViewModels.Page;
+using ClansPage = MechWarrior5.SaveEditor.Presentation.Clans.Page;
 using MercsPage = MechWarrior5.SaveEditor.App.ViewModels.Page;
 
 namespace MechWarrior5.SaveEditor.Headless.Tests;
@@ -135,7 +135,7 @@ public partial class UiHeadlessTests
         {
             Assert.That(Rows(shell), Is.EqualTo(rowsBefore), "the Mercenaries scan changed the Clans mech list");
             Assert.That(shell.Clans.IsDirty, Is.False);
-            Assert.That(new MechWarrior5.Shared.Ui.Services.JsonSettings<App.Services.AppSettings>(_settingsDir).Current.ClansSaveFolder, Is.EqualTo(clansFolder),
+            Assert.That(new MechWarrior5.Shared.Ui.Services.JsonSettings<AppSettings>(_settingsDir).Current.ClansSaveFolder, Is.EqualTo(clansFolder),
                 "Mercenaries work changed the Clans save folder setting");
         });
     }
@@ -233,7 +233,7 @@ public partial class UiHeadlessTests
     }
 
     private static List<string> Rows(ShellViewModel shell) =>
-        [.. ((MechWarrior5.SaveEditor.App.Clans.ViewModels.MechsViewModel)shell.Clans.CurrentView!).Rows.Select(r => $"{r.Title}|{r.Subtitle}")];
+        [.. ((MechWarrior5.SaveEditor.Presentation.Clans.MechsViewModel)shell.Clans.CurrentView!).Rows.Select(r => $"{r.Title}|{r.Subtitle}")];
 
     private static Dictionary<string, string> HashFolder(string folder) =>
         Directory.EnumerateFiles(folder).ToDictionary(f => Path.GetFileName(f), SaveFixtures.Hash);

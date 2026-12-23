@@ -2,9 +2,9 @@ using System.Windows;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Threading;
-using MechWarrior5.SaveEditor.App.Clans.ViewModels;
+using MechWarrior5.SaveEditor.Presentation.Clans;
 using MechWarrior5.SaveEditor.App.ViewModels;
-using ClansPage = MechWarrior5.SaveEditor.App.Clans.ViewModels.Page;
+using ClansPage = MechWarrior5.SaveEditor.Presentation.Clans.Page;
 using MercsPage = MechWarrior5.SaveEditor.App.ViewModels.Page;
 
 namespace MechWarrior5.SaveEditor.Headless.Tests;
@@ -94,7 +94,7 @@ public partial class UiHeadlessTests
         Shot(window, assets, "clans-02-resources");
 
         shell.Clans.NavigateCommand.Execute(ClansPage.Mechs);
-        var clansMechs = (App.Clans.ViewModels.MechsViewModel)shell.Clans.CurrentView!;
+        var clansMechs = (Presentation.Clans.MechsViewModel)shell.Clans.CurrentView!;
         Shot(window, assets, "clans-03-mechs");
         TwoThemes(window, Path.Combine(assets, "nexus", "06-two-themes-mercs-amber-clans-ice"));
         clansMechs.SelectDamagedCommand.Execute(null);
@@ -120,12 +120,12 @@ public partial class UiHeadlessTests
         Shot(window, assets, "clans-08-settings");
 
         shell.Clans.NavigateCommand.Execute(ClansPage.Mechs);
-        clansMechs = (App.Clans.ViewModels.MechsViewModel)shell.Clans.CurrentView!;
+        clansMechs = (Presentation.Clans.MechsViewModel)shell.Clans.CurrentView!;
         clansMechs.Filter = clansMechs.Rows[0].Mech.Chassis;
         Shot(window, assets, "clans-09-mechs-filtered");
 
         shell.Clans.NavigateCommand.Execute(ClansPage.Inventory);
-        var inventory = (App.Clans.ViewModels.InventoryViewModel)shell.Clans.CurrentView!;
+        var inventory = (Presentation.Clans.InventoryViewModel)shell.Clans.CurrentView!;
         foreach (var row in inventory.Rows.Take(3))
         {
             row.IsChecked = true;

@@ -100,12 +100,3 @@ public sealed class ClansArt
 
     private static string Key(string name) => new([.. name.Where(char.IsLetterOrDigit).Select(char.ToLowerInvariant)]);
 }
-
-public enum ClansArtStatus
-{
-    NotStarted,
-    Searching,
-    Ready,
-    ClansNotFound,
-    OodleNotFound,
-}

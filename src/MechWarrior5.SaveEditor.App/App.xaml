@@ -4,7 +4,7 @@
              xmlns:vm="clr-namespace:MechWarrior5.SaveEditor.App.ViewModels"
              xmlns:pvm="clr-namespace:MechWarrior5.SaveEditor.Presentation.ViewModels;assembly=MechWarrior5.SaveEditor.Presentation"
              xmlns:v="clr-namespace:MechWarrior5.SaveEditor.App.Views"
-             xmlns:cvm="clr-namespace:MechWarrior5.SaveEditor.App.Clans.ViewModels"
+             xmlns:cvm="clr-namespace:MechWarrior5.SaveEditor.Presentation.Clans;assembly=MechWarrior5.SaveEditor.Presentation"
              xmlns:cv="clr-namespace:MechWarrior5.SaveEditor.App.Clans.Views"
              ShutdownMode="OnMainWindowClose">
     <Application.Resources>

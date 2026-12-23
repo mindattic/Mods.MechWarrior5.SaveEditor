@@ -1,14 +1,13 @@
-using System.IO;
-using System.Windows.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using MechWarrior5.Clans.SaveEditor.Core.Catalog;
 using MechWarrior5.Clans.SaveEditor.Core.Game;
 using MechWarrior5.Clans.SaveEditor.Core.Saves;
+using MechWarrior5.SaveEditor.Presentation.Localization;
+using MechWarrior5.SaveEditor.Presentation.Services;
 using MechWarrior5.Shared.Unreal;
-using MechWarrior5.Shared.Wpf.Theme;
 
-namespace MechWarrior5.SaveEditor.App.Clans.ViewModels;
+namespace MechWarrior5.SaveEditor.Presentation.Clans;
 
 public enum Page
 {
@@ -24,8 +23,9 @@ public enum Page
 public sealed partial class ClansMainViewModel : ObservableObject
 {
     private readonly IDialogService _dialogs;
-    private readonly JsonSettings<MechWarrior5.SaveEditor.App.Services.AppSettings> _settings;
-    private readonly DispatcherTimer _toastTimer = new() { Interval = TimeSpan.FromSeconds(6) };
+    private readonly JsonSettings<AppSettings> _settings;
+    private readonly IClansArtSource _art;
+    private int _toastNumber;
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(HasDocument), nameof(FileName), nameof(SaveTitle), nameof(IsOriginal), nameof(WindowTitle), nameof(SaveLabel))]
@@ -78,10 +78,11 @@ public sealed partial class ClansMainViewModel : ObservableObject
     /// <summary>The installed Clans mods (Mods folder), once the background read has finished.</summary>
     public IReadOnlyList<ClansMod> InstalledMods => _index.IsCompletedSuccessfully && _index.Result is { } index ? index.Mods : [];
 
-    public ClansMainViewModel(IDialogService dialogs, JsonSettings<MechWarrior5.SaveEditor.App.Services.AppSettings> settings)
+    public ClansMainViewModel(IDialogService dialogs, JsonSettings<AppSettings> settings, IClansArtSource art)
     {
         _dialogs = dialogs;
         _settings = settings;
+        _art = art;
         Loc.Instance.PropertyChanged += (_, _) =>
         {
             OnPropertyChanged(nameof(SaveLabel));
@@ -107,16 +108,6 @@ public sealed partial class ClansMainViewModel : ObservableObject
                     break;
             }
         };
-        _toastTimer.Tick += (_, _) =>
-        {
-            _toastTimer.Stop();
-            Toast = string.Empty;
-        };
-        ThemeManager.ThemeChanged += (_, _) =>
-        {
-            OnPropertyChanged(nameof(IsClansTheme));
-            OnPropertyChanged(nameof(IsMercsTheme));
-        };
         Start = new StartViewModel(this, SaveFolder);
         Navigate(Page.Start);
         _ = NotifyWhenIndexedAsync();
@@ -133,7 +124,7 @@ public sealed partial class ClansMainViewModel : ObservableObject
 
     public string SaveFolder => string.IsNullOrWhiteSpace(_settings.Current.ClansSaveFolder) ? SaveLibrary.DefaultFolder : _settings.Current.ClansSaveFolder;
 
-    public MechWarrior5.SaveEditor.App.Services.AppSettings Settings => _settings.Current;
+    public AppSettings Settings => _settings.Current;
 
     public bool HasDocument => Document is not null;
 
@@ -150,37 +141,6 @@ public sealed partial class ClansMainViewModel : ObservableObject
 
     public string SaveLabel => IsOriginal ? Loc.Text("save_as_new", "SAVE AS NEW") : Loc.Text("save", "SAVE");
 
-    public bool IsClansTheme
-    {
-        get => ThemeManager.Current == MechWarrior5Theme.Clans;
-        set
-        {
-            if (value)
-            {
-                SetTheme(MechWarrior5Theme.Clans);
-            }
-        }
-    }
-
-    public bool IsMercsTheme
-    {
-        get => ThemeManager.Current == MechWarrior5Theme.Mercs;
-        set
-        {
-            if (value)
-            {
-                SetTheme(MechWarrior5Theme.Mercs);
-            }
-        }
-    }
-
-    public void SetTheme(MechWarrior5Theme theme)
-    {
-        ThemeManager.Apply(theme);
-        _settings.Current.Theme = theme.ToString();
-        _settings.Save();
-    }
-
     public void SaveSettings() => _settings.Save();
 
     public Task ShowError(string message) => _dialogs.Show(Loc.Text("error", "Error"), message, DialogTone.Error);
@@ -188,8 +148,17 @@ public sealed partial class ClansMainViewModel : ObservableObject
     public void ShowToast(string message)
     {
         Toast = message;
-        _toastTimer.Stop();
-        _toastTimer.Start();
+        _ = ClearToastAsync(++_toastNumber);
+    }
+
+    /// <summary>Clears a toast after its time on screen, unless a newer one has replaced it.</summary>
+    private async Task ClearToastAsync(int number)
+    {
+        await Task.Delay(TimeSpan.FromSeconds(6));
+        if (number == _toastNumber)
+        {
+            Toast = string.Empty;
+        }
     }
 
     /// <summary>Called by pages after any edit.</summary>
@@ -291,7 +260,7 @@ public sealed partial class ClansMainViewModel : ObservableObject
             Page.Pilots => new PilotsViewModel(Document!, this),
             Page.Inventory => new InventoryViewModel(Document!, this, _dialogs),
             Page.Progress => new ProgressViewModel(Document!),
-            Page.Settings => new SettingsViewModel(this),
+            Page.Settings => new SettingsViewModel(this, _dialogs, _art),
             _ => Start.Refresh(),
         };
     }

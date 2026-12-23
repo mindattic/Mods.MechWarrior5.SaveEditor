@@ -1,12 +1,13 @@
 using System.Collections.ObjectModel;
-using System.IO;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using MechWarrior5.Clans.SaveEditor.Core.Catalog;
 using MechWarrior5.Clans.SaveEditor.Core.Game;
 using MechWarrior5.Clans.SaveEditor.Core.Saves;
+using MechWarrior5.SaveEditor.Presentation.Localization;
+using MechWarrior5.SaveEditor.Presentation.Services;
 
-namespace MechWarrior5.SaveEditor.App.Clans.ViewModels;
+namespace MechWarrior5.SaveEditor.Presentation.Clans;
 
 /// <summary>The campaign picker: every save in the folder, as the load menu names them.</summary>
 public sealed partial class StartViewModel(ClansMainViewModel main, string folder) : ObservableObject
@@ -328,19 +329,33 @@ public sealed class ProgressViewModel(ClansDocument doc)
 public sealed partial class SettingsViewModel : ObservableObject, IDisposable
 {
     private readonly ClansMainViewModel main;
-    private readonly EventHandler? artChanged;
+    private readonly IDialogService dialogs;
+    private readonly IClansArtSource art;
 
-    public SettingsViewModel(ClansMainViewModel main)
+    /// <summary>The UI thread's context: the picture search reports from a worker thread.</summary>
+    private readonly SynchronizationContext? ui = SynchronizationContext.Current;
+
+    public SettingsViewModel(ClansMainViewModel main, IDialogService dialogs, IClansArtSource art)
     {
         this.main = main;
-        if (Art is { } art)
-        {
-            artChanged = (_, _) => System.Windows.Application.Current?.Dispatcher.BeginInvoke(() => OnPropertyChanged(nameof(ArtStatus)));
-            art.ClansChanged += artChanged;
-        }
+        this.dialogs = dialogs;
+        this.art = art;
+        art.ClansChanged += OnArtChanged;
 
         // The compatibility check finishes in the background (after the game's files are read), maybe after this page opened.
         main.PropertyChanged += OnMainChanged;
+    }
+
+    private void OnArtChanged(object? sender, EventArgs e)
+    {
+        if (ui is null)
+        {
+            OnPropertyChanged(nameof(ArtStatus));
+        }
+        else
+        {
+            ui.Post(_ => OnPropertyChanged(nameof(ArtStatus)), null);
+        }
     }
 
     private void OnMainChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
@@ -365,11 +380,7 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
     /// </summary>
     public void Dispose()
     {
-        if (Art is { } art && artChanged is not null)
-        {
-            art.ClansChanged -= artChanged;
-        }
-
+        art.ClansChanged -= OnArtChanged;
         main.PropertyChanged -= OnMainChanged;
     }
 
@@ -396,16 +407,13 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
 
     public bool HasMods => main.InstalledMods.Count > 0;
 
-    private static MechWarrior5.SaveEditor.App.Services.GameArtSource? Art =>
-        MechWarrior5.Shared.Wpf.Behaviors.MechArt.Service as MechWarrior5.SaveEditor.App.Services.GameArtSource;
-
     /// <summary>Where Clans 'Mech pictures come from right now.</summary>
-    public string ArtStatus => Art?.ClansStatus switch
+    public string ArtStatus => art.ClansStatus switch
     {
-        MechWarrior5.SaveEditor.App.Services.ClansArtStatus.Ready => Loc.Text("clans_art_ready", "Pictures come from your MechWarrior 5: Clans files, decompressed with the Oodle DLL at {0}.", Art.OodlePath ?? main.Settings.OodlePath ?? "?"),
-        MechWarrior5.SaveEditor.App.Services.ClansArtStatus.Searching => Loc.Text("clans_art_searching", "Looking for MechWarrior 5: Clans and an Oodle DLL on this PC..."),
-        MechWarrior5.SaveEditor.App.Services.ClansArtStatus.ClansNotFound => Loc.Text("clans_art_no_game", "MechWarrior 5: Clans wasn't found, so 'Mechs show the Mercenaries picture of the same chassis when Mercenaries is installed."),
-        MechWarrior5.SaveEditor.App.Services.ClansArtStatus.OodleNotFound => Loc.Text("clans_art_no_oodle", "Clans keeps its pictures Oodle-compressed, and no Oodle DLL (oo2core*.dll) was found on this PC. 'Mechs show the Mercenaries picture of the same chassis instead. If an Unreal Engine install or another game has an oo2core*.dll, choose it below."),
+        ClansArtStatus.Ready => Loc.Text("clans_art_ready", "Pictures come from your MechWarrior 5: Clans files, decompressed with the Oodle DLL at {0}.", art.OodlePath ?? main.Settings.OodlePath ?? "?"),
+        ClansArtStatus.Searching => Loc.Text("clans_art_searching", "Looking for MechWarrior 5: Clans and an Oodle DLL on this PC..."),
+        ClansArtStatus.ClansNotFound => Loc.Text("clans_art_no_game", "MechWarrior 5: Clans wasn't found, so 'Mechs show the Mercenaries picture of the same chassis when Mercenaries is installed."),
+        ClansArtStatus.OodleNotFound => Loc.Text("clans_art_no_oodle", "Clans keeps its pictures Oodle-compressed, and no Oodle DLL (oo2core*.dll) was found on this PC. 'Mechs show the Mercenaries picture of the same chassis instead. If an Unreal Engine install or another game has an oo2core*.dll, choose it below."),
         _ => string.Empty,
     };
 
@@ -413,23 +421,18 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
     [RelayCommand]
     private async Task ChooseOodle()
     {
-        var dialog = new Microsoft.Win32.OpenFileDialog
-        {
-            Title = Loc.Text("clans_art_pick", "Choose an Oodle DLL (oo2core*.dll)"),
-            Filter = "Oodle (oo2core*.dll)|oo2core*.dll",
-        };
-        if (dialog.ShowDialog() != true)
+        if (await dialogs.PickFileToOpen(Loc.Text("clans_art_pick", "Choose an Oodle DLL (oo2core*.dll)"), "Oodle (oo2core*.dll)|oo2core*.dll") is not { } path)
         {
             return;
         }
 
-        if (MechWarrior5.Shared.Assets.Oodle.TryLoad(dialog.FileName, out var error) is null)
+        if (MechWarrior5.Shared.Assets.Oodle.TryLoad(path, out var error) is null)
         {
             await main.ShowError(Loc.Text("clans_art_bad_oodle", "That file can't be used: {0}", error ?? "?"));
             return;
         }
 
-        main.Settings.OodlePath = dialog.FileName;
+        main.Settings.OodlePath = path;
         main.SaveSettings();
         SearchAgain();
     }
@@ -437,11 +440,8 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
     [RelayCommand]
     private void SearchAgain()
     {
-        if (Art is { } art)
-        {
-            _ = art.StartClans(main.Settings.OodlePath);
-            OnPropertyChanged(nameof(ArtStatus));
-        }
+        _ = art.StartClans(main.Settings.OodlePath);
+        OnPropertyChanged(nameof(ArtStatus));
     }
 
     public string SaveFolder

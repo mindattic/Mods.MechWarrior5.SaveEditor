@@ -7,7 +7,7 @@ using MechWarrior5.SaveEditor.App.Services;
 using MechWarrior5.SaveEditor.App.ViewModels;
 using MechWarrior5.SaveEditor.Presentation.Localization;
 using MechWarrior5.Shared.Ui.Services;
-using ClansPage = MechWarrior5.SaveEditor.App.Clans.ViewModels.Page;
+using ClansPage = MechWarrior5.SaveEditor.Presentation.Clans.Page;
 using MercsPage = MechWarrior5.SaveEditor.App.ViewModels.Page;
 
 namespace MechWarrior5.SaveEditor.Headless.Tests;
@@ -296,7 +296,7 @@ public partial class UiHeadlessTests
 
             // Clans settings page: save folder.
             shell.Clans.NavigateCommand.Execute(ClansPage.Settings);
-            var clansSettings = (App.Clans.ViewModels.SettingsViewModel)shell.Clans.CurrentView!;
+            var clansSettings = (Presentation.Clans.SettingsViewModel)shell.Clans.CurrentView!;
             clansSettings.SaveFolder = folder;
 
             var reread = new JsonSettings<AppSettings>(_settingsDir).Current;

@@ -2,9 +2,9 @@ using MechWarrior5.Mercs.SaveEditor.Core.Addons;
 using System.Globalization;
 using MechWarrior5.Mercs.SaveEditor.Core.Catalog;
 using MechWarrior5.Mercs.SaveEditor.Core.Game;
-using MechWarrior5.SaveEditor.App.Clans.ViewModels;
+using MechWarrior5.SaveEditor.Presentation.Clans;
 using MechWarrior5.SaveEditor.App.ViewModels;
-using ClansPage = MechWarrior5.SaveEditor.App.Clans.ViewModels.Page;
+using ClansPage = MechWarrior5.SaveEditor.Presentation.Clans.Page;
 using MercsPage = MechWarrior5.SaveEditor.App.ViewModels.Page;
 
 namespace MechWarrior5.SaveEditor.Headless.Tests;
@@ -185,7 +185,7 @@ public partial class UiHeadlessTests
         var mxp = res.MechXp.Select(r => (r.Asset, r.Amount)).ToList();
 
         c.NavigateCommand.Execute(ClansPage.Mechs);
-        var mechs = (MechWarrior5.SaveEditor.App.Clans.ViewModels.MechsViewModel)c.CurrentView!;
+        var mechs = (MechWarrior5.SaveEditor.Presentation.Clans.MechsViewModel)c.CurrentView!;
         var count = mechs.Rows.Count;
         mechs.SelectDamagedCommand.Execute(null);
         mechs.RepairCommand.Execute(null);
@@ -208,7 +208,7 @@ public partial class UiHeadlessTests
         mechs.RemoveCommand.Execute(null);
 
         c.NavigateCommand.Execute(ClansPage.Inventory);
-        var inv = (MechWarrior5.SaveEditor.App.Clans.ViewModels.InventoryViewModel)c.CurrentView!;
+        var inv = (MechWarrior5.SaveEditor.Presentation.Clans.InventoryViewModel)c.CurrentView!;
         const string Laser = "Clan_ERMediumLaser";
         var lasers = inv.Rows.FirstOrDefault(r => r.Asset == Laser)?.Quantity ?? 0;
         inv.ItemToAdd = inv.Catalog.First(i => i.Asset == Laser);

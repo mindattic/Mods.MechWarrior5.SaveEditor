@@ -1,12 +1,12 @@
 using System.Collections.ObjectModel;
-using System.ComponentModel;
-using System.Windows.Data;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using MechWarrior5.Clans.SaveEditor.Core.Catalog;
 using MechWarrior5.Clans.SaveEditor.Core.Game;
+using MechWarrior5.SaveEditor.Presentation.Localization;
+using MechWarrior5.SaveEditor.Presentation.ViewModels;
 
-namespace MechWarrior5.SaveEditor.App.Clans.ViewModels;
+namespace MechWarrior5.SaveEditor.Presentation.Clans;
 
 public sealed partial class MechRow : SelectableItem
 {
@@ -65,14 +65,14 @@ public sealed partial class MechsViewModel : ObservableObject
         _doc = doc;
         _main = main;
         _dialogs = dialogs;
-        View = CollectionViewSource.GetDefaultView(Rows);
-        View.Filter = o => o is MechRow row && Matches(row);
+        View = new FilteredList<MechRow>(Rows, Matches);
         Rebuild();
     }
 
     public ObservableCollection<MechRow> Rows { get; } = [];
 
-    public ICollectionView View { get; }
+    /// <summary>The rows the filter shows.</summary>
+    public FilteredList<MechRow> View { get; }
 
     public string Summary => Loc.Text("clans_mechs_summary", "{0} MECHS  -  {1} DAMAGED", Rows.Count, Rows.Count(r => r.IsDamaged));
 
@@ -92,7 +92,7 @@ public sealed partial class MechsViewModel : ObservableObject
     [RelayCommand]
     private void SelectAll()
     {
-        foreach (var row in View.Cast<MechRow>())
+        foreach (var row in View)
         {
             row.IsChecked = true;
         }
@@ -230,6 +230,7 @@ public sealed partial class MechsViewModel : ObservableObject
             Rows.Add(row);
         }
 
+        View.Refresh();
         OnRowChecked(null, EventArgs.Empty);
         OnPropertyChanged(nameof(Summary));
     }
@@ -302,14 +303,14 @@ public sealed partial class InventoryViewModel : ObservableObject
         _main = main;
         _dialogs = dialogs;
         Catalog = [.. ItemList.For(doc.Inventory).Where(i => i.Type == "KelEquipmentItemDataAsset")];
-        View = CollectionViewSource.GetDefaultView(Rows);
-        View.Filter = o => o is StackRow row && (Filter.Length == 0 || row.Label.Contains(Filter, StringComparison.OrdinalIgnoreCase));
+        View = new FilteredList<StackRow>(Rows, Matches);
         Rebuild();
     }
 
     public ObservableCollection<StackRow> Rows { get; } = [];
 
-    public ICollectionView View { get; }
+    /// <summary>The rows the filter shows.</summary>
+    public FilteredList<StackRow> View { get; }
 
     public IReadOnlyList<KnownItem> Catalog { get; }
 
@@ -317,7 +318,7 @@ public sealed partial class InventoryViewModel : ObservableObject
     {
         View.Refresh();
         // Batch actions act on ticked rows, so a row the filter hides is unticked: what you see is what changes.
-        foreach (var row in Rows.Where(r => r.IsChecked && Filter.Length > 0 && !r.Label.Contains(Filter, StringComparison.OrdinalIgnoreCase)))
+        foreach (var row in Rows.Where(r => r.IsChecked && !Matches(r)))
         {
             row.IsChecked = false;
         }
@@ -380,7 +381,7 @@ public sealed partial class InventoryViewModel : ObservableObject
     [RelayCommand]
     private void SelectAll()
     {
-        foreach (var row in View.Cast<StackRow>())
+        foreach (var row in View)
         {
             row.IsChecked = true;
         }
@@ -394,6 +395,9 @@ public sealed partial class InventoryViewModel : ObservableObject
             row.IsChecked = false;
         }
     }
+
+    private bool Matches(StackRow row) =>
+        Filter.Length == 0 || row.Label.Contains(Filter, StringComparison.OrdinalIgnoreCase);
 
     private void Rebuild()
     {
@@ -412,11 +416,12 @@ public sealed partial class InventoryViewModel : ObservableObject
             .OrderBy(s => ClansCatalog.ItemLabel(s.AssetName), StringComparer.CurrentCulture))
         {
             var row = new StackRow(_doc, _main, asset.AssetType, asset.AssetName);
-            row.IsChecked = keep.Contains(asset.AssetName) && (Filter.Length == 0 || row.Label.Contains(Filter, StringComparison.OrdinalIgnoreCase));
+            row.IsChecked = keep.Contains(asset.AssetName) && Matches(row);
             row.CheckedChanged += OnRowChecked;
             Rows.Add(row);
         }
 
+        View.Refresh();
         OnRowChecked(null, EventArgs.Empty);
     }
 

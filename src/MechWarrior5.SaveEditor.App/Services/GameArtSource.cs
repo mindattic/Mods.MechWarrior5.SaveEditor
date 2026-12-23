@@ -11,7 +11,7 @@ namespace MechWarrior5.SaveEditor.App.Services;
 /// written. Mercenaries: the texture each variant's data asset names, from the base game, DLC and enabled mods. Clans:
 /// its own pictures when an Oodle DLL is on this PC (<see cref="ClansArt"/>), else the Mercenaries picture of the same chassis.
 /// </summary>
-public sealed class GameArtSource(MechCatalog catalog) : IMechArtSource, IDisposable
+public sealed class GameArtSource(MechCatalog catalog) : IMechArtSource, IClansArtSource, IDisposable
 {
     private readonly ConcurrentDictionary<GameTexture, Lazy<Task<DecodedTexture?>>> _pictures = new();
     private readonly ConcurrentDictionary<string, Lazy<Task<DecodedTexture?>>> _clansPictures = new(StringComparer.OrdinalIgnoreCase);
@@ -71,6 +71,8 @@ public sealed class GameArtSource(MechCatalog catalog) : IMechArtSource, IDispos
         });
         return _clans;
     }
+
+    Task IClansArtSource.StartClans(string? preferredOodle) => StartClans(preferredOodle);
 
     public Task<DecodedTexture?> GetAsync(MechArtKey key) =>
         key.Asset is null ? ClansThenMercsAsync(key) : MercsAsync(key);

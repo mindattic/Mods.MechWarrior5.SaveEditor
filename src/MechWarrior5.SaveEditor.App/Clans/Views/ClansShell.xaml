@@ -1,7 +1,7 @@
 <UserControl xmlns:l="clr-namespace:MechWarrior5.SaveEditor.App.Localization" xmlns:ma="clr-namespace:MindAttic.Components.Wpf.Controls;assembly=MindAttic.Components.Wpf" x:Class="MechWarrior5.SaveEditor.App.Clans.Views.ClansShell"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:vm="clr-namespace:MechWarrior5.SaveEditor.App.Clans.ViewModels">
+             xmlns:vm="clr-namespace:MechWarrior5.SaveEditor.Presentation.Clans;assembly=MechWarrior5.SaveEditor.Presentation">
     <UserControl.InputBindings>
         <KeyBinding Key="O" Modifiers="Control" Command="{Binding BrowseCommand}" />
         <KeyBinding Key="S" Modifiers="Control" Command="{Binding SaveCommand}" />

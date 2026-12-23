@@ -10,7 +10,8 @@ context only:
   switched by the title-bar game tabs (`ShellViewModel`).
   - Mercenaries logic: `src/MechWarrior5.Mercs.SaveEditor.Core`.
   - Clans logic: `src/MechWarrior5.Clans.SaveEditor.Core`.
-  - Clans pages: `src/MechWarrior5.SaveEditor.App/Clans/`.
+  - Clans pages: `src/MechWarrior5.SaveEditor.App/Clans/`; their view models:
+    `src/MechWarrior5.SaveEditor.Presentation/Clans/` (no WPF).
 - **Shared code.** Game-neutral code (the Unreal save engine, pak reading, the editor stamp, and the WPF
   theme, dialogs and image service) lives in `shared/` as ordinary projects of this repo: edit, ticket
   (`M5SE`) and commit it like the rest. It used to be a git subtree of `mindattic/Mods.MechWarrior5.Shared`

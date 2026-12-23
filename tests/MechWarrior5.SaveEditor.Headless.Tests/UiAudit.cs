@@ -1,9 +1,9 @@
 using System.Windows;
-using MechWarrior5.SaveEditor.App.Clans.ViewModels;
+using MechWarrior5.SaveEditor.Presentation.Clans;
 using MechWarrior5.SaveEditor.App.ViewModels;
 using MechWarrior5.Shared.Wpf.Dialogs;
 using MechWarrior5.Shared.Ui.Services;
-using ClansPage = MechWarrior5.SaveEditor.App.Clans.ViewModels.Page;
+using ClansPage = MechWarrior5.SaveEditor.Presentation.Clans.Page;
 using MercsPage = MechWarrior5.SaveEditor.App.ViewModels.Page;
 
 namespace MechWarrior5.SaveEditor.Headless.Tests;
@@ -94,7 +94,7 @@ public partial class UiHeadlessTests
         }
 
         shell.Clans.NavigateCommand.Execute(ClansPage.Mechs);
-        ((App.Clans.ViewModels.MechsViewModel)shell.Clans.CurrentView!).SelectDamagedCommand.Execute(null);
+        ((Presentation.Clans.MechsViewModel)shell.Clans.CurrentView!).SelectDamagedCommand.Execute(null);
         Shot(window, folder, "c20-mechs-damaged-ticked");
 
         // Dialogs, in the Clans theme and then the Mercs one.

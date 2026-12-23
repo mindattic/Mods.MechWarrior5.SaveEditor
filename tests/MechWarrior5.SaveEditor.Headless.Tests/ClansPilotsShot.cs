@@ -1,5 +1,5 @@
-using MechWarrior5.SaveEditor.App.Clans.ViewModels;
-using ClansPage = MechWarrior5.SaveEditor.App.Clans.ViewModels.Page;
+using MechWarrior5.SaveEditor.Presentation.Clans;
+using ClansPage = MechWarrior5.SaveEditor.Presentation.Clans.Page;
 
 namespace MechWarrior5.SaveEditor.Headless.Tests;
 
@@ -18,7 +18,7 @@ public partial class UiHeadlessTests
         shell.IsClansGame = true;
         shell.OpenPath(clansSave).GetAwaiter().GetResult();
         shell.Clans.NavigateCommand.Execute(ClansPage.Pilots);
-        var page = (App.Clans.ViewModels.PilotsViewModel)shell.Clans.CurrentView!;
+        var page = (Presentation.Clans.PilotsViewModel)shell.Clans.CurrentView!;
         Assert.That(page.Pilots, Is.Not.Empty);
         Shot(window, folder, "clans-pilots");
 

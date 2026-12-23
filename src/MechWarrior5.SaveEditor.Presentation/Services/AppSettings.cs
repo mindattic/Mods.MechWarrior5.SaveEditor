@@ -1,4 +1,4 @@
-namespace MechWarrior5.SaveEditor.App.Services;
+namespace MechWarrior5.SaveEditor.Presentation.Services;
 
 /// <summary>Everything the editor remembers, kept as a plain <c>settings.json</c> beside the program.</summary>
 public sealed class AppSettings
