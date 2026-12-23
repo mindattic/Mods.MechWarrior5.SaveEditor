@@ -1,5 +1,3 @@
-using MechWarrior5.SaveEditor.App.Services;
-using MechWarrior5.SaveEditor.App.ViewModels;
 using MechWarrior5.Shared.Ui.Services;
 
 namespace MechWarrior5.SaveEditor.Headless.Tests;
@@ -58,13 +56,13 @@ internal sealed class FakeEditorWindows(Action<LoadoutEditorViewModel> edit) : I
 {
     public int Opened { get; private set; }
 
-    public bool EditLoadout(LoadoutEditorViewModel editor)
+    public Task<bool> EditLoadout(LoadoutEditorViewModel editor)
     {
         Opened++;
         var applied = false;
         editor.CloseRequested += (_, ok) => applied = ok;
         edit(editor);
         editor.ApplyCommand.Execute(null);
-        return applied;
+        return Task.FromResult(applied);
     }
 }

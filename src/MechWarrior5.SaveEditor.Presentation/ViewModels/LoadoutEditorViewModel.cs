@@ -1,11 +1,11 @@
 using System.Collections.ObjectModel;
-using System.IO;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using MechWarrior5.Mercs.SaveEditor.Core.Catalog;
 using MechWarrior5.Mercs.SaveEditor.Core.Game;
+using MechWarrior5.SaveEditor.Presentation.Localization;
 
-namespace MechWarrior5.SaveEditor.App.ViewModels;
+namespace MechWarrior5.SaveEditor.Presentation.ViewModels;
 
 /// <summary>A pick-list entry; <see cref="Item"/> is null for "empty".</summary>
 public sealed record ItemOption(ItemDefinition? Item, string Label)

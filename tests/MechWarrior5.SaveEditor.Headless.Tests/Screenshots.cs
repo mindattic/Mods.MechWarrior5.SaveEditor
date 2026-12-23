@@ -39,7 +39,7 @@ public partial class UiHeadlessTests
         Shot(window, assets, "mercs-02-company");
 
         shell.Mercs.NavigateCommand.Execute(MercsPage.Mechs);
-        var mechs = (App.ViewModels.MechsViewModel)shell.Mercs.CurrentView!;
+        var mechs = (Presentation.ViewModels.MechsViewModel)shell.Mercs.CurrentView!;
         foreach (var row in mechs.CatalogView.Cast<CatalogMechViewModel>().Where(r => r.IsDlcOwned).Take(4))
         {
             row.IsChecked = true;

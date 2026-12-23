@@ -1,13 +1,11 @@
 using System.Collections.ObjectModel;
-using System.ComponentModel;
-using System.Windows.Data;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using MechWarrior5.SaveEditor.App.Services;
 using MechWarrior5.Mercs.SaveEditor.Core.Catalog;
 using MechWarrior5.Mercs.SaveEditor.Core.Game;
+using MechWarrior5.SaveEditor.Presentation.Localization;
 
-namespace MechWarrior5.SaveEditor.App.ViewModels;
+namespace MechWarrior5.SaveEditor.Presentation.ViewModels;
 
 public enum ItemFilter
 {
@@ -126,10 +124,8 @@ public sealed partial class InventoryViewModel : ObservableObject
             };
         }
 
-        CatalogView = CollectionViewSource.GetDefaultView(_catalog);
-        CatalogView.Filter = o => Matches((ItemPickViewModel)o);
-        ItemsView = CollectionViewSource.GetDefaultView(Items);
-        ItemsView.Filter = o => Matches((InventoryRowViewModel)o);
+        CatalogView = new FilteredList<ItemPickViewModel>(_catalog, Matches);
+        ItemsView = new FilteredList<InventoryRowViewModel>(Items, Matches);
         Rebuild();
     }
 
@@ -137,9 +133,9 @@ public sealed partial class InventoryViewModel : ObservableObject
 
     public ObservableCollection<InventoryRowViewModel> Items { get; } = [];
 
-    public ICollectionView ItemsView { get; }
+    public FilteredList<InventoryRowViewModel> ItemsView { get; }
 
-    public ICollectionView CatalogView { get; }
+    public FilteredList<ItemPickViewModel> CatalogView { get; }
 
     public int SelectedCount => Items.Count(i => i.IsChecked);
 
@@ -282,7 +278,7 @@ public sealed partial class InventoryViewModel : ObservableObject
     [RelayCommand]
     private void SelectAllVisible()
     {
-        foreach (var row in ItemsView.Cast<InventoryRowViewModel>())
+        foreach (var row in ItemsView)
         {
             row.IsChecked = true;
         }
@@ -316,6 +312,8 @@ public sealed partial class InventoryViewModel : ObservableObject
             };
             Items.Add(row);
         }
+
+        ItemsView.Refresh();
 
         OnSelectionChanged();
         OnPropertyChanged(nameof(TotalCount));

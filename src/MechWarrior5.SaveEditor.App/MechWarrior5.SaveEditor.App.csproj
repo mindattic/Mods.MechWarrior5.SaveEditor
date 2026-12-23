@@ -31,6 +31,7 @@
 
   <ItemGroup>
     <Using Include="MechWarrior5.SaveEditor.Presentation.Localization" />
+    <Using Include="MechWarrior5.SaveEditor.Presentation.Services" />
     <Using Include="MechWarrior5.SaveEditor.Presentation.ViewModels" />
     <Using Include="MechWarrior5.Shared.Ui.Services" />
     <Using Include="MechWarrior5.Shared.Ui.ViewModels" />

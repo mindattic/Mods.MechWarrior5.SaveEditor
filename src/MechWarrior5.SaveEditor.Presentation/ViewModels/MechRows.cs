@@ -1,8 +1,8 @@
-using MechWarrior5.SaveEditor.App.Services;
 using MechWarrior5.Mercs.SaveEditor.Core.Catalog;
 using MechWarrior5.Mercs.SaveEditor.Core.Game;
+using MechWarrior5.SaveEditor.Presentation.Localization;
 
-namespace MechWarrior5.SaveEditor.App.ViewModels;
+namespace MechWarrior5.SaveEditor.Presentation.ViewModels;
 
 /// <summary>A purchasable variant in the requisition list.</summary>
 public sealed partial class CatalogMechViewModel : SelectableItem

@@ -161,7 +161,7 @@ public partial class UiHeadlessTests
         (var shell, _, dialogs) = Launch(clansFolder: null, windows);
         shell.OpenPath(save).GetAwaiter().GetResult();
         shell.Mercs.NavigateCommand.Execute(MercsPage.Mechs);
-        var mechs = (App.ViewModels.MechsViewModel)shell.Mercs.CurrentView!;
+        var mechs = (Presentation.ViewModels.MechsViewModel)shell.Mercs.CurrentView!;
         mechs.EditLoadoutCommand.Execute(mechs.Hangar.First(h => h.Record.IsEditable));
 
         Assert.Multiple(() =>
@@ -268,7 +268,7 @@ public partial class UiHeadlessTests
             // Owned DLC only is remembered in settings.json.
             shell.OpenPath(mercsSave).GetAwaiter().GetResult();
             shell.Mercs.NavigateCommand.Execute(MercsPage.Mechs);
-            var mechs = (App.ViewModels.MechsViewModel)shell.Mercs.CurrentView!;
+            var mechs = (Presentation.ViewModels.MechsViewModel)shell.Mercs.CurrentView!;
             var dlcOnly = !mechs.OwnedDlcOnly;
             mechs.OwnedDlcOnly = dlcOnly;
 

@@ -40,7 +40,7 @@ public partial class UiHeadlessTests
         }
 
         shell.Mercs.NavigateCommand.Execute(MercsPage.Mechs);
-        var mechs = (App.ViewModels.MechsViewModel)shell.Mercs.CurrentView!;
+        var mechs = (Presentation.ViewModels.MechsViewModel)shell.Mercs.CurrentView!;
         foreach (var row in mechs.CatalogView.Cast<CatalogMechViewModel>().Take(3))
         {
             row.IsChecked = true;

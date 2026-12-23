@@ -4,7 +4,7 @@
         xmlns:sw="clr-namespace:MechWarrior5.Shared.Wpf.Controls;assembly=MechWarrior5.Shared.Wpf"
         xmlns:l="clr-namespace:MechWarrior5.SaveEditor.App.Localization"
         xmlns:b="clr-namespace:MechWarrior5.Shared.Wpf.Behaviors;assembly=MechWarrior5.Shared.Wpf"
-        xmlns:vm="clr-namespace:MechWarrior5.SaveEditor.App.ViewModels"
+        xmlns:vm="clr-namespace:MechWarrior5.SaveEditor.Presentation.ViewModels;assembly=MechWarrior5.SaveEditor.Presentation"
         Title="{Binding Title}" Width="1080" Height="800" MinWidth="900" MinHeight="600"
         WindowStartupLocation="CenterOwner" ShowInTaskbar="False" WindowStyle="None" AllowsTransparency="True" Background="Transparent"
         FontFamily="{StaticResource Font.Hud}" UseLayoutRounding="True">

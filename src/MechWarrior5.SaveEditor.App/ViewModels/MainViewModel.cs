@@ -22,7 +22,7 @@ public enum Page
     Settings,
 }
 
-public sealed partial class MainViewModel : ObservableObject
+public sealed partial class MainViewModel : ObservableObject, IMechsHost
 {
     private readonly MechCatalog _mechs;
     private readonly ItemCatalog _items;
@@ -246,6 +246,16 @@ public sealed partial class MainViewModel : ObservableObject
     public AppSettings Settings => _settings.Current;
 
     public void SaveSettings() => _settings.Save();
+
+    bool IMechsHost.OwnedDlcOnly
+    {
+        get => Settings.OwnedDlcOnly;
+        set
+        {
+            Settings.OwnedDlcOnly = value;
+            SaveSettings();
+        }
+    }
 
     public bool IsClansTheme
     {

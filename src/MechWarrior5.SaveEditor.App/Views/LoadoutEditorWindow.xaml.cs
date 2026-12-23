@@ -1,5 +1,4 @@
 using System.Windows;
-using MechWarrior5.SaveEditor.App.ViewModels;
 
 namespace MechWarrior5.SaveEditor.App.Views;
 

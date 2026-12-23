@@ -1,19 +1,18 @@
 using System.Collections.ObjectModel;
-using System.ComponentModel;
-using System.Windows.Data;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using MechWarrior5.SaveEditor.App.Services;
 using MechWarrior5.Mercs.SaveEditor.Core.Catalog;
 using MechWarrior5.Mercs.SaveEditor.Core.Game;
+using MechWarrior5.SaveEditor.Presentation.Localization;
+using MechWarrior5.SaveEditor.Presentation.Services;
 
-namespace MechWarrior5.SaveEditor.App.ViewModels;
+namespace MechWarrior5.SaveEditor.Presentation.ViewModels;
 
 public sealed record SourceFilter(string Label, string? DlcTag, bool BaseGameOnly = false, bool ModsOnly = false);
 
 public sealed partial class MechsViewModel : ObservableObject
 {
-    private readonly MainViewModel _main;
+    private readonly IMechsHost _host;
     private readonly Mw5Document _doc;
     private readonly IDialogService _dialogs;
     private readonly IEditorWindows _windows;
@@ -40,15 +39,15 @@ public sealed partial class MechsViewModel : ObservableObject
     [ObservableProperty]
     private bool _showColdStorageOnly;
 
-    public MechsViewModel(MainViewModel main, Mw5Document doc, MechCatalog catalog, ItemCatalog items, PilotCatalog traits, IDialogService dialogs, IEditorWindows windows)
+    public MechsViewModel(IMechsHost host, Mw5Document doc, MechCatalog catalog, ItemCatalog items, PilotCatalog traits, IDialogService dialogs, IEditorWindows windows)
     {
         _traits = traits;
-        _main = main;
+        _host = host;
         _doc = doc;
         _dialogs = dialogs;
         _windows = windows;
         _items = items;
-        _ownedDlcOnly = main.Settings.OwnedDlcOnly && doc.Dlc.Source != DlcSource.Unknown;
+        _ownedDlcOnly = host.OwnedDlcOnly && doc.Dlc.Source != DlcSource.Unknown;
 
         Sources =
         [
@@ -69,21 +68,19 @@ public sealed partial class MechsViewModel : ObservableObject
             row.CheckedChanged += (_, _) => OnCatalogSelectionChanged();
         }
 
-        CatalogView = CollectionViewSource.GetDefaultView(_catalog);
-        CatalogView.Filter = o => Matches((CatalogMechViewModel)o);
+        CatalogView = new FilteredList<CatalogMechViewModel>(_catalog, Matches);
 
-        HangarView = CollectionViewSource.GetDefaultView(Hangar);
-        HangarView.Filter = o => !ShowColdStorageOnly || ((HangarMechViewModel)o).IsColdStorage;
+        HangarView = new FilteredList<HangarMechViewModel>(Hangar, row => !ShowColdStorageOnly || row.IsColdStorage);
         RebuildHangar();
     }
 
     public IReadOnlyList<SourceFilter> Sources { get; }
 
-    public ICollectionView CatalogView { get; }
+    public FilteredList<CatalogMechViewModel> CatalogView { get; }
 
     public ObservableCollection<HangarMechViewModel> Hangar { get; } = [];
 
-    public ICollectionView HangarView { get; }
+    public FilteredList<HangarMechViewModel> HangarView { get; }
 
     public int HangarCount => Hangar.Count;
 
@@ -91,7 +88,7 @@ public sealed partial class MechsViewModel : ObservableObject
 
     public int ColdCount => Hangar.Count(m => m.IsColdStorage);
 
-    public int VisibleCount => CatalogView.Cast<object>().Count();
+    public int VisibleCount => CatalogView.Count;
 
     public int SelectedCount => _catalog.Count(m => m.IsChecked);
 
@@ -110,7 +107,7 @@ public sealed partial class MechsViewModel : ObservableObject
     {
         get
         {
-            var visible = CatalogView.Cast<CatalogMechViewModel>().ToList();
+            var visible = CatalogView;
             if (visible.Count == 0 || visible.All(m => !m.IsChecked))
             {
                 return false;
@@ -152,8 +149,7 @@ public sealed partial class MechsViewModel : ObservableObject
 
     partial void OnOwnedDlcOnlyChanged(bool value)
     {
-        _main.Settings.OwnedDlcOnly = value;
-        _main.SaveSettings();
+        _host.OwnedDlcOnly = value;
         RefreshCatalog();
     }
 
@@ -238,7 +234,7 @@ public sealed partial class MechsViewModel : ObservableObject
     [RelayCommand]
     private void SelectAllHangar()
     {
-        foreach (var row in HangarView.Cast<HangarMechViewModel>())
+        foreach (var row in HangarView)
         {
             row.IsChecked = true;
         }
@@ -310,9 +306,9 @@ public sealed partial class MechsViewModel : ObservableObject
             return;
         }
 
-        if (_windows.EditLoadout(new LoadoutEditorViewModel(row.Record, _doc.Hangar, _items, _traits, _dialogs)))
+        if (await _windows.EditLoadout(new LoadoutEditorViewModel(row.Record, _doc.Hangar, _items, _traits, _dialogs)))
         {
-            _main.ShowToast(Loc.Text("loadout_updated", "Updated {0} loadout. Save to keep it.", row.Code));
+            _host.ShowToast(Loc.Text("loadout_updated", "Updated {0} loadout. Save to keep it.", row.Code));
         }
     }
 
@@ -347,7 +343,7 @@ public sealed partial class MechsViewModel : ObservableObject
 
         if (result.Skipped.Count == 0)
         {
-            _main.ShowToast(Loc.Text("report_toast", "{0}: {1} mech(s). Save to keep the change.", title, result.Succeeded.Count));
+            _host.ShowToast(Loc.Text("report_toast", "{0}: {1} mech(s). Save to keep the change.", title, result.Succeeded.Count));
         }
         else
         {
@@ -368,6 +364,8 @@ public sealed partial class MechsViewModel : ObservableObject
             row.CheckedChanged += (_, _) => OnHangarSelectionChanged();
             Hangar.Add(row);
         }
+
+        HangarView.Refresh();
 
         var owned = _doc.Hangar.Mechs
             .Where(m => m.Location != MechLocation.Market)
@@ -462,7 +460,7 @@ public sealed partial class MechsViewModel : ObservableObject
 
     private void SetVisibleChecked(bool value)
     {
-        foreach (var row in CatalogView.Cast<CatalogMechViewModel>())
+        foreach (var row in CatalogView)
         {
             row.IsChecked = value;
         }

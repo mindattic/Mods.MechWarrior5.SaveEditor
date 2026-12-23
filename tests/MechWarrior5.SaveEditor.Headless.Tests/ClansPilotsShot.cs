@@ -18,7 +18,7 @@ public partial class UiHeadlessTests
         shell.IsClansGame = true;
         shell.OpenPath(clansSave).GetAwaiter().GetResult();
         shell.Clans.NavigateCommand.Execute(ClansPage.Pilots);
-        var page = (PilotsViewModel)shell.Clans.CurrentView!;
+        var page = (App.Clans.ViewModels.PilotsViewModel)shell.Clans.CurrentView!;
         Assert.That(page.Pilots, Is.Not.Empty);
         Shot(window, folder, "clans-pilots");
 
