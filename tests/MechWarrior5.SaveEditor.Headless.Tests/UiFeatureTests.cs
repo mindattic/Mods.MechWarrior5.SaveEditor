@@ -3,9 +3,9 @@ using System.Text.RegularExpressions;
 using MechWarrior5.Mercs.SaveEditor.Core.Catalog;
 using MechWarrior5.Mercs.SaveEditor.Core.Game;
 using MechWarrior5.Mercs.SaveEditor.Core.Saves;
-using MechWarrior5.SaveEditor.App.Localization;
 using MechWarrior5.SaveEditor.App.Services;
 using MechWarrior5.SaveEditor.App.ViewModels;
+using MechWarrior5.SaveEditor.Presentation.Localization;
 using MechWarrior5.Shared.Ui.Services;
 using ClansPage = MechWarrior5.SaveEditor.App.Clans.ViewModels.Page;
 using MercsPage = MechWarrior5.SaveEditor.App.ViewModels.Page;
@@ -391,8 +391,9 @@ public partial class UiHeadlessTests
     {
         var root = RepoRoot();
         var app = Path.Combine(root, "src", "MechWarrior5.SaveEditor.App");
+        var presentation = Path.Combine(root, "src", "MechWarrior5.SaveEditor.Presentation");
         var used = new SortedSet<string>(StringComparer.Ordinal);
-        foreach (var file in Directory.EnumerateFiles(app, "*.cs", SearchOption.AllDirectories).Where(f => !f.Contains($"{Path.DirectorySeparatorChar}obj{Path.DirectorySeparatorChar}")))
+        foreach (var file in new[] { app, presentation }.SelectMany(d => Directory.EnumerateFiles(d, "*.cs", SearchOption.AllDirectories)).Where(f => !f.Contains($"{Path.DirectorySeparatorChar}obj{Path.DirectorySeparatorChar}")))
         {
             foreach (Match m in Regex.Matches(File.ReadAllText(file), "Loc\\.Text\\(\"([a-z0-9_]+)\""))
             {
@@ -409,7 +410,7 @@ public partial class UiHeadlessTests
         }
 
         Dictionary<string, string> Read(string code) =>
-            JsonSerializer.Deserialize<Dictionary<string, string>>(File.ReadAllText(Path.Combine(app, "Localization", code + ".json")))!;
+            JsonSerializer.Deserialize<Dictionary<string, string>>(File.ReadAllText(Path.Combine(presentation, "Localization", code + ".json")))!;
 
         // Symbols that read the same in every language live only in en.json.
         string[] symbols = ["100m", "10m", "1m", "c_bills", "clans", "ctrl_o", "ctrl_shift_s", "mercs", "mw5_mercs", "yyyy_mm_dd"];

@@ -33,6 +33,9 @@ through one interface styled after the games' own HUDs.
 ```
             MechWarrior5.SaveEditor.App (WPF, .NET 10)
             ShellViewModel: MERCENARIES tab | CLANS tab
+                 |
+            MechWarrior5.SaveEditor.Presentation (view models, UI
+            strings; no WPF)
                  |                         |
    Mercs.SaveEditor.Core        Clans.SaveEditor.Core
    (Saves, Catalog, Game,       (Saves, Catalog, Game,
@@ -44,7 +47,9 @@ through one interface styled after the games' own HUDs.
 ```
 ### 4.1 Projects
 - `src/MechWarrior5.SaveEditor.App` — the WPF app: shell, Mercenaries views, `Clans/` pages, `Localization/`
-  (six languages), `Services/` (settings, Oodle locator, art).
+  (the `{l:T}` markup extension), `Services/` (settings, Oodle locator, art).
+- `src/MechWarrior5.SaveEditor.Presentation` — UI strings (`Localization/`, six languages) and the Company, Factions
+  and Pilots view models; no WPF, referenced by the app.
 - `src/MechWarrior5.Mercs.SaveEditor.Core`, `src/MechWarrior5.Clans.SaveEditor.Core` — per-game save logic.
 - `shared/src/MechWarrior5.Shared`, `shared/src/MechWarrior5.Shared.Ui` (no WPF: async dialog, picture and settings
   seams), `shared/src/MechWarrior5.Shared.Wpf` — game-neutral code, folded in from the

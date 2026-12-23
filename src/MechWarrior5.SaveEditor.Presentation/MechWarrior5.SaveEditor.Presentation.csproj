@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>MechWarrior5.SaveEditor.Presentation</RootNamespace>
+    <Description>View models and UI strings of the MW5 Save Editor, shared by every front end. No WPF.</Description>
+    <NoWarn>$(NoWarn);CA1716</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\MechWarrior5.Mercs.SaveEditor.Core\MechWarrior5.Mercs.SaveEditor.Core.csproj" />
+    <ProjectReference Include="..\MechWarrior5.Clans.SaveEditor.Core\MechWarrior5.Clans.SaveEditor.Core.csproj" />
+    <ProjectReference Include="..\..\shared\src\MechWarrior5.Shared.Ui\MechWarrior5.Shared.Ui.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Localization\*.json" LogicalName="MechWarrior5.SaveEditor.Presentation.Localization.%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="MechWarrior5.Shared.Ui.Services" />
+    <Using Include="MechWarrior5.Shared.Ui.ViewModels" />
+  </ItemGroup>
+
+</Project>

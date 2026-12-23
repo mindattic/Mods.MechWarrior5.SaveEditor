@@ -6,7 +6,6 @@ using MechWarrior5.Mercs.SaveEditor.Core.Addons;
 using MechWarrior5.Mercs.SaveEditor.Core.Catalog;
 using MechWarrior5.Mercs.SaveEditor.Core.Game;
 using MechWarrior5.Mercs.SaveEditor.Core.Saves;
-using MechWarrior5.SaveEditor.App.Localization;
 using MechWarrior5.Shared.Wpf.Theme;
 using MechWarrior5.Shared.Unreal;
 

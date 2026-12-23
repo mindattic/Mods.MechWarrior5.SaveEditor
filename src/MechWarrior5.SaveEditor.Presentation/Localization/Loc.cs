@@ -1,10 +1,8 @@
 using System.ComponentModel;
 using System.Globalization;
 using System.Text.Json;
-using System.Windows.Data;
-using System.Windows.Markup;
 
-namespace MechWarrior5.SaveEditor.App.Localization;
+namespace MechWarrior5.SaveEditor.Presentation.Localization;
 
 public sealed record LanguageOption(string Code, string Name);
 
@@ -75,19 +73,9 @@ public sealed class Loc : INotifyPropertyChanged
 
     private static Dictionary<string, string> Load(string code)
     {
-        using var stream = typeof(Loc).Assembly.GetManifestResourceStream($"MechWarrior5.SaveEditor.App.Localization.{code}.json");
+        using var stream = typeof(Loc).Assembly.GetManifestResourceStream($"MechWarrior5.SaveEditor.Presentation.Localization.{code}.json");
         return stream is null
             ? []
             : JsonSerializer.Deserialize<Dictionary<string, string>>(stream) ?? [];
     }
-}
-
-/// <summary><c>{l:T key}</c>: a live-updating binding to a UI string.</summary>
-[MarkupExtensionReturnType(typeof(object))]
-public sealed class TExtension(string key) : MarkupExtension
-{
-    public string Key { get; set; } = key;
-
-    public override object ProvideValue(IServiceProvider serviceProvider) =>
-        new Binding($"[{Key}]") { Source = Loc.Instance, Mode = BindingMode.OneWay }.ProvideValue(serviceProvider);
 }

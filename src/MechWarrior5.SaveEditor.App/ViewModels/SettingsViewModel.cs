@@ -4,7 +4,6 @@ using System.Reflection;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using MechWarrior5.Mercs.SaveEditor.Core.Addons;
-using MechWarrior5.SaveEditor.App.Localization;
 using MechWarrior5.SaveEditor.App.Services;
 using Microsoft.Win32;
 

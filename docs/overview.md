@@ -161,6 +161,7 @@ dotnet run --project src/MechWarrior5.SaveEditor.App
 | `shared/src/MechWarrior5.Shared.Wpf` | MW5 HUD theme, check-list multi-select, 'Mech picture behavior and lightbox, dialogs |
 | `src/MechWarrior5.Mercs.SaveEditor.Core` | MW5 Mercenaries save model, editors, catalogs, game-data scanner |
 | `src/MechWarrior5.Clans.SaveEditor.Core` | MW5 Clans save model: inventory actors, mechs, progress, load-menu index |
+| `src/MechWarrior5.SaveEditor.Presentation` | UI strings in six languages and view models (Company, Factions, Pilots), no WPF |
 | `src/MechWarrior5.SaveEditor.App` | The WPF/MVVM app (`MW5SaveEditor.exe`): one shell per game |
 | `tests/` | NUnit tests (real-save tests are `[Explicit]` and read copies from `MW5_SAVE_DIR`) |
 

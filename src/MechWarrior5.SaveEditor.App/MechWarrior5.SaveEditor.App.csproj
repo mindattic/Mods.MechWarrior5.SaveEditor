@@ -20,16 +20,18 @@
   <ItemGroup>
     <ProjectReference Include="..\MechWarrior5.Mercs.SaveEditor.Core\MechWarrior5.Mercs.SaveEditor.Core.csproj" />
     <ProjectReference Include="..\MechWarrior5.Clans.SaveEditor.Core\MechWarrior5.Clans.SaveEditor.Core.csproj" />
+    <ProjectReference Include="..\MechWarrior5.SaveEditor.Presentation\MechWarrior5.SaveEditor.Presentation.csproj" />
     <ProjectReference Include="..\..\shared\src\MechWarrior5.Shared.Ui\MechWarrior5.Shared.Ui.csproj" />
     <ProjectReference Include="..\..\shared\src\MechWarrior5.Shared.Wpf\MechWarrior5.Shared.Wpf.csproj" />
   </ItemGroup>
 
   <ItemGroup>
     <Resource Include="Assets\app.ico" />
-    <EmbeddedResource Include="Localization\*.json" LogicalName="MechWarrior5.SaveEditor.App.Localization.%(Filename)%(Extension)" />
   </ItemGroup>
 
   <ItemGroup>
+    <Using Include="MechWarrior5.SaveEditor.Presentation.Localization" />
+    <Using Include="MechWarrior5.SaveEditor.Presentation.ViewModels" />
     <Using Include="MechWarrior5.Shared.Ui.Services" />
     <Using Include="MechWarrior5.Shared.Ui.ViewModels" />
     <Using Include="MechWarrior5.Shared.Wpf.Services" />

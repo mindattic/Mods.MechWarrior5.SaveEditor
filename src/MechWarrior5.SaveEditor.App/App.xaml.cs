@@ -3,7 +3,6 @@ using System.Windows;
 using System.Windows.Threading;
 using MechWarrior5.Shared.Wpf.Behaviors;
 using MechWarrior5.Shared.Wpf.Theme;
-using MechWarrior5.SaveEditor.App.Localization;
 using MechWarrior5.SaveEditor.App.Services;
 using MechWarrior5.SaveEditor.App.ViewModels;
 using MechWarrior5.Mercs.SaveEditor.Core.Catalog;

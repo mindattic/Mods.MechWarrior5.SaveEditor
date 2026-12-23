@@ -1,8 +1,8 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using MechWarrior5.Mercs.SaveEditor.Core.Addons;
-using MechWarrior5.SaveEditor.App.Localization;
+using MechWarrior5.SaveEditor.Presentation.Localization;
 
-namespace MechWarrior5.SaveEditor.App.ViewModels;
+namespace MechWarrior5.SaveEditor.Presentation.ViewModels;
 
 /// <summary>An add-on pack in Settings: what it is, the mod it needs, whether it applies, and its switch.</summary>
 public sealed partial class AddonRowViewModel(AddonEntry entry, Action<string, bool> setOn) : ObservableObject

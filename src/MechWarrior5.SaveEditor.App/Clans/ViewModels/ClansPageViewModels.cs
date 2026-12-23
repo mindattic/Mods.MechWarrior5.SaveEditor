@@ -1,5 +1,4 @@
 using System.Collections.ObjectModel;
-using MechWarrior5.SaveEditor.App.Localization;
 using System.IO;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;

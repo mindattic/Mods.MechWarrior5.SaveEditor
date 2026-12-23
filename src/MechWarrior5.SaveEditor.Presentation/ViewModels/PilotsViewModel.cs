@@ -5,9 +5,9 @@ using MechWarrior5.Mercs.SaveEditor.Core.Addons;
 using MechWarrior5.Mercs.SaveEditor.Core.Catalog;
 using MechWarrior5.Mercs.SaveEditor.Core.Game;
 
-using MechWarrior5.SaveEditor.App.Localization;
+using MechWarrior5.SaveEditor.Presentation.Localization;
 
-namespace MechWarrior5.SaveEditor.App.ViewModels;
+namespace MechWarrior5.SaveEditor.Presentation.ViewModels;
 
 public sealed partial class SkillViewModel(PilotSkill skill) : ObservableObject
 {

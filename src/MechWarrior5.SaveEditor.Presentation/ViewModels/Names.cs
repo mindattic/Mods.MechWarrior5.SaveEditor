@@ -1,9 +1,9 @@
 using System.Globalization;
 using System.Text.RegularExpressions;
-using MechWarrior5.SaveEditor.App.Localization;
+using MechWarrior5.SaveEditor.Presentation.Localization;
 using MechWarrior5.Mercs.SaveEditor.Core.Catalog;
 
-namespace MechWarrior5.SaveEditor.App.ViewModels;
+namespace MechWarrior5.SaveEditor.Presentation.ViewModels;
 
 /// <summary>Turns asset ids like <c>LBXAutocannon10_Lvl2</c> into readable labels.</summary>
 public static partial class Names

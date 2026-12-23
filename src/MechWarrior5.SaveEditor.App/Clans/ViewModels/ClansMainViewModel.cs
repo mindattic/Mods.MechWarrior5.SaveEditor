@@ -1,4 +1,3 @@
-using MechWarrior5.SaveEditor.App.Localization;
 using System.IO;
 using System.Windows.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;

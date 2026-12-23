@@ -1,20 +1,19 @@
-using System.Windows;
-using System.Windows.Media;
 using MechWarrior5.Mercs.SaveEditor.Core.Addons;
-using MechWarrior5.SaveEditor.App.Localization;
+using MechWarrior5.SaveEditor.Presentation.Localization;
 
-namespace MechWarrior5.SaveEditor.App.ViewModels;
+namespace MechWarrior5.SaveEditor.Presentation.ViewModels;
 
 /// <summary>One line of the compatibility report, worded for display.</summary>
 public sealed class CompatibilityRowViewModel(CompatibilityLine line)
 {
     public CompatibilityLine Line => line;
 
-    public string SeverityLabel => line.Severity == CompatibilitySeverity.Problem
+    public string SeverityLabel => IsProblem
         ? Loc.Text("compat_problem", "NEEDS MOD")
         : Loc.Text("compat_modded", "MODDED");
 
-    public Brush? SeverityBrush => Application.Current?.TryFindResource(line.Severity == CompatibilitySeverity.Problem ? "Brush.Danger" : "Brush.AccentHot") as Brush;
+    /// <summary>True for a line the save needs a mod for; the view colours it as a danger.</summary>
+    public bool IsProblem => line.Severity == CompatibilitySeverity.Problem;
 
     /// <summary>The mod and version behind the line, or "Unknown mod".</summary>
     public string ModLabel => line.Mod is null

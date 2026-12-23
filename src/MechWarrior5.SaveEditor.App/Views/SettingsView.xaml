@@ -126,7 +126,18 @@
                                 <Border BorderBrush="{DynamicResource Brush.Line}" BorderThickness="0,0,0,1" Padding="0,6">
                                     <StackPanel>
                                         <TextBlock FontSize="16" TextWrapping="Wrap">
-                                            <Run Text="{Binding SeverityLabel, Mode=OneWay}" FontWeight="Bold" Foreground="{Binding SeverityBrush, Mode=OneWay}" />
+                                            <Run Text="{Binding SeverityLabel, Mode=OneWay}" FontWeight="Bold">
+                                                <Run.Style>
+                                                    <Style TargetType="Run">
+                                                        <Setter Property="Foreground" Value="{DynamicResource Brush.AccentHot}" />
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding IsProblem}" Value="True">
+                                                                <Setter Property="Foreground" Value="{DynamicResource Brush.Danger}" />
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </Run.Style>
+                                            </Run>
                                             <Run Text="  " /><Run Text="{Binding Line.Category, Mode=OneWay}" Foreground="{DynamicResource Brush.TextMuted}" />
                                             <Run Text="  " /><Run Text="{Binding Line.Subject, Mode=OneWay}" FontWeight="SemiBold" />
                                             <Run Text="  " /><Run Text="{Binding Line.Value, Mode=OneWay}" Foreground="{DynamicResource Brush.TextMuted}" />
