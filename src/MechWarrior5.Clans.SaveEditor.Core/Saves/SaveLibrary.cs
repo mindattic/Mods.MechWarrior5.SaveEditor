@@ -100,7 +100,7 @@ public static class SaveLibrary
                     result[id] = new HeaderInfo(
                         header.Find<TextProperty>("Name")?.DisplayString,
                         campaign,
-                        ticks > 0 ? new DateTime(ticks, DateTimeKind.Utc) : DateTime.MinValue,
+                        ticks > 0 && ticks <= DateTime.MaxValue.Ticks ? new DateTime(ticks, DateTimeKind.Utc) : DateTime.MinValue,
                         header.Find<IntProperty>("Kerenskies")?.Value ?? 0,
                         header.Find<EnumProperty>("SaveType")?.Value.Value?.EndsWith("AutoSave", StringComparison.Ordinal) == true,
                         Ue.EnumValue(header.Find<EnumProperty>("SaveType")?.Value ?? FString.From("ManualSave")),

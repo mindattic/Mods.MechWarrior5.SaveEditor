@@ -35,7 +35,7 @@ public sealed class DlcOwnership
         {
             using var doc = JsonDocument.Parse(File.ReadAllText(index));
             var root = doc.RootElement;
-            if (!root.TryGetProperty("Saves", out var saves) || saves.ValueKind != JsonValueKind.Array)
+            if (root.ValueKind != JsonValueKind.Object || !root.TryGetProperty("Saves", out var saves) || saves.ValueKind != JsonValueKind.Array)
             {
                 return new DlcOwnership([], DlcSource.Unknown);
             }
@@ -46,7 +46,7 @@ public sealed class DlcOwnership
                 return new DlcOwnership(TagsOf(exact), DlcSource.ThisSave);
             }
 
-            var latest = root.TryGetProperty("LastSaveFileName", out var last) ? last.GetString() : null;
+            var latest = CampaignLibrary.Str(root, "LastSaveFileName");
             if (latest is not null && FindSave(saves, latest) is { } recent)
             {
                 return new DlcOwnership(TagsOf(recent), DlcSource.CampaignLatestSave);
@@ -54,7 +54,7 @@ public sealed class DlcOwnership
 
             return new DlcOwnership([], DlcSource.Unknown);
         }
-        catch (Exception e) when (e is JsonException or IOException or UnauthorizedAccessException)
+        catch (Exception e) when (e is JsonException or InvalidOperationException or IOException or UnauthorizedAccessException)
         {
             return new DlcOwnership([], DlcSource.Unknown);
         }
@@ -64,8 +64,7 @@ public sealed class DlcOwnership
     {
         foreach (var save in saves.EnumerateArray())
         {
-            if (save.TryGetProperty("SaveFileName", out var n)
-                && string.Equals(n.GetString(), fileName, StringComparison.OrdinalIgnoreCase))
+            if (string.Equals(CampaignLibrary.Str(save, "SaveFileName"), fileName, StringComparison.OrdinalIgnoreCase))
             {
                 return save;
             }
@@ -76,7 +75,7 @@ public sealed class DlcOwnership
 
     private static List<string> TagsOf(JsonElement? save) =>
         save is { } s && s.TryGetProperty("DLCTags", out var tags) && tags.ValueKind == JsonValueKind.Array
-            ? tags.EnumerateArray().Select(t => t.GetString()).OfType<string>().ToList()
+            ? tags.EnumerateArray().Select(CampaignLibrary.Text).OfType<string>().ToList()
             : [];
 }
 

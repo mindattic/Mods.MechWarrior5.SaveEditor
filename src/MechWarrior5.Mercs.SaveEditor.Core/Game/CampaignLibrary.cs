@@ -73,12 +73,12 @@ public static class CampaignLibrary
                 var root = doc.RootElement;
                 name = Str(root, "Name") ?? name;
                 gameDate = FormatGameDate(Str(root, "GameDate"));
-                if (root.TryGetProperty("Saves", out var list) && list.ValueKind == JsonValueKind.Array)
+                if (root.ValueKind == JsonValueKind.Object && root.TryGetProperty("Saves", out var list) && list.ValueKind == JsonValueKind.Array)
                 {
                     foreach (var save in list.EnumerateArray())
                     {
                         var file = Str(save, "SaveFileName");
-                        if (file is null || !files.Remove(file, out var path))
+                        if (file is null || !files.TryGetValue(file, out var path))
                         {
                             continue;
                         }
@@ -88,19 +88,21 @@ public static class CampaignLibrary
                             Str(save, "Name") ?? file,
                             FormatGameDate(Str(save, "GameDate")),
                             Str(save, "StarSystemName"),
-                            save.TryGetProperty("Reputation", out var rep) && rep.TryGetInt32(out var r) ? r : null,
+                            Int(save, "Reputation"),
                             File.GetLastWriteTime(path),
-                            save.TryGetProperty("SaveType", out var type) && type.TryGetInt32(out var t) && t != 0,
+                            Int(save, "SaveType") is not (null or 0),
                             save.TryGetProperty("DLCTags", out var tags) && tags.ValueKind == JsonValueKind.Array
                                 ? tags.GetArrayLength()
                                 : 0,
                             Stamped(path)));
+                        // Only once listed, so an entry that fails above still appears by file name, and only once.
+                        files.Remove(file);
                     }
                 }
             }
-            catch (Exception e) when (e is JsonException or IOException or UnauthorizedAccessException)
+            catch (Exception e) when (e is JsonException or InvalidOperationException or IOException or UnauthorizedAccessException)
             {
-                // A Campaign.json the game is writing right now: list the rest by file name.
+                // A Campaign.json the game is writing right now, or one that isn't readable text: list the rest by file name.
             }
         }
 
@@ -132,8 +134,29 @@ public static class CampaignLibrary
             && !name.StartsWith("saved_contacts", StringComparison.OrdinalIgnoreCase);
     }
 
-    private static string? Str(JsonElement element, string name) =>
-        element.TryGetProperty(name, out var value) && value.ValueKind == JsonValueKind.String ? value.GetString() : null;
+    /// <summary>A string property; null when <paramref name="element"/> isn't an object or the value isn't readable text.</summary>
+    internal static string? Str(JsonElement element, string name) =>
+        element.ValueKind == JsonValueKind.Object && element.TryGetProperty(name, out var value) ? Text(value) : null;
+
+    internal static string? Text(JsonElement value)
+    {
+        try
+        {
+            return value.ValueKind == JsonValueKind.String ? value.GetString() : null;
+        }
+        catch (InvalidOperationException)
+        {
+            // Half a surrogate pair parses, but can't be read as a string.
+            return null;
+        }
+    }
+
+    /// <summary>A whole-number property; TryGetInt32 alone throws on a value that isn't a number.</summary>
+    private static int? Int(JsonElement element, string name) =>
+        element.ValueKind == JsonValueKind.Object && element.TryGetProperty(name, out var value)
+            && value.ValueKind == JsonValueKind.Number && value.TryGetInt32(out var number)
+            ? number
+            : null;
 
     /// <summary>MW5 stores dates as <c>3015.10.10-14.00.00</c>.</summary>
     private static string? FormatGameDate(string? raw) =>

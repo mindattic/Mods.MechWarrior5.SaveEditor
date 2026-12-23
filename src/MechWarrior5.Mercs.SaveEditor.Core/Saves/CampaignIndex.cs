@@ -14,11 +14,21 @@ public static class CampaignIndex
 
     private static readonly JsonSerializerOptions Json = new() { WriteIndented = true };
 
-    /// <summary>The load-menu name of a save, or null when the index doesn't list it.</summary>
-    public static string? GetName(string folder, string fileName) =>
-        TryLoad(folder, out var root, out _) && root["Saves"] is JsonArray saves
-            ? saves.OfType<JsonObject>().FirstOrDefault(s => Matches(s, fileName))?["Name"]?.GetValue<string>()
-            : null;
+    /// <summary>The load-menu name of a save, or null when the index doesn't list it or can't be read.</summary>
+    public static string? GetName(string folder, string fileName)
+    {
+        try
+        {
+            return TryLoad(folder, out var root, out _) && root["Saves"] is JsonArray saves
+                ? Text(saves.OfType<JsonObject>().FirstOrDefault(s => Matches(s, fileName))?["Name"])
+                : null;
+        }
+        catch (InvalidOperationException)
+        {
+            // Half a surrogate pair parses, but can't be read as a string.
+            return null;
+        }
+    }
 
     /// <summary>Updates a save's load-menu name and/or game date; returns false when the index doesn't list it.</summary>
     public static bool Update(string folder, string fileName, string? name, DateTime? gameDate)
@@ -30,13 +40,13 @@ public static class CampaignIndex
         }
 
         var changed = false;
-        if (!string.IsNullOrWhiteSpace(name) && entry["Name"]?.GetValue<string>() != name.Trim())
+        if (!string.IsNullOrWhiteSpace(name) && Text(entry["Name"]) != name.Trim())
         {
             entry["Name"] = name.Trim();
             changed = true;
         }
 
-        if (gameDate is { } date && entry["GameDate"]?.GetValue<string>() != FormatDate(date))
+        if (gameDate is { } date && Text(entry["GameDate"]) != FormatDate(date))
         {
             entry["GameDate"] = FormatDate(date);
             changed = true;
@@ -74,7 +84,7 @@ public static class CampaignIndex
                 ? sourceSaves.OfType<JsonObject>().FirstOrDefault(s => Matches(s, sourceFileName))
                 : null)
             : saves.OfType<JsonObject>().FirstOrDefault(s => Matches(s, sourceFileName))
-                ?? saves.OfType<JsonObject>().FirstOrDefault(s => Matches(s, root["LastSaveFileName"]?.GetValue<string>()));
+                ?? saves.OfType<JsonObject>().FirstOrDefault(s => Matches(s, Text(root["LastSaveFileName"])));
         if (source is null)
         {
             return false;
@@ -88,7 +98,7 @@ public static class CampaignIndex
         var copy = (JsonObject)source.DeepClone();
         copy["SaveFileName"] = newFileName;
         copy["Name"] = string.IsNullOrWhiteSpace(displayName)
-            ? DefaultCopyName(copy["Name"]?.GetValue<string>() ?? newFileName)
+            ? DefaultCopyName(Text(copy["Name"]) ?? newFileName)
             : displayName.Trim();
         copy["SaveType"] = 0;
         if (gameDate is { } date)
@@ -167,5 +177,8 @@ public static class CampaignIndex
 
     private static bool Matches(JsonObject save, string? fileName) =>
         fileName is not null
-        && string.Equals(save["SaveFileName"]?.GetValue<string>(), fileName, StringComparison.OrdinalIgnoreCase);
+        && string.Equals(Text(save["SaveFileName"]), fileName, StringComparison.OrdinalIgnoreCase);
+
+    /// <summary>The node's string; null when it is missing or another kind of value (GetValue alone throws on those).</summary>
+    private static string? Text(JsonNode? node) => node is JsonValue value && value.TryGetValue<string>(out var text) ? text : null;
 }
