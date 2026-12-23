@@ -1,10 +1,9 @@
-using System.IO;
 using CommunityToolkit.Mvvm.ComponentModel;
 using MechWarrior5.SaveEditor.Presentation.Clans;
+using MechWarrior5.SaveEditor.Presentation.Services;
 using MechWarrior5.Shared.Unreal;
-using MechWarrior5.Shared.Wpf.Theme;
 
-namespace MechWarrior5.SaveEditor.App.ViewModels;
+namespace MechWarrior5.SaveEditor.Presentation.ViewModels;
 
 public enum Game
 {
@@ -19,18 +18,20 @@ public enum Game
 public sealed partial class ShellViewModel : ObservableObject
 {
     private readonly JsonSettings<AppSettings> _settings;
+    private readonly IGameTheme _theme;
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(Current), nameof(IsMercsGame), nameof(IsClansGame))]
     private Game _game;
 
-    public ShellViewModel(MainViewModel mercs, ClansMainViewModel clans, JsonSettings<AppSettings> settings)
+    public ShellViewModel(MainViewModel mercs, ClansMainViewModel clans, JsonSettings<AppSettings> settings, IGameTheme theme)
     {
         Mercs = mercs;
         Clans = clans;
         _settings = settings;
+        _theme = theme;
         _game = Enum.TryParse<Game>(settings.Current.Game, ignoreCase: true, out var game) ? game : Game.Mercs;
-        ApplyTheme(_game);
+        _theme.Apply(_game);
     }
 
     public MainViewModel Mercs { get; }
@@ -93,19 +94,9 @@ public sealed partial class ShellViewModel : ObservableObject
     /// <summary>Asks about unsaved edits in either game before the window closes.</summary>
     public async Task<bool> ConfirmExit() => await Mercs.ConfirmLeaveDocument() && await Clans.ConfirmLeaveDocument();
 
-    /// <summary>The theme follows the game tab: Mercs amber for Mercenaries, Clans ice for Clans.</summary>
-    private static void ApplyTheme(Game game)
-    {
-        var theme = game == Game.Clans ? MechWarrior5Theme.Clans : MechWarrior5Theme.Mercs;
-        if (System.Windows.Application.Current is not null && ThemeManager.Current != theme)
-        {
-            ThemeManager.Apply(theme);
-        }
-    }
-
     partial void OnGameChanged(Game value)
     {
-        ApplyTheme(value);
+        _theme.Apply(value);
         _settings.Current.Theme = value == Game.Clans ? "Clans" : "Mercs";
         _settings.Current.Game = value.ToString();
         _settings.Save();

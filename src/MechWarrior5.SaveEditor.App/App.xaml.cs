@@ -4,7 +4,6 @@ using System.Windows.Threading;
 using MechWarrior5.Shared.Wpf.Behaviors;
 using MechWarrior5.Shared.Wpf.Theme;
 using MechWarrior5.SaveEditor.App.Services;
-using MechWarrior5.SaveEditor.App.ViewModels;
 using MechWarrior5.SaveEditor.Presentation.Clans;
 using MechWarrior5.Mercs.SaveEditor.Core.Catalog;
 
@@ -40,7 +39,7 @@ public partial class App : Application
             TaskScheduler.FromCurrentSynchronizationContext());
 
         var main = new MainViewModel(mechs, ItemCatalog.LoadBuiltIn(), PilotCatalog.LoadBuiltIn(), new DialogService(), settings, new EditorWindows());
-        var shell = new ShellViewModel(main, new ClansMainViewModel(new DialogService(), settings, art), settings);
+        var shell = new ShellViewModel(main, new ClansMainViewModel(new DialogService(), settings, art), settings, new GameTheme());
         var window = new MainWindow { DataContext = shell };
         MainWindow = window;
         window.Show();

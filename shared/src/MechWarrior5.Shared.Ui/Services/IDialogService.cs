@@ -25,6 +25,8 @@ public interface IDialogService
 
     Task<string?> PickFileToSave(string title, string defaultName, string filter);
 
+    Task<string?> PickFolder(string title);
+
     Task Show(string title, string message, DialogTone tone = DialogTone.Info, params DialogSection[] sections);
 
     Task<bool> Confirm(string title, string message, string confirmText, DialogTone tone = DialogTone.Warning);

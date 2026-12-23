@@ -3,9 +3,8 @@ using System.Globalization;
 using MechWarrior5.Mercs.SaveEditor.Core.Catalog;
 using MechWarrior5.Mercs.SaveEditor.Core.Game;
 using MechWarrior5.SaveEditor.Presentation.Clans;
-using MechWarrior5.SaveEditor.App.ViewModels;
 using ClansPage = MechWarrior5.SaveEditor.Presentation.Clans.Page;
-using MercsPage = MechWarrior5.SaveEditor.App.ViewModels.Page;
+using MercsPage = MechWarrior5.SaveEditor.Presentation.ViewModels.Page;
 
 namespace MechWarrior5.SaveEditor.Headless.Tests;
 

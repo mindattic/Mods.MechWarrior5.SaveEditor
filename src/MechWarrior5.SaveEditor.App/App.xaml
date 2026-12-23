@@ -1,8 +1,7 @@
 <Application x:Class="MechWarrior5.SaveEditor.App.App"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:vm="clr-namespace:MechWarrior5.SaveEditor.App.ViewModels"
-             xmlns:pvm="clr-namespace:MechWarrior5.SaveEditor.Presentation.ViewModels;assembly=MechWarrior5.SaveEditor.Presentation"
+             xmlns:vm="clr-namespace:MechWarrior5.SaveEditor.Presentation.ViewModels;assembly=MechWarrior5.SaveEditor.Presentation"
              xmlns:v="clr-namespace:MechWarrior5.SaveEditor.App.Views"
              xmlns:cvm="clr-namespace:MechWarrior5.SaveEditor.Presentation.Clans;assembly=MechWarrior5.SaveEditor.Presentation"
              xmlns:cv="clr-namespace:MechWarrior5.SaveEditor.App.Clans.Views"
@@ -26,11 +25,11 @@
             <DataTemplate DataType="{x:Type cvm:SettingsViewModel}"><cv:ClansSettingsView /></DataTemplate>
 
             <DataTemplate DataType="{x:Type vm:StartViewModel}"><v:StartView /></DataTemplate>
-            <DataTemplate DataType="{x:Type pvm:CompanyViewModel}"><v:CompanyView /></DataTemplate>
-            <DataTemplate DataType="{x:Type pvm:MechsViewModel}"><v:MechsView /></DataTemplate>
-            <DataTemplate DataType="{x:Type pvm:InventoryViewModel}"><v:InventoryView /></DataTemplate>
-            <DataTemplate DataType="{x:Type pvm:PilotsViewModel}"><v:PilotsView /></DataTemplate>
-            <DataTemplate DataType="{x:Type pvm:FactionsViewModel}"><v:FactionsView /></DataTemplate>
+            <DataTemplate DataType="{x:Type vm:CompanyViewModel}"><v:CompanyView /></DataTemplate>
+            <DataTemplate DataType="{x:Type vm:MechsViewModel}"><v:MechsView /></DataTemplate>
+            <DataTemplate DataType="{x:Type vm:InventoryViewModel}"><v:InventoryView /></DataTemplate>
+            <DataTemplate DataType="{x:Type vm:PilotsViewModel}"><v:PilotsView /></DataTemplate>
+            <DataTemplate DataType="{x:Type vm:FactionsViewModel}"><v:FactionsView /></DataTemplate>
             <DataTemplate DataType="{x:Type vm:SettingsViewModel}"><v:SettingsView /></DataTemplate>
         </ResourceDictionary>
     </Application.Resources>

@@ -1,7 +1,6 @@
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
-using MechWarrior5.SaveEditor.App.ViewModels;
 using MechWarrior5.Mercs.SaveEditor.Core.Game;
 
 namespace MechWarrior5.SaveEditor.App.Views;

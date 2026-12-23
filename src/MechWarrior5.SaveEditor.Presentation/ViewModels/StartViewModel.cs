@@ -1,10 +1,9 @@
 using System.Collections.ObjectModel;
-using System.IO;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using MechWarrior5.Mercs.SaveEditor.Core.Game;
 
-namespace MechWarrior5.SaveEditor.App.ViewModels;
+namespace MechWarrior5.SaveEditor.Presentation.ViewModels;
 
 public sealed partial class StartViewModel : ObservableObject
 {

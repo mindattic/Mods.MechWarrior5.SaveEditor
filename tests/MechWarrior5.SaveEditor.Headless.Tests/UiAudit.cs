@@ -1,10 +1,9 @@
 using System.Windows;
 using MechWarrior5.SaveEditor.Presentation.Clans;
-using MechWarrior5.SaveEditor.App.ViewModels;
 using MechWarrior5.Shared.Wpf.Dialogs;
 using MechWarrior5.Shared.Ui.Services;
 using ClansPage = MechWarrior5.SaveEditor.Presentation.Clans.Page;
-using MercsPage = MechWarrior5.SaveEditor.App.ViewModels.Page;
+using MercsPage = MechWarrior5.SaveEditor.Presentation.ViewModels.Page;
 
 namespace MechWarrior5.SaveEditor.Headless.Tests;
 

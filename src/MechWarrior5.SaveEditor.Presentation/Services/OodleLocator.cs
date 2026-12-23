@@ -1,8 +1,7 @@
-using System.IO;
 using MechWarrior5.Mercs.SaveEditor.Core.Catalog;
 using MechWarrior5.Shared.Assets;
 
-namespace MechWarrior5.SaveEditor.App.Services;
+namespace MechWarrior5.SaveEditor.Presentation.Services;
 
 /// <summary>
 /// Finds an Oodle DLL (<c>oo2core*.dll</c>) already on this PC: the one picked in Settings, else one inside an Unreal

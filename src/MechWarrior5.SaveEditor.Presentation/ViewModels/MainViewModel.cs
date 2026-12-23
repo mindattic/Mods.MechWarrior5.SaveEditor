@@ -1,15 +1,14 @@
-using System.IO;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using MechWarrior5.SaveEditor.App.Services;
 using MechWarrior5.Mercs.SaveEditor.Core.Addons;
 using MechWarrior5.Mercs.SaveEditor.Core.Catalog;
 using MechWarrior5.Mercs.SaveEditor.Core.Game;
 using MechWarrior5.Mercs.SaveEditor.Core.Saves;
-using MechWarrior5.Shared.Wpf.Theme;
+using MechWarrior5.SaveEditor.Presentation.Localization;
+using MechWarrior5.SaveEditor.Presentation.Services;
 using MechWarrior5.Shared.Unreal;
 
-namespace MechWarrior5.SaveEditor.App.ViewModels;
+namespace MechWarrior5.SaveEditor.Presentation.ViewModels;
 
 public enum Page
 {
@@ -74,7 +73,7 @@ public sealed partial class MainViewModel : ObservableObject, IMechsHost
 
     public MainViewModel(MechCatalog mechs, ItemCatalog items, PilotCatalog pilots, IDialogService dialogs, JsonSettings<AppSettings> settings, IEditorWindows windows)
     {
-        SettingsPage = new SettingsViewModel(this, settings);
+        SettingsPage = new SettingsViewModel(this, dialogs, settings);
         _pilots = pilots;
         _windows = windows;
         _mechs = mechs;
@@ -255,31 +254,6 @@ public sealed partial class MainViewModel : ObservableObject, IMechsHost
             Settings.OwnedDlcOnly = value;
             SaveSettings();
         }
-    }
-
-    public bool IsClansTheme
-    {
-        get => ThemeManager.Current == MechWarrior5Theme.Clans;
-        set => SetTheme(value ? MechWarrior5Theme.Clans : MechWarrior5Theme.Mercs);
-    }
-
-    public bool IsMercsTheme
-    {
-        get => ThemeManager.Current == MechWarrior5Theme.Mercs;
-        set => SetTheme(value ? MechWarrior5Theme.Mercs : MechWarrior5Theme.Clans);
-    }
-
-    private void SetTheme(MechWarrior5Theme theme)
-    {
-        if (ThemeManager.Current != theme)
-        {
-            ThemeManager.Apply(theme);
-            _settings.Current.Theme = theme.ToString();
-            _settings.Save();
-        }
-
-        OnPropertyChanged(nameof(IsClansTheme));
-        OnPropertyChanged(nameof(IsMercsTheme));
     }
 
     public string? DefaultFolder =>

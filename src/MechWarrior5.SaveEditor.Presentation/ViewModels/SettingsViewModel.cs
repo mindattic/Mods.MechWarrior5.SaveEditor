@@ -1,17 +1,17 @@
 using System.Diagnostics;
-using System.IO;
 using System.Reflection;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using MechWarrior5.Mercs.SaveEditor.Core.Addons;
-using MechWarrior5.SaveEditor.App.Services;
-using Microsoft.Win32;
+using MechWarrior5.SaveEditor.Presentation.Localization;
+using MechWarrior5.SaveEditor.Presentation.Services;
 
-namespace MechWarrior5.SaveEditor.App.ViewModels;
+namespace MechWarrior5.SaveEditor.Presentation.ViewModels;
 
 public sealed partial class SettingsViewModel : ObservableObject
 {
     private readonly MainViewModel _main;
+    private readonly IDialogService _dialogs;
     private readonly JsonSettings<AppSettings> _settings;
 
     [ObservableProperty]
@@ -20,9 +20,10 @@ public sealed partial class SettingsViewModel : ObservableObject
     /// <summary>Rewords the page's code-built text after a language change (this page is reused, never rebuilt).</summary>
     public void Reword() => OnPropertyChanged(string.Empty);
 
-    public SettingsViewModel(MainViewModel main, JsonSettings<AppSettings> settings)
+    public SettingsViewModel(MainViewModel main, IDialogService dialogs, JsonSettings<AppSettings> settings)
     {
         _main = main;
+        _dialogs = dialogs;
         _settings = settings;
         _gameFolder = settings.Current.GameFolder ?? string.Empty;
         // The startup scan can finish (or the language change) while this page is on screen.
@@ -142,12 +143,11 @@ public sealed partial class SettingsViewModel : ObservableObject
     public string SettingsFile => _settings.FilePath;
 
     [RelayCommand]
-    private void BrowseGameFolder()
+    private async Task BrowseGameFolder()
     {
-        var dialog = new OpenFolderDialog { Title = Loc.Text("pick_game_folder", "Pick the MechWarrior 5 Mercenaries folder") };
-        if (dialog.ShowDialog() == true)
+        if (await _dialogs.PickFolder(Loc.Text("pick_game_folder", "Pick the MechWarrior 5 Mercenaries folder")) is { } folder)
         {
-            GameFolder = dialog.FolderName;
+            GameFolder = folder;
         }
     }
 

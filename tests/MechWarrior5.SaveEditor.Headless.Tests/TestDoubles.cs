@@ -18,6 +18,8 @@ internal sealed class FakeDialogs : IDialogService
 
     public string? SaveFilePick { get; set; }
 
+    public string? FolderPick { get; set; }
+
     /// <summary>The unsaved-changes answer: true saves, false discards, null cancels.</summary>
     public bool? SaveChangesAnswer { get; set; } = false;
 
@@ -30,6 +32,8 @@ internal sealed class FakeDialogs : IDialogService
     public Task<string?> PickFileToOpen(string title, string filter) => Task.FromResult(OpenFilePick);
 
     public Task<string?> PickFileToSave(string title, string defaultName, string filter) => Task.FromResult(SaveFilePick);
+
+    public Task<string?> PickFolder(string title) => Task.FromResult(FolderPick);
 
     public Task Show(string title, string message, DialogTone tone = DialogTone.Info, params DialogSection[] sections)
     {

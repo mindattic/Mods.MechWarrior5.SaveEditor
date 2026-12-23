@@ -5,12 +5,11 @@ using System.Windows.Threading;
 using MechWarrior5.Mercs.SaveEditor.Core.Catalog;
 using MechWarrior5.SaveEditor.Presentation.Clans;
 using MechWarrior5.SaveEditor.App.Services;
-using MechWarrior5.SaveEditor.App.ViewModels;
 using MechWarrior5.Shared.Saves;
 using MechWarrior5.Shared.Ui.Services;
 using MechWarrior5.Shared.Wpf.Theme;
 using ClansPage = MechWarrior5.SaveEditor.Presentation.Clans.Page;
-using MercsPage = MechWarrior5.SaveEditor.App.ViewModels.Page;
+using MercsPage = MechWarrior5.SaveEditor.Presentation.ViewModels.Page;
 
 namespace MechWarrior5.SaveEditor.Headless.Tests;
 
@@ -180,7 +179,7 @@ public partial class UiHeadlessTests
         _ = art.StartClans(null);
         Shared.Wpf.Behaviors.MechArt.Service = art;
         var mercs = new MainViewModel(catalog, ItemCatalog.LoadBuiltIn(), PilotCatalog.LoadBuiltIn(), dialogs, settings, windows ?? new EditorWindows());
-        var shell = new ShellViewModel(mercs, new ClansMainViewModel(dialogs, settings, art), settings);
+        var shell = new ShellViewModel(mercs, new ClansMainViewModel(dialogs, settings, art), settings, new GameTheme());
         var window = new App.MainWindow { DataContext = shell, Left = -4000, Top = 0, Width = 1440, Height = 900, ShowActivated = false };
         window.Show();
         return (shell, window, dialogs);

@@ -50,6 +50,12 @@ public sealed class DialogService : IDialogService
         return Task.FromResult(dialog.ShowDialog(Owner) == true ? dialog.FileName : null);
     }
 
+    public Task<string?> PickFolder(string title)
+    {
+        var dialog = new OpenFolderDialog { Title = title };
+        return Task.FromResult(dialog.ShowDialog(Owner) == true ? dialog.FolderName : null);
+    }
+
     public Task Show(string title, string message, DialogTone tone = DialogTone.Info, params DialogSection[] sections)
     {
         MessageDialog.Run(Owner, new MessageDialogModel(title, message, tone, sections, Text("dlg_ok", "OK"), null, null));
