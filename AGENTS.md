@@ -14,6 +14,8 @@ context only:
     `src/MechWarrior5.SaveEditor.Presentation/Clans/` (no WPF).
   - Electron host: `src/MechWarrior5.SaveEditor.UiHost` serves the same view models over the Electron Bridge. A new
     command or page property needs its host method (`Methods/`) or slice field (`Slices/`) there too.
+    Add it to `contract/mw5saveeditor.contract.ts` first and run `npm install && npm run build` in `contract/`, which
+    typechecks it and regenerates the C# records and names in `contract/Generated/` that both folders use.
 - **Shared code.** Game-neutral code (the Unreal save engine, pak reading, the editor stamp, and the WPF
   theme, dialogs and image service) lives in `shared/` as ordinary projects of this repo: edit, ticket
   (`M5SE`) and commit it like the rest. It used to be a git subtree of `mindattic/Mods.MechWarrior5.Shared`

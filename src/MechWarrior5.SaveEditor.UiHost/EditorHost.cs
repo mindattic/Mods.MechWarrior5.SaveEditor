@@ -198,10 +198,10 @@ public sealed partial class EditorHost(IElectronState state, LaunchArguments lau
     private void Publish()
     {
         MercsSlices.Publish(state, Shell.Mercs);
-        state.Set("mercs.lab", _windows.Lab is { } lab ? LabSlice.Of(lab) : null);
+        state.Set(Mw5SaveEditorStatePaths.MercsLab, _windows.Lab is { } lab ? MercsSlices.Of(lab) : null);
         ClansSlices.Publish(state, Shell.Clans);
-        state.Set("shell", new ShellSlice(Shell.Game, _theme.Current, Loc.Instance.Language));
-        state.Set("dialog", _dialogs.Current);
+        state.Set(Mw5SaveEditorStatePaths.Shell, new ShellSlice(Shell.Game.As<GameName>(), _theme.Current.As<GameName>(), Loc.Instance.Language));
+        state.Set(Mw5SaveEditorStatePaths.Dialog, _dialogs.Current);
     }
 
     [LoggerMessage(Level = LogLevel.Error, Message = "Unhandled editor error")]

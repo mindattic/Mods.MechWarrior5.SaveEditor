@@ -5,36 +5,36 @@ namespace MechWarrior5.SaveEditor.UiHost.Methods;
 /// <summary>The Mercenaries editor: its save, navigation, and the Start and Settings pages.</summary>
 public sealed class MercsMethods(EditorHost editor)
 {
-    [HostMethod("mercs.navigate")]
+    [HostMethod(Mw5SaveEditorMethodNames.MercsNavigate)]
     public Task Navigate(Page page) => Main(vm => EditorHost.Run(vm.NavigateCommand, page));
 
-    [HostMethod("mercs.browse")]
+    [HostMethod(Mw5SaveEditorMethodNames.MercsBrowse)]
     public Task Browse() => Main(vm => EditorHost.Run(vm.BrowseCommand));
 
-    [HostMethod("mercs.save")]
+    [HostMethod(Mw5SaveEditorMethodNames.MercsSave)]
     public Task Save() => Main(vm => EditorHost.Run(vm.SaveCommand));
 
-    [HostMethod("mercs.saveAs")]
+    [HostMethod(Mw5SaveEditorMethodNames.MercsSaveAs)]
     public Task SaveAs() => Main(vm => EditorHost.Run(vm.SaveAsCommand));
 
-    [HostMethod("mercs.close")]
+    [HostMethod(Mw5SaveEditorMethodNames.MercsClose)]
     public Task Close() => Main(vm => EditorHost.Run(vm.CloseCommand));
 
-    [HostMethod("mercs.setSaveName")]
+    [HostMethod(Mw5SaveEditorMethodNames.MercsSetSaveName)]
     public Task SetSaveName(string name) => Main(vm => vm.SaveName = name);
 
-    [HostMethod("mercs.start.select")]
+    [HostMethod(Mw5SaveEditorMethodNames.MercsStartSelect)]
     public Task StartSelect(string folder) => On<StartViewModel>(vm =>
         vm.SelectedCampaign = RowIds.Pick(vm.Campaigns, c => c.Folder == folder));
 
-    [HostMethod("mercs.start.open")]
+    [HostMethod(Mw5SaveEditorMethodNames.MercsStartOpen)]
     public Task StartOpen(string path) => On<StartViewModel>(vm =>
         EditorHost.Run(vm.OpenCommand, RowIds.Pick(vm.Campaigns.SelectMany(c => c.Saves), s => s.Path == path)));
 
-    [HostMethod("mercs.start.rescan")]
+    [HostMethod(Mw5SaveEditorMethodNames.MercsStartRescan)]
     public Task StartRescan() => On<StartViewModel>(vm => EditorHost.Run(vm.RescanCommand));
 
-    [HostMethod("mercs.settings.edit")]
+    [HostMethod(Mw5SaveEditorMethodNames.MercsSettingsEdit)]
     public Task SettingsEdit(bool? addonsOff = null, string? gameFolder = null) => On<SettingsViewModel>(vm =>
     {
         if (addonsOff is { } newAddonsOff)
@@ -48,7 +48,7 @@ public sealed class MercsMethods(EditorHost editor)
         }
     });
 
-    [HostMethod("mercs.settings.setAddon")]
+    [HostMethod(Mw5SaveEditorMethodNames.MercsSettingsSetAddon)]
     public Task SettingsSetAddon(string name, bool on) => On<SettingsViewModel>(vm =>
     {
         var addon = RowIds.Pick(vm.Addons, a => a.Name == name);
@@ -60,13 +60,13 @@ public sealed class MercsMethods(EditorHost editor)
         addon.IsOn = on;
     });
 
-    [HostMethod("mercs.settings.openAddonsFolder")]
+    [HostMethod(Mw5SaveEditorMethodNames.MercsSettingsOpenAddonsFolder)]
     public Task SettingsOpenAddonsFolder() => On<SettingsViewModel>(vm => EditorHost.Run(vm.OpenAddonsFolderCommand));
 
-    [HostMethod("mercs.settings.browseGameFolder")]
+    [HostMethod(Mw5SaveEditorMethodNames.MercsSettingsBrowseGameFolder)]
     public Task SettingsBrowseGameFolder() => On<SettingsViewModel>(vm => EditorHost.Run(vm.BrowseGameFolderCommand));
 
-    [HostMethod("mercs.settings.rescanGame")]
+    [HostMethod(Mw5SaveEditorMethodNames.MercsSettingsRescanGame)]
     public Task SettingsRescanGame() => On<SettingsViewModel>(vm => EditorHost.Run(vm.RescanGameCommand));
 
     private Task Main(Action<MainViewModel> edit) => editor.Edit(shell => edit(shell.Mercs));

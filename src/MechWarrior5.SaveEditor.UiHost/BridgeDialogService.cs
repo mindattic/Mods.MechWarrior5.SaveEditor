@@ -1,40 +1,7 @@
 using System.Globalization;
+using MechWarrior5.SaveEditor.UiHost.Slices;
 
 namespace MechWarrior5.SaveEditor.UiHost;
-
-public enum DialogKind
-{
-    Message,
-    Confirm,
-    SaveChanges,
-    OpenFile,
-    SaveFile,
-    Folder,
-}
-
-public enum DialogChoice
-{
-    Confirm,
-    Discard,
-    Cancel,
-}
-
-/// <summary>A file type of a picker, in Electron's form: extensions without the dot, <c>*</c> for any.</summary>
-public sealed record DialogFilter(string Name, IReadOnlyList<string> Extensions);
-
-/// <summary>A question for the player: the <c>dialog</c> slice. The renderer shows it and calls <c>dialog.answer</c> with its id.</summary>
-public sealed record DialogRequest(
-    string Id,
-    DialogKind Kind,
-    string Title,
-    string? Message = null,
-    DialogTone Tone = DialogTone.Info,
-    IReadOnlyList<DialogSection>? Sections = null,
-    string? ConfirmText = null,
-    string? DiscardText = null,
-    string? CancelText = null,
-    string? DefaultPath = null,
-    IReadOnlyList<DialogFilter>? Filters = null);
 
 /// <summary>
 /// Asks through the Bridge. The protocol has no host-to-client calls, so the open question is a state slice, which also
@@ -80,11 +47,12 @@ public sealed class BridgeDialogService : IDialogService
     public Task<string?> PickFolder(string title) => Pick(DialogKind.Folder, title, null, null);
 
     public Task Show(string title, string message, DialogTone tone = DialogTone.Info, params DialogSection[] sections) =>
-        Ask(id => new DialogRequest(id, DialogKind.Message, title, message, tone, sections, Loc.Text("dlg_ok", "OK")));
+        Ask(id => new DialogRequest(id, DialogKind.Message, title, tone.As<ToneName>(), message,
+            [.. sections.Select(s => new DialogSectionSlice(s.Header, s.Tone.As<ToneName>(), s.Lines))], Loc.Text("dlg_ok", "OK")));
 
     public async Task<bool> Confirm(string title, string message, string confirmText, DialogTone tone = DialogTone.Warning)
     {
-        var answer = await Ask(id => new DialogRequest(id, DialogKind.Confirm, title, message, tone, ConfirmText: confirmText,
+        var answer = await Ask(id => new DialogRequest(id, DialogKind.Confirm, title, tone.As<ToneName>(), message, ConfirmText: confirmText,
             CancelText: Loc.Text("dlg_cancel", "Cancel")));
         return answer.Choice == DialogChoice.Confirm;
     }
@@ -93,8 +61,8 @@ public sealed class BridgeDialogService : IDialogService
     {
         var answer = await Ask(id => new DialogRequest(id, DialogKind.SaveChanges,
             Loc.Text("dlg_unsaved_changes", "Unsaved changes"),
+            ToneName.Warning,
             string.Format(CultureInfo.CurrentCulture, Loc.Text("dlg_save_changes_first", "Save your changes to {0} first?"), fileName),
-            DialogTone.Warning,
             ConfirmText: Loc.Text("dlg_save", "Save"),
             DiscardText: Loc.Text("dlg_discard", "Discard"),
             CancelText: Loc.Text("dlg_cancel", "Cancel")));
@@ -108,7 +76,7 @@ public sealed class BridgeDialogService : IDialogService
 
     private async Task<string?> Pick(DialogKind kind, string title, string? filter, string? defaultPath)
     {
-        var answer = await Ask(id => new DialogRequest(id, kind, title, DefaultPath: defaultPath, Filters: filter is null ? null : Filters(filter)));
+        var answer = await Ask(id => new DialogRequest(id, kind, title, ToneName.Info, DefaultPath: defaultPath, Filters: filter is null ? null : Filters(filter)));
         return answer.Choice == DialogChoice.Confirm ? answer.Path : null;
     }
 

@@ -1,0 +1,5349 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:mindattic:contract:Mw5SaveEditor",
+  "title": "Mw5SaveEditor contract",
+  "methods": {
+    "shell.setGame": {
+      "params": {
+        "type": "object",
+        "properties": {
+          "game": {
+            "type": "string",
+            "enum": [
+              "mercs",
+              "clans"
+            ]
+          }
+        },
+        "required": [
+          "game"
+        ],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "shell.open": {
+      "description": "Opens a save in its game's editor. It may first ask about unsaved changes.",
+      "params": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "shell.setLanguage": {
+      "params": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "code"
+        ],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "shell.confirmExit": {
+      "description": "Asks about unsaved changes before the window closes. Answers only when the player has, hence the day-long timeout.",
+      "timeoutMs": 86400000,
+      "params": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {
+          "confirmed": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "confirmed"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "dialog.answer": {
+      "description": "Answers the question in the dialog slice.",
+      "params": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "choice": {
+            "type": "string",
+            "enum": [
+              "confirm",
+              "discard",
+              "cancel"
+            ]
+          },
+          "path": {
+            "type": "string",
+            "description": "What a picker chose, as a full path."
+          }
+        },
+        "required": [
+          "id",
+          "choice"
+        ],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "art.get": {
+      "params": {
+        "type": "object",
+        "properties": {
+          "chassis": {
+            "type": "string"
+          },
+          "asset": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "chassis"
+        ],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "width": {
+            "type": "integer"
+          },
+          "height": {
+            "type": "integer"
+          },
+          "mime": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "data",
+          "width",
+          "height",
+          "mime"
+        ],
+        "additionalProperties": false,
+        "description": "A picture as base64; data is null when the installed games have none."
+      }
+    },
+    "loc.get": {
+      "params": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {
+          "language": {
+            "type": "string"
+          },
+          "languages": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "code",
+                "name"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "strings": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "language",
+          "languages",
+          "strings"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "mercs.navigate": {
+      "params": {
+        "type": "object",
+        "properties": {
+          "page": {
+            "type": "string",
+            "enum": [
+              "start",
+              "company",
+              "mechs",
+              "inventory",
+              "pilots",
+              "factions",
+              "settings"
+            ]
+          }
+        },
+        "required": [
+          "page"
+        ],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "mercs.browse": {
+      "params": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "mercs.save": {
+      "params": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "mercs.saveAs": {
+      "params": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "mercs.close": {
+      "params": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "mercs.setSaveName": {
+      "params": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "mercs.start.select": {
+      "params": {
+        "type": "object",
+        "properties": {
+          "folder": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "folder"
+        ],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "mercs.start.open": {
+      "params": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "mercs.start.rescan": {
+      "params": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "mercs.settings.edit": {
+      "description": "Sets the fields that are given.",
+      "params": {
+        "type": "object",
+        "properties": {
+          "addonsOff": {
+            "type": "boolean"
+          },
+          "gameFolder": {
+            "type": "string"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "mercs.settings.setAddon": {
+      "params": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "on": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "name",
+          "on"
+        ],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "mercs.settings.openAddonsFolder": {
+      "params": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "mercs.settings.browseGameFolder": {
+      "params": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "mercs.settings.rescanGame": {
+      "params": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "mercs.company.edit": {
+      "description": "Sets the fields that are given.",
+      "params": {
+        "type": "object",
+        "properties": {
+          "companyName": {
+            "type": "string"
+          },
+          "cBills": {
+            "type": "integer"
+          },
+          "reputation": {
+            "type": "integer"
+          },
+          "dateText": {
+            "type": "string"
+          },
+          "arenaFame": {
+            "type": "integer"
+          },
+          "cantinasUnlocked": {
+            "type": "boolean"
+          },
+          "unlockToAdd": {
+            "type": "string",
+            "description": "A key of traitChoices."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "mercs.company.addCBills": {
+      "params": {
+        "type": "object",
+        "properties": {
+          "amount": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "amount"
+        ],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "mercs.company.maxCBills": {
+      "params": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "mercs.company.moveDate": {
+      "params": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "mercs.company.export": {
+      "params": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "mercs.company.import": {
+      "params": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "mercs.company.unlockTrait": {
+      "description": "Unlocks the trait in unlockToAdd.",
+      "params": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "mercs.company.lockTrait": {
+      "params": {
+        "type": "object",
+        "properties": {
+          "asset": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "asset"
+        ],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "mercs.company.arenaNextRank": {
+      "params": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "mercs.company.arenaMaxRank": {
+      "params": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "mercs.company.maxCareers": {
+      "params": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "mercs.company.setCareer": {
+      "params": {
+        "type": "object",
+        "properties": {
+          "index": {
+            "type": "integer"
+          },
+          "points": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "index",
+          "points"
+        ],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "mercs.company.careerNextLevel": {
+      "params": {
+        "type": "object",
+        "properties": {
+          "index": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "index"
+        ],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "mercs.company.careerMax": {
+      "params": {
+        "type": "object",
+        "properties": {
+          "index": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "index"
+        ],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "mercs.mechs.edit": {
+      "description": "Sets the filters and counts that are given.",
+      "params": {
+        "type": "object",
+        "properties": {
+          "search": {
+            "type": "string"
+          },
+          "source": {
+            "type": "integer"
+          },
+          "ownedDlcOnly": {
+            "type": "boolean"
+          },
+          "heroesOnly": {
+            "type": "boolean"
+          },
+          "light": {
+            "type": "boolean"
+          },
+          "medium": {
+            "type": "boolean"
+          },
+          "heavy": {
+            "type": "boolean"
+          },
+          "assault": {
+            "type": "boolean"
+          },
+          "copies": {
+            "type": "integer"
+          },
+          "showColdStorageOnly": {
+            "type": "boolean"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "mercs.mechs.tickCatalog": {
+      "params": {
+        "type": "object",
+        "properties": {
+          "ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "on": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "ids",
+          "on"
+        ],
+        "additionalProperties": false,
+        "description": "Ticks or unticks rows; none change when any id is unknown."
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "mercs.mechs.tickHangar": {
+      "params": {
+        "type": "object",
+        "properties": {
+          "ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "on": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "ids",
+          "on"
+        ],
+        "additionalProperties": false,
+        "description": "Ticks or unticks rows; none change when any id is unknown."
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "mercs.mechs.selectAllVisible": {
+      "params": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "mercs.mechs.clearSelection": {
+      "params": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "mercs.mechs.clearFilters": {
+      "params": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "mercs.mechs.addSelected": {
+      "params": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "mercs.mechs.selectAllHangar": {
+      "params": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "mercs.mechs.clearHangarSelection": {
+      "params": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "mercs.mechs.removeSelected": {
+      "params": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "mercs.mechs.resetSelected": {
+      "params": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "mercs.mechs.repairSelected": {
+      "params": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "mercs.mechs.repairAll": {
+      "params": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "mercs.mechs.editLoadout": {
+      "description": "Opens the Mech Lab for a hangar row, or for the one that is ticked.",
+      "params": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "mercs.inventory.edit": {
+      "description": "Sets the filters and counts that are given.",
+      "params": {
+        "type": "object",
+        "properties": {
+          "search": {
+            "type": "string"
+          },
+          "filter": {
+            "type": "string",
+            "enum": [
+              "all",
+              "weapons",
+              "equipment",
+              "ammo"
+            ]
+          },
+          "setCount": {
+            "type": "integer"
+          },
+          "catalogSearch": {
+            "type": "string"
+          },
+          "catalogFilter": {
+            "type": "string",
+            "enum": [
+              "all",
+              "weapons",
+              "equipment",
+              "ammo"
+            ]
+          },
+          "addCount": {
+            "type": "integer"
+          },
+          "addAmmo": {
+            "type": "boolean"
+          },
+          "ammoCount": {
+            "type": "integer"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "mercs.inventory.setCount": {
+      "params": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "count": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "count"
+        ],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "mercs.inventory.tick": {
+      "params": {
+        "type": "object",
+        "properties": {
+          "ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "on": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "ids",
+          "on"
+        ],
+        "additionalProperties": false,
+        "description": "Ticks or unticks rows; none change when any id is unknown."
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "mercs.inventory.tickCatalog": {
+      "params": {
+        "type": "object",
+        "properties": {
+          "ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "on": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "ids",
+          "on"
+        ],
+        "additionalProperties": false,
+        "description": "Ticks or unticks rows; none change when any id is unknown."
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "mercs.inventory.addSelected": {
+      "params": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "mercs.inventory.setSelectedCount": {
+      "description": "Gives every ticked row the count in setCount.",
+      "params": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "mercs.inventory.removeSelected": {
+      "params": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "mercs.inventory.selectAllVisible": {
+      "params": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "mercs.inventory.clearSelection": {
+      "params": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "mercs.pilots.select": {
+      "params": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "mercs.pilots.setHireAs": {
+      "params": {
+        "type": "object",
+        "properties": {
+          "style": {
+            "type": "string",
+            "enum": [
+              "copySelected",
+              "rookie",
+              "random"
+            ]
+          }
+        },
+        "required": [
+          "style"
+        ],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "mercs.pilots.healAll": {
+      "params": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "mercs.pilots.maxAllCaps": {
+      "params": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "mercs.pilots.hire": {
+      "params": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "mercs.pilots.release": {
+      "params": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "mercs.pilots.moveUp": {
+      "params": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "mercs.pilots.moveDown": {
+      "params": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "mercs.pilot.edit": {
+      "description": "Sets the selected pilot's fields that are given.",
+      "params": {
+        "type": "object",
+        "properties": {
+          "fullName": {
+            "type": "string"
+          },
+          "callsign": {
+            "type": "string"
+          },
+          "bio": {
+            "type": "string"
+          },
+          "portrait": {
+            "type": "string"
+          },
+          "voice": {
+            "type": "string"
+          },
+          "salary": {
+            "type": "integer"
+          },
+          "traitToAdd": {
+            "type": "string",
+            "description": "A key of traitChoices."
+          },
+          "persona": {
+            "type": "string",
+            "description": "A key of personas."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "mercs.pilot.editSkill": {
+      "params": {
+        "type": "object",
+        "properties": {
+          "index": {
+            "type": "integer"
+          },
+          "cap": {
+            "type": "integer"
+          },
+          "experience": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "index"
+        ],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "mercs.pilot.heal": {
+      "params": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "mercs.pilot.maxCaps": {
+      "params": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "mercs.pilot.applyPersona": {
+      "params": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "mercs.pilot.addTrait": {
+      "description": "Adds the trait in traitToAdd.",
+      "params": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "mercs.pilot.removeTrait": {
+      "params": {
+        "type": "object",
+        "properties": {
+          "asset": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "asset"
+        ],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "mercs.factions.setStanding": {
+      "params": {
+        "type": "object",
+        "properties": {
+          "index": {
+            "type": "integer"
+          },
+          "standing": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "index",
+          "standing"
+        ],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "mercs.factions.setAll": {
+      "description": "Sets every standing; the active limit when none is given.",
+      "params": {
+        "type": "object",
+        "properties": {
+          "standing": {
+            "type": "integer"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "mercs.lab.weaponOptions": {
+      "description": "What a hardpoint can take.",
+      "params": {
+        "type": "object",
+        "properties": {
+          "index": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "index"
+        ],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {
+          "labels": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "labels"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "mercs.lab.equipmentOptions": {
+      "description": "What an equipment slot can take.",
+      "params": {
+        "type": "object",
+        "properties": {
+          "index": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "index"
+        ],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {
+          "labels": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "labels"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "mercs.lab.setWeapon": {
+      "params": {
+        "type": "object",
+        "properties": {
+          "index": {
+            "type": "integer"
+          },
+          "option": {
+            "type": "integer",
+            "description": "A place in the slot's options."
+          }
+        },
+        "required": [
+          "index",
+          "option"
+        ],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "mercs.lab.setEquipment": {
+      "params": {
+        "type": "object",
+        "properties": {
+          "index": {
+            "type": "integer"
+          },
+          "option": {
+            "type": "integer",
+            "description": "A place in the slot's options."
+          }
+        },
+        "required": [
+          "index",
+          "option"
+        ],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "mercs.lab.setGroup": {
+      "description": "Puts a hardpoint in or out of a weapon group, counted from 0.",
+      "params": {
+        "type": "object",
+        "properties": {
+          "index": {
+            "type": "integer"
+          },
+          "group": {
+            "type": "integer"
+          },
+          "on": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "index",
+          "group",
+          "on"
+        ],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "mercs.lab.setArmor": {
+      "params": {
+        "type": "object",
+        "properties": {
+          "index": {
+            "type": "integer"
+          },
+          "front": {
+            "type": "integer"
+          },
+          "rear": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "index"
+        ],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "mercs.lab.setTraitToAdd": {
+      "params": {
+        "type": "object",
+        "properties": {
+          "asset": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "asset"
+        ],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "mercs.lab.addTrait": {
+      "description": "Adds the trait in traitToAdd.",
+      "params": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "mercs.lab.removeTrait": {
+      "params": {
+        "type": "object",
+        "properties": {
+          "asset": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "asset"
+        ],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "mercs.lab.showTab": {
+      "params": {
+        "type": "object",
+        "properties": {
+          "tab": {
+            "type": "string",
+            "enum": [
+              "weapons",
+              "equipment",
+              "armor",
+              "traits"
+            ]
+          }
+        },
+        "required": [
+          "tab"
+        ],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "mercs.lab.maxArmor": {
+      "params": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "mercs.lab.resetToStock": {
+      "params": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "mercs.lab.export": {
+      "params": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "mercs.lab.import": {
+      "params": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "mercs.lab.apply": {
+      "params": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "mercs.lab.cancel": {
+      "params": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "clans.navigate": {
+      "params": {
+        "type": "object",
+        "properties": {
+          "page": {
+            "type": "string",
+            "enum": [
+              "start",
+              "resources",
+              "mechs",
+              "pilots",
+              "inventory",
+              "progress",
+              "settings"
+            ]
+          }
+        },
+        "required": [
+          "page"
+        ],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "clans.browse": {
+      "params": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "clans.save": {
+      "params": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "clans.close": {
+      "params": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "clans.setSaveName": {
+      "params": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "clans.start.open": {
+      "params": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "clans.start.reload": {
+      "params": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "clans.resources.setAmount": {
+      "params": {
+        "type": "object",
+        "properties": {
+          "asset": {
+            "type": "string"
+          },
+          "amount": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "asset",
+          "amount"
+        ],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "clans.resources.add": {
+      "params": {
+        "type": "object",
+        "properties": {
+          "asset": {
+            "type": "string"
+          },
+          "step": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "asset",
+          "step"
+        ],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "clans.mechs.edit": {
+      "description": "Sets the fields that are given.",
+      "params": {
+        "type": "object",
+        "properties": {
+          "filter": {
+            "type": "string"
+          },
+          "copies": {
+            "type": "integer"
+          },
+          "newName": {
+            "type": "string"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "clans.mechs.tick": {
+      "params": {
+        "type": "object",
+        "properties": {
+          "ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "on": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "ids",
+          "on"
+        ],
+        "additionalProperties": false,
+        "description": "Ticks or unticks rows; none change when any id is unknown."
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "clans.mechs.selectAll": {
+      "params": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "clans.mechs.selectNone": {
+      "params": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "clans.mechs.selectDamaged": {
+      "params": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "clans.mechs.repair": {
+      "params": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "clans.mechs.duplicate": {
+      "params": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "clans.mechs.remove": {
+      "params": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "clans.mechs.rename": {
+      "params": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "clans.pilots.edit": {
+      "params": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "experience": {
+            "type": "integer"
+          },
+          "skillToAdd": {
+            "type": "string",
+            "description": "A key of skillChoices."
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "clans.pilots.addXp": {
+      "params": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "step": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "step"
+        ],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "clans.pilots.addSkill": {
+      "description": "Adds the skill in skillToAdd.",
+      "params": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "clans.pilots.maxSkills": {
+      "params": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "clans.pilots.setRank": {
+      "params": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "asset": {
+            "type": "string"
+          },
+          "rank": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "asset",
+          "rank"
+        ],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "clans.pilots.removeSkill": {
+      "params": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "asset": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "asset"
+        ],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "clans.inventory.edit": {
+      "description": "Sets the fields that are given.",
+      "params": {
+        "type": "object",
+        "properties": {
+          "filter": {
+            "type": "string"
+          },
+          "addCount": {
+            "type": "integer"
+          },
+          "itemToAdd": {
+            "type": "string",
+            "description": "A key of catalog."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "clans.inventory.setQuantity": {
+      "params": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "quantity": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "quantity"
+        ],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "clans.inventory.tick": {
+      "params": {
+        "type": "object",
+        "properties": {
+          "ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "on": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "ids",
+          "on"
+        ],
+        "additionalProperties": false,
+        "description": "Ticks or unticks rows; none change when any id is unknown."
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "clans.inventory.addToTicked": {
+      "params": {
+        "type": "object",
+        "properties": {
+          "amount": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "amount"
+        ],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "clans.inventory.addItem": {
+      "description": "Adds addCount of the item in itemToAdd.",
+      "params": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "clans.inventory.removeTicked": {
+      "params": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "clans.inventory.selectAll": {
+      "params": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "clans.inventory.selectNone": {
+      "params": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "clans.settings.setSaveFolder": {
+      "params": {
+        "type": "object",
+        "properties": {
+          "folder": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "folder"
+        ],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "clans.settings.resetFolder": {
+      "params": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "clans.settings.chooseOodle": {
+      "params": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "clans.settings.searchAgain": {
+      "params": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    }
+  },
+  "state": {
+    "shell": {
+      "type": "object",
+      "properties": {
+        "game": {
+          "type": "string",
+          "enum": [
+            "mercs",
+            "clans"
+          ]
+        },
+        "theme": {
+          "type": "string",
+          "enum": [
+            "mercs",
+            "clans"
+          ]
+        },
+        "language": {
+          "type": "string",
+          "description": "loc.get has its strings."
+        }
+      },
+      "required": [
+        "game",
+        "theme",
+        "language"
+      ],
+      "additionalProperties": false,
+      "description": "The window: which game is on screen, its palette, and the language."
+    },
+    "dialog": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "kind": {
+              "type": "string",
+              "enum": [
+                "message",
+                "confirm",
+                "saveChanges",
+                "openFile",
+                "saveFile",
+                "folder"
+              ]
+            },
+            "title": {
+              "type": "string"
+            },
+            "tone": {
+              "type": "string",
+              "enum": [
+                "info",
+                "success",
+                "warning",
+                "error"
+              ]
+            },
+            "message": {
+              "type": "string"
+            },
+            "sections": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "header": {
+                    "type": "string"
+                  },
+                  "tone": {
+                    "type": "string",
+                    "enum": [
+                      "info",
+                      "success",
+                      "warning",
+                      "error"
+                    ]
+                  },
+                  "lines": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "required": [
+                  "header",
+                  "tone",
+                  "lines"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "confirmText": {
+              "type": "string"
+            },
+            "discardText": {
+              "type": "string"
+            },
+            "cancelText": {
+              "type": "string"
+            },
+            "defaultPath": {
+              "type": "string",
+              "description": "Where a picker starts: a folder, a file name or a full path."
+            },
+            "filters": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "extensions": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "required": [
+                  "name",
+                  "extensions"
+                ],
+                "additionalProperties": false,
+                "description": "A file type of a picker, in Electron's form: extensions without the dot, * for any."
+              }
+            }
+          },
+          "required": [
+            "id",
+            "kind",
+            "title",
+            "tone"
+          ],
+          "additionalProperties": false,
+          "description": "A question for the player. The renderer shows it and calls dialog.answer with its id."
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "mercs.main": {
+      "type": "object",
+      "properties": {
+        "page": {
+          "type": "string",
+          "enum": [
+            "start",
+            "company",
+            "mechs",
+            "inventory",
+            "pilots",
+            "factions",
+            "settings"
+          ]
+        },
+        "hasDocument": {
+          "type": "boolean"
+        },
+        "fileName": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "saveTitle": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "windowTitle": {
+          "type": "string"
+        },
+        "saveName": {
+          "type": "string"
+        },
+        "saveLabel": {
+          "type": "string"
+        },
+        "isOriginal": {
+          "type": "boolean"
+        },
+        "isDirty": {
+          "type": "boolean"
+        },
+        "toast": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "dlcSummary": {
+          "type": "string"
+        },
+        "gameDataSummary": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "page",
+        "hasDocument",
+        "fileName",
+        "saveTitle",
+        "windowTitle",
+        "saveName",
+        "saveLabel",
+        "isOriginal",
+        "isDirty",
+        "toast",
+        "dlcSummary",
+        "gameDataSummary"
+      ],
+      "additionalProperties": false
+    },
+    "mercs.start": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "campaigns": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "folder": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "companyGameDate": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "saves": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "path": {
+                          "type": "string"
+                        },
+                        "name": {
+                          "type": "string"
+                        },
+                        "gameDate": {
+                          "anyOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "starSystem": {
+                          "anyOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "reputation": {
+                          "anyOf": [
+                            {
+                              "type": "integer"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "lastWrite": {
+                          "type": "string",
+                          "description": "ISO 8601 time."
+                        },
+                        "isAutosave": {
+                          "type": "boolean"
+                        },
+                        "dlcCount": {
+                          "type": "integer"
+                        },
+                        "isEditorSave": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "path",
+                        "name",
+                        "gameDate",
+                        "starSystem",
+                        "reputation",
+                        "lastWrite",
+                        "isAutosave",
+                        "dlcCount",
+                        "isEditorSave"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "required": [
+                  "folder",
+                  "name",
+                  "companyGameDate",
+                  "saves"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "selectedFolder": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "saveRoot": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "campaigns",
+            "selectedFolder",
+            "saveRoot"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "mercs.company": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "companyName": {
+              "type": "string"
+            },
+            "cBills": {
+              "type": "integer"
+            },
+            "cBillsText": {
+              "type": "string"
+            },
+            "reputation": {
+              "type": "integer"
+            },
+            "campaignDate": {
+              "type": "string"
+            },
+            "dateText": {
+              "type": "string"
+            },
+            "gameVersion": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "mechBayCount": {
+              "type": "integer"
+            },
+            "coldStorageCount": {
+              "type": "integer"
+            },
+            "pilotCount": {
+              "type": "integer"
+            },
+            "itemCount": {
+              "type": "integer"
+            },
+            "dlcs": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "code": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "owned": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "code",
+                  "name",
+                  "owned"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "dlcNote": {
+              "type": "string"
+            },
+            "hasMechTraits": {
+              "type": "boolean"
+            },
+            "unlockedTraits": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "key": {
+                    "type": "string"
+                  },
+                  "label": {
+                    "type": "string"
+                  },
+                  "description": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "key",
+                  "label",
+                  "description"
+                ],
+                "additionalProperties": false,
+                "description": "An entry of a pick list, chosen by its key."
+              }
+            },
+            "traitChoices": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "key": {
+                    "type": "string"
+                  },
+                  "label": {
+                    "type": "string"
+                  },
+                  "description": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "key",
+                  "label",
+                  "description"
+                ],
+                "additionalProperties": false,
+                "description": "An entry of a pick list, chosen by its key."
+              }
+            },
+            "unlockToAdd": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "hasCantinas": {
+              "type": "boolean"
+            },
+            "cantinasUnlocked": {
+              "type": "boolean"
+            },
+            "hasCareers": {
+              "type": "boolean"
+            },
+            "careersNeedStart": {
+              "type": "boolean"
+            },
+            "careers": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "source": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "points": {
+                    "type": "integer"
+                  },
+                  "maxPoints": {
+                    "type": "integer"
+                  },
+                  "levelText": {
+                    "type": "string"
+                  },
+                  "canEdit": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "name",
+                  "source",
+                  "points",
+                  "maxPoints",
+                  "levelText",
+                  "canEdit"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "hasArenaFame": {
+              "type": "boolean"
+            },
+            "arenaFame": {
+              "type": "integer"
+            },
+            "arenaFameText": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "companyName",
+            "cBills",
+            "cBillsText",
+            "reputation",
+            "campaignDate",
+            "dateText",
+            "gameVersion",
+            "mechBayCount",
+            "coldStorageCount",
+            "pilotCount",
+            "itemCount",
+            "dlcs",
+            "dlcNote",
+            "hasMechTraits",
+            "unlockedTraits",
+            "traitChoices",
+            "unlockToAdd",
+            "hasCantinas",
+            "cantinasUnlocked",
+            "hasCareers",
+            "careersNeedStart",
+            "careers",
+            "hasArenaFame",
+            "arenaFame",
+            "arenaFameText"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "mercs.mechs": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "search": {
+              "type": "string"
+            },
+            "sources": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "source": {
+              "type": "integer",
+              "description": "A place in sources."
+            },
+            "hasDlcInfo": {
+              "type": "boolean"
+            },
+            "ownedDlcOnly": {
+              "type": "boolean"
+            },
+            "heroesOnly": {
+              "type": "boolean"
+            },
+            "light": {
+              "type": "boolean"
+            },
+            "medium": {
+              "type": "boolean"
+            },
+            "heavy": {
+              "type": "boolean"
+            },
+            "assault": {
+              "type": "boolean"
+            },
+            "copies": {
+              "type": "integer"
+            },
+            "selectedCount": {
+              "type": "integer"
+            },
+            "allVisibleChecked": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "null when only some are ticked."
+            },
+            "showColdStorageOnly": {
+              "type": "boolean"
+            },
+            "hangarCount": {
+              "type": "integer"
+            },
+            "bayCount": {
+              "type": "integer"
+            },
+            "coldCount": {
+              "type": "integer"
+            },
+            "hangarSelectedCount": {
+              "type": "integer"
+            },
+            "catalog": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "code": {
+                    "type": "string"
+                  },
+                  "title": {
+                    "type": "string"
+                  },
+                  "subtitle": {
+                    "type": "string"
+                  },
+                  "initials": {
+                    "type": "string"
+                  },
+                  "classLabel": {
+                    "type": "string"
+                  },
+                  "dlcCode": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "dlcName": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "isMod": {
+                    "type": "boolean"
+                  },
+                  "isHero": {
+                    "type": "boolean"
+                  },
+                  "isDlcOwned": {
+                    "type": "boolean"
+                  },
+                  "ownedCount": {
+                    "type": "integer"
+                  },
+                  "isChecked": {
+                    "type": "boolean"
+                  },
+                  "art": {
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "asset": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "chassis": {
+                            "type": "string"
+                          },
+                          "sarna": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ],
+                            "description": "The 'Mech's Sarna.net page."
+                          }
+                        },
+                        "required": [
+                          "asset",
+                          "chassis",
+                          "sarna"
+                        ],
+                        "additionalProperties": false,
+                        "description": "What art.get takes to find a 'Mech's picture."
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "id",
+                  "code",
+                  "title",
+                  "subtitle",
+                  "initials",
+                  "classLabel",
+                  "dlcCode",
+                  "dlcName",
+                  "isMod",
+                  "isHero",
+                  "isDlcOwned",
+                  "ownedCount",
+                  "isChecked",
+                  "art"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "hangar": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "code": {
+                    "type": "string"
+                  },
+                  "title": {
+                    "type": "string"
+                  },
+                  "subtitle": {
+                    "type": "string"
+                  },
+                  "initials": {
+                    "type": "string"
+                  },
+                  "location": {
+                    "type": "string"
+                  },
+                  "tons": {
+                    "type": "integer"
+                  },
+                  "isColdStorage": {
+                    "type": "boolean"
+                  },
+                  "isNew": {
+                    "type": "boolean"
+                  },
+                  "isChecked": {
+                    "type": "boolean"
+                  },
+                  "art": {
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "asset": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "chassis": {
+                            "type": "string"
+                          },
+                          "sarna": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ],
+                            "description": "The 'Mech's Sarna.net page."
+                          }
+                        },
+                        "required": [
+                          "asset",
+                          "chassis",
+                          "sarna"
+                        ],
+                        "additionalProperties": false,
+                        "description": "What art.get takes to find a 'Mech's picture."
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "id",
+                  "code",
+                  "title",
+                  "subtitle",
+                  "initials",
+                  "location",
+                  "tons",
+                  "isColdStorage",
+                  "isNew",
+                  "isChecked",
+                  "art"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "search",
+            "sources",
+            "source",
+            "hasDlcInfo",
+            "ownedDlcOnly",
+            "heroesOnly",
+            "light",
+            "medium",
+            "heavy",
+            "assault",
+            "copies",
+            "selectedCount",
+            "allVisibleChecked",
+            "showColdStorageOnly",
+            "hangarCount",
+            "bayCount",
+            "coldCount",
+            "hangarSelectedCount",
+            "catalog",
+            "hangar"
+          ],
+          "additionalProperties": false,
+          "description": "The Mechs page; its lists hold the rows the filters show."
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "mercs.inventory": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "search": {
+              "type": "string"
+            },
+            "filter": {
+              "type": "string",
+              "enum": [
+                "all",
+                "weapons",
+                "equipment",
+                "ammo"
+              ]
+            },
+            "setCount": {
+              "type": "integer"
+            },
+            "selectedCount": {
+              "type": "integer"
+            },
+            "totalCount": {
+              "type": "integer"
+            },
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "asset": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "tier": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "typeLabel": {
+                    "type": "string"
+                  },
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "weapon",
+                      "equipment",
+                      "ammo"
+                    ]
+                  },
+                  "health": {
+                    "type": "string"
+                  },
+                  "isDamaged": {
+                    "type": "boolean"
+                  },
+                  "count": {
+                    "type": "integer"
+                  },
+                  "isChecked": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "id",
+                  "asset",
+                  "name",
+                  "tier",
+                  "typeLabel",
+                  "kind",
+                  "health",
+                  "isDamaged",
+                  "count",
+                  "isChecked"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "catalogSearch": {
+              "type": "string"
+            },
+            "catalogFilter": {
+              "type": "string",
+              "enum": [
+                "all",
+                "weapons",
+                "equipment",
+                "ammo"
+              ]
+            },
+            "addCount": {
+              "type": "integer"
+            },
+            "addAmmo": {
+              "type": "boolean"
+            },
+            "ammoCount": {
+              "type": "integer"
+            },
+            "catalogSelectedCount": {
+              "type": "integer"
+            },
+            "catalog": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "tier": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "typeLabel": {
+                    "type": "string"
+                  },
+                  "isChecked": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "id",
+                  "name",
+                  "tier",
+                  "typeLabel",
+                  "isChecked"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "search",
+            "filter",
+            "setCount",
+            "selectedCount",
+            "totalCount",
+            "items",
+            "catalogSearch",
+            "catalogFilter",
+            "addCount",
+            "addAmmo",
+            "ammoCount",
+            "catalogSelectedCount",
+            "catalog"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "mercs.pilots": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "pilots": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "initials": {
+                    "type": "string"
+                  },
+                  "isPlayer": {
+                    "type": "boolean"
+                  },
+                  "health": {
+                    "type": "string"
+                  },
+                  "isHealthy": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "id",
+                  "name",
+                  "initials",
+                  "isPlayer",
+                  "health",
+                  "isHealthy"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "selected": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "fullName": {
+                      "type": "string"
+                    },
+                    "callsign": {
+                      "type": "string"
+                    },
+                    "bio": {
+                      "type": "string"
+                    },
+                    "portrait": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "voice": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "salary": {
+                      "type": "integer"
+                    },
+                    "capHeader": {
+                      "type": "string"
+                    },
+                    "skills": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string"
+                          },
+                          "hasCap": {
+                            "type": "boolean"
+                          },
+                          "cap": {
+                            "type": "integer"
+                          },
+                          "capCeiling": {
+                            "type": "integer"
+                          },
+                          "experience": {
+                            "type": "integer"
+                          }
+                        },
+                        "required": [
+                          "name",
+                          "hasCap",
+                          "cap",
+                          "capCeiling",
+                          "experience"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "traits": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "key": {
+                            "type": "string"
+                          },
+                          "label": {
+                            "type": "string"
+                          },
+                          "description": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        },
+                        "required": [
+                          "key",
+                          "label",
+                          "description"
+                        ],
+                        "additionalProperties": false,
+                        "description": "An entry of a pick list, chosen by its key."
+                      }
+                    },
+                    "traitToAdd": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "persona": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "portraits": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "voices": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "personas": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "key": {
+                            "type": "string"
+                          },
+                          "label": {
+                            "type": "string"
+                          },
+                          "description": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        },
+                        "required": [
+                          "key",
+                          "label",
+                          "description"
+                        ],
+                        "additionalProperties": false,
+                        "description": "An entry of a pick list, chosen by its key."
+                      }
+                    },
+                    "traitChoices": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "key": {
+                            "type": "string"
+                          },
+                          "label": {
+                            "type": "string"
+                          },
+                          "description": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        },
+                        "required": [
+                          "key",
+                          "label",
+                          "description"
+                        ],
+                        "additionalProperties": false,
+                        "description": "An entry of a pick list, chosen by its key."
+                      }
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "fullName",
+                    "callsign",
+                    "bio",
+                    "portrait",
+                    "voice",
+                    "salary",
+                    "capHeader",
+                    "skills",
+                    "traits",
+                    "traitToAdd",
+                    "persona",
+                    "portraits",
+                    "voices",
+                    "personas",
+                    "traitChoices"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "hireOptions": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "style": {
+                    "type": "string",
+                    "enum": [
+                      "copySelected",
+                      "rookie",
+                      "random"
+                    ]
+                  },
+                  "label": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "style",
+                  "label"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "hireAs": {
+              "type": "string",
+              "enum": [
+                "copySelected",
+                "rookie",
+                "random"
+              ]
+            }
+          },
+          "required": [
+            "pilots",
+            "selected",
+            "hireOptions",
+            "hireAs"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "mercs.factions": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "factions": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "standing": {
+                    "type": "integer"
+                  },
+                  "minStanding": {
+                    "type": "integer"
+                  },
+                  "maxStanding": {
+                    "type": "integer"
+                  },
+                  "mood": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name",
+                  "standing",
+                  "minStanding",
+                  "maxStanding",
+                  "mood"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "allAlliedLabel": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "factions",
+            "allAlliedLabel"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "mercs.settings": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "addons": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "file": {
+                    "type": "string"
+                  },
+                  "requires": {
+                    "type": "string"
+                  },
+                  "source": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "status": {
+                    "type": "string"
+                  },
+                  "isActive": {
+                    "type": "boolean"
+                  },
+                  "isProblem": {
+                    "type": "boolean"
+                  },
+                  "canToggle": {
+                    "type": "boolean"
+                  },
+                  "isOn": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "name",
+                  "file",
+                  "requires",
+                  "source",
+                  "status",
+                  "isActive",
+                  "isProblem",
+                  "canToggle",
+                  "isOn"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "addonsOff": {
+              "type": "boolean"
+            },
+            "limitLines": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "collisions": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "compatibility": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "severity": {
+                    "type": "string"
+                  },
+                  "isProblem": {
+                    "type": "boolean"
+                  },
+                  "mod": {
+                    "type": "string"
+                  },
+                  "category": {
+                    "type": "string"
+                  },
+                  "subject": {
+                    "type": "string"
+                  },
+                  "value": {
+                    "type": "string"
+                  },
+                  "reason": {
+                    "type": "string"
+                  },
+                  "url": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "severity",
+                  "isProblem",
+                  "mod",
+                  "category",
+                  "subject",
+                  "value",
+                  "reason",
+                  "url"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "compatibilitySummary": {
+              "type": "string"
+            },
+            "gameFolder": {
+              "type": "string"
+            },
+            "gameDataSummary": {
+              "type": "string"
+            },
+            "version": {
+              "type": "string"
+            },
+            "settingsFile": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "addons",
+            "addonsOff",
+            "limitLines",
+            "collisions",
+            "compatibility",
+            "compatibilitySummary",
+            "gameFolder",
+            "gameDataSummary",
+            "version",
+            "settingsFile"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "mercs.lab": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string"
+            },
+            "initials": {
+              "type": "string"
+            },
+            "art": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "asset": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "chassis": {
+                      "type": "string"
+                    },
+                    "sarna": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "The 'Mech's Sarna.net page."
+                    }
+                  },
+                  "required": [
+                    "asset",
+                    "chassis",
+                    "sarna"
+                  ],
+                  "additionalProperties": false,
+                  "description": "What art.get takes to find a 'Mech's picture."
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "tab": {
+              "type": "string",
+              "enum": [
+                "weapons",
+                "equipment",
+                "armor",
+                "traits"
+              ]
+            },
+            "hasStock": {
+              "type": "boolean"
+            },
+            "weapons": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "slot": {
+                    "type": "string"
+                  },
+                  "location": {
+                    "type": "string"
+                  },
+                  "class": {
+                    "type": "string",
+                    "enum": [
+                      "unknown",
+                      "energy",
+                      "ballistic",
+                      "missile",
+                      "ams",
+                      "omni",
+                      "melee"
+                    ]
+                  },
+                  "classLabel": {
+                    "type": "string"
+                  },
+                  "fitted": {
+                    "type": "string"
+                  },
+                  "groups": {
+                    "type": "array",
+                    "items": {
+                      "type": "boolean"
+                    }
+                  }
+                },
+                "required": [
+                  "slot",
+                  "location",
+                  "class",
+                  "classLabel",
+                  "fitted",
+                  "groups"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "equipment": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "part": {
+                    "type": "string"
+                  },
+                  "slot": {
+                    "type": "string"
+                  },
+                  "fitted": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "part",
+                  "slot",
+                  "fitted"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "armor": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "label": {
+                    "type": "string"
+                  },
+                  "hasRear": {
+                    "type": "boolean"
+                  },
+                  "front": {
+                    "type": "integer"
+                  },
+                  "rear": {
+                    "type": "integer"
+                  },
+                  "max": {
+                    "type": "integer"
+                  },
+                  "isOverMax": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "label",
+                  "hasRear",
+                  "front",
+                  "rear",
+                  "max",
+                  "isOverMax"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "traits": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "key": {
+                    "type": "string"
+                  },
+                  "label": {
+                    "type": "string"
+                  },
+                  "description": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "key",
+                  "label",
+                  "description"
+                ],
+                "additionalProperties": false,
+                "description": "An entry of a pick list, chosen by its key."
+              }
+            },
+            "traitChoices": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "key": {
+                    "type": "string"
+                  },
+                  "label": {
+                    "type": "string"
+                  },
+                  "description": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "key",
+                  "label",
+                  "description"
+                ],
+                "additionalProperties": false,
+                "description": "An entry of a pick list, chosen by its key."
+              }
+            },
+            "traitToAdd": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "title",
+            "initials",
+            "art",
+            "tab",
+            "hasStock",
+            "weapons",
+            "equipment",
+            "armor",
+            "traits",
+            "traitChoices",
+            "traitToAdd"
+          ],
+          "additionalProperties": false,
+          "description": "The open Mech Lab, or null. mercs.lab.weaponOptions and equipmentOptions list what a slot can take."
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "clans.main": {
+      "type": "object",
+      "properties": {
+        "page": {
+          "type": "string",
+          "enum": [
+            "start",
+            "resources",
+            "mechs",
+            "pilots",
+            "inventory",
+            "progress",
+            "settings"
+          ]
+        },
+        "hasDocument": {
+          "type": "boolean"
+        },
+        "fileName": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "saveTitle": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "windowTitle": {
+          "type": "string"
+        },
+        "saveName": {
+          "type": "string"
+        },
+        "saveLabel": {
+          "type": "string"
+        },
+        "isOriginal": {
+          "type": "boolean"
+        },
+        "isDirty": {
+          "type": "boolean"
+        },
+        "toast": {
+          "type": "string"
+        },
+        "kerenskiesText": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "page",
+        "hasDocument",
+        "fileName",
+        "saveTitle",
+        "windowTitle",
+        "saveName",
+        "saveLabel",
+        "isOriginal",
+        "isDirty",
+        "toast",
+        "kerenskiesText"
+      ],
+      "additionalProperties": false
+    },
+    "clans.start": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "folder": {
+              "type": "string"
+            },
+            "saves": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "path": {
+                    "type": "string"
+                  },
+                  "profileKey": {
+                    "type": "string"
+                  },
+                  "saveId": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "campaign": {
+                    "type": "string"
+                  },
+                  "savedUtc": {
+                    "type": "string",
+                    "description": "ISO 8601 time."
+                  },
+                  "kerenskies": {
+                    "type": "integer"
+                  },
+                  "isAutoSave": {
+                    "type": "boolean"
+                  },
+                  "saveType": {
+                    "type": "string"
+                  },
+                  "isMissionSave": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "path",
+                  "profileKey",
+                  "saveId",
+                  "name",
+                  "campaign",
+                  "savedUtc",
+                  "kerenskies",
+                  "isAutoSave",
+                  "saveType",
+                  "isMissionSave"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "folder",
+            "saves"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "clans.resources": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "currencies": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "asset": {
+                    "type": "string"
+                  },
+                  "label": {
+                    "type": "string"
+                  },
+                  "hint": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "amount": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "asset",
+                  "label",
+                  "hint",
+                  "amount"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "salvage": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "asset": {
+                    "type": "string"
+                  },
+                  "label": {
+                    "type": "string"
+                  },
+                  "hint": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "amount": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "asset",
+                  "label",
+                  "hint",
+                  "amount"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "crew": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "asset": {
+                    "type": "string"
+                  },
+                  "label": {
+                    "type": "string"
+                  },
+                  "hint": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "amount": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "asset",
+                  "label",
+                  "hint",
+                  "amount"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "mechXp": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "asset": {
+                    "type": "string"
+                  },
+                  "label": {
+                    "type": "string"
+                  },
+                  "hint": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "amount": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "asset",
+                  "label",
+                  "hint",
+                  "amount"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "honorLevel": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "currencies",
+            "salvage",
+            "crew",
+            "mechXp",
+            "honorLevel"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "clans.mechs": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "filter": {
+              "type": "string"
+            },
+            "copies": {
+              "type": "integer"
+            },
+            "newName": {
+              "type": "string"
+            },
+            "checkedCount": {
+              "type": "integer"
+            },
+            "summary": {
+              "type": "string"
+            },
+            "rows": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "title": {
+                    "type": "string"
+                  },
+                  "variant": {
+                    "type": "string"
+                  },
+                  "subtitle": {
+                    "type": "string"
+                  },
+                  "initials": {
+                    "type": "string"
+                  },
+                  "gear": {
+                    "type": "string"
+                  },
+                  "isDamaged": {
+                    "type": "boolean"
+                  },
+                  "isChecked": {
+                    "type": "boolean"
+                  },
+                  "art": {
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "asset": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "chassis": {
+                            "type": "string"
+                          },
+                          "sarna": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ],
+                            "description": "The 'Mech's Sarna.net page."
+                          }
+                        },
+                        "required": [
+                          "asset",
+                          "chassis",
+                          "sarna"
+                        ],
+                        "additionalProperties": false,
+                        "description": "What art.get takes to find a 'Mech's picture."
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "id",
+                  "title",
+                  "variant",
+                  "subtitle",
+                  "initials",
+                  "gear",
+                  "isDamaged",
+                  "isChecked",
+                  "art"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "filter",
+            "copies",
+            "newName",
+            "checkedCount",
+            "summary",
+            "rows"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "clans.pilots": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "pilots": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "experience": {
+                    "type": "integer"
+                  },
+                  "skills": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "asset": {
+                          "type": "string"
+                        },
+                        "label": {
+                          "type": "string"
+                        },
+                        "rank": {
+                          "type": "integer"
+                        }
+                      },
+                      "required": [
+                        "asset",
+                        "label",
+                        "rank"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "canAddSkills": {
+                    "type": "boolean"
+                  },
+                  "skillChoices": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "key": {
+                          "type": "string"
+                        },
+                        "label": {
+                          "type": "string"
+                        },
+                        "description": {
+                          "anyOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        }
+                      },
+                      "required": [
+                        "key",
+                        "label",
+                        "description"
+                      ],
+                      "additionalProperties": false,
+                      "description": "An entry of a pick list, chosen by its key."
+                    }
+                  },
+                  "skillToAdd": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "id",
+                  "name",
+                  "experience",
+                  "skills",
+                  "canAddSkills",
+                  "skillChoices",
+                  "skillToAdd"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "maxRank": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "pilots",
+            "maxRank"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "clans.inventory": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "filter": {
+              "type": "string"
+            },
+            "checkedCount": {
+              "type": "integer"
+            },
+            "rows": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "label": {
+                    "type": "string"
+                  },
+                  "quantity": {
+                    "type": "integer"
+                  },
+                  "isChecked": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "id",
+                  "label",
+                  "quantity",
+                  "isChecked"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "catalog": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "key": {
+                    "type": "string"
+                  },
+                  "label": {
+                    "type": "string"
+                  },
+                  "description": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "key",
+                  "label",
+                  "description"
+                ],
+                "additionalProperties": false,
+                "description": "An entry of a pick list, chosen by its key."
+              }
+            },
+            "itemToAdd": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "addCount": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "filter",
+            "checkedCount",
+            "rows",
+            "catalog",
+            "itemToAdd",
+            "addCount"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "clans.progress": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "honorLevel": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "honorExperience": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "cycles": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "technicians": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "queue": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "completed": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "honorLevel",
+            "honorExperience",
+            "cycles",
+            "technicians",
+            "queue",
+            "completed"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "clans.settings": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "compatibility": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "problem": {
+                    "type": "boolean"
+                  },
+                  "asset": {
+                    "type": "string"
+                  },
+                  "mod": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "version": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "url": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "reason": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "problem",
+                  "asset",
+                  "mod",
+                  "version",
+                  "url",
+                  "reason"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "compatibilitySummary": {
+              "type": "string"
+            },
+            "mods": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "artStatus": {
+              "type": "string"
+            },
+            "saveFolder": {
+              "type": "string"
+            },
+            "folderExists": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "compatibility",
+            "compatibilitySummary",
+            "mods",
+            "artStatus",
+            "saveFolder",
+            "folderExists"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "events": {}
+}

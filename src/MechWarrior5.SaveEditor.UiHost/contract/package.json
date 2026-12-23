@@ -1,0 +1,21 @@
+{
+  "name": "@mindattic/mw5saveeditor-contract",
+  "private": true,
+  "version": "1.0.0",
+  "description": "The MW5 Save Editor's Bridge contract: types the renderer's client and generates the UiHost's C# records.",
+  "type": "module",
+  "exports": {
+    ".": "./mw5saveeditor.contract.ts"
+  },
+  "scripts": {
+    "gen:contract": "mindattic-contract mw5saveeditor.contract.ts --out Generated",
+    "typecheck": "tsc --noEmit",
+    "build": "npm run typecheck && npm run gen:contract"
+  },
+  "dependencies": {
+    "@mindattic/electron-bridge": "file:../../../../MindAttic.Components/electron/MindAttic.Components.Electron.Bridge"
+  },
+  "devDependencies": {
+    "typescript": "7.0.2"
+  }
+}

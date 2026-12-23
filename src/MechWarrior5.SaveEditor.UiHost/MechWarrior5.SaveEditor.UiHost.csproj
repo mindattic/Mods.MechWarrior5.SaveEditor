@@ -17,9 +17,15 @@
     <ProjectReference Include="..\MechWarrior5.SaveEditor.Presentation\MechWarrior5.SaveEditor.Presentation.csproj" />
   </ItemGroup>
 
+  <!-- The contract's npm files are sources of contract/Generated, not web content to publish. -->
+  <ItemGroup>
+    <Content Remove="contract\**" />
+  </ItemGroup>
+
   <ItemGroup>
     <Using Include="MechWarrior5.SaveEditor.Presentation.Localization" />
     <Using Include="MechWarrior5.SaveEditor.Presentation.Services" />
+    <Using Include="MechWarrior5.SaveEditor.UiHost.Contract" />
     <Using Include="MechWarrior5.Shared.Ui.Services" />
     <Using Include="MechWarrior5.Shared.Ui.ViewModels" />
     <Using Include="MindAttic.Components.Electron.Host" />

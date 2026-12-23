@@ -8,7 +8,7 @@ namespace MechWarrior5.SaveEditor.UiHost.Methods;
 public sealed class MercsPageMethods(EditorHost editor)
 {
     /// <summary>Sets the fields that are given.</summary>
-    [HostMethod("mercs.company.edit")]
+    [HostMethod(Mw5SaveEditorMethodNames.MercsCompanyEdit)]
     public Task CompanyEdit(
         string? companyName = null, long? cBills = null, int? reputation = null, string? dateText = null, int? arenaFame = null,
         bool? cantinasUnlocked = null, string? unlockToAdd = null) => On<CompanyViewModel>(vm =>
@@ -49,48 +49,48 @@ public sealed class MercsPageMethods(EditorHost editor)
         }
     });
 
-    [HostMethod("mercs.company.addCBills")]
+    [HostMethod(Mw5SaveEditorMethodNames.MercsCompanyAddCBills)]
     public Task CompanyAddCBills(long amount) => On<CompanyViewModel>(vm => EditorHost.Run(vm.AddCBillsCommand, amount.ToString(CultureInfo.InvariantCulture)));
 
-    [HostMethod("mercs.company.maxCBills")]
+    [HostMethod(Mw5SaveEditorMethodNames.MercsCompanyMaxCBills)]
     public Task CompanyMaxCBills() => On<CompanyViewModel>(vm => EditorHost.Run(vm.MaxCBillsCommand));
 
-    [HostMethod("mercs.company.moveDate")]
+    [HostMethod(Mw5SaveEditorMethodNames.MercsCompanyMoveDate)]
     public Task CompanyMoveDate() => On<CompanyViewModel>(vm => EditorHost.Run(vm.MoveDateCommand));
 
-    [HostMethod("mercs.company.export")]
+    [HostMethod(Mw5SaveEditorMethodNames.MercsCompanyExport)]
     public Task CompanyExport() => On<CompanyViewModel>(vm => EditorHost.Run(vm.ExportCommand));
 
-    [HostMethod("mercs.company.import")]
+    [HostMethod(Mw5SaveEditorMethodNames.MercsCompanyImport)]
     public Task CompanyImport() => On<CompanyViewModel>(vm => EditorHost.Run(vm.ImportCommand));
 
-    [HostMethod("mercs.company.unlockTrait")]
+    [HostMethod(Mw5SaveEditorMethodNames.MercsCompanyUnlockTrait)]
     public Task CompanyUnlockTrait() => On<CompanyViewModel>(vm => EditorHost.Run(vm.UnlockTraitCommand));
 
-    [HostMethod("mercs.company.arenaNextRank")]
+    [HostMethod(Mw5SaveEditorMethodNames.MercsCompanyArenaNextRank)]
     public Task CompanyArenaNextRank() => On<CompanyViewModel>(vm => EditorHost.Run(vm.ArenaNextRankCommand));
 
-    [HostMethod("mercs.company.arenaMaxRank")]
+    [HostMethod(Mw5SaveEditorMethodNames.MercsCompanyArenaMaxRank)]
     public Task CompanyArenaMaxRank() => On<CompanyViewModel>(vm => EditorHost.Run(vm.ArenaMaxRankCommand));
 
-    [HostMethod("mercs.company.maxCareers")]
+    [HostMethod(Mw5SaveEditorMethodNames.MercsCompanyMaxCareers)]
     public Task CompanyMaxCareers() => On<CompanyViewModel>(vm => EditorHost.Run(vm.MaxCareersCommand));
 
-    [HostMethod("mercs.company.lockTrait")]
+    [HostMethod(Mw5SaveEditorMethodNames.MercsCompanyLockTrait)]
     public Task CompanyLockTrait(string asset) => On<CompanyViewModel>(vm =>
         EditorHost.Run(vm.LockTraitCommand, RowIds.Pick(vm.UnlockedTraits, t => t.Asset == asset)));
 
-    [HostMethod("mercs.company.setCareer")]
+    [HostMethod(Mw5SaveEditorMethodNames.MercsCompanySetCareer)]
     public Task CompanySetCareer(int index, int points) => On<CompanyViewModel>(vm => Career(vm, index).Points = points);
 
-    [HostMethod("mercs.company.careerNextLevel")]
+    [HostMethod(Mw5SaveEditorMethodNames.MercsCompanyCareerNextLevel)]
     public Task CompanyCareerNextLevel(int index) => On<CompanyViewModel>(vm => EditorHost.Run(Career(vm, index).NextLevelCommand));
 
-    [HostMethod("mercs.company.careerMax")]
+    [HostMethod(Mw5SaveEditorMethodNames.MercsCompanyCareerMax)]
     public Task CompanyCareerMax(int index) => On<CompanyViewModel>(vm => EditorHost.Run(Career(vm, index).MaxCommand));
 
     /// <summary>Sets the filters and counts that are given.</summary>
-    [HostMethod("mercs.mechs.edit")]
+    [HostMethod(Mw5SaveEditorMethodNames.MercsMechsEdit)]
     public Task MechsEdit(
         string? search = null, int? source = null, bool? ownedDlcOnly = null, bool? heroesOnly = null, bool? light = null,
         bool? medium = null, bool? heavy = null, bool? assault = null, int? copies = null, bool? showColdStorageOnly = null) => On<MechsViewModel>(vm =>
@@ -146,49 +146,49 @@ public sealed class MercsPageMethods(EditorHost editor)
         }
     });
 
-    [HostMethod("mercs.mechs.tickCatalog")]
+    [HostMethod(Mw5SaveEditorMethodNames.MercsMechsTickCatalog)]
     public Task MechsTickCatalog(string[] ids, bool on) => On<MechsViewModel>(vm => RowIds.Tick(vm.CatalogView, ids, on));
 
-    [HostMethod("mercs.mechs.tickHangar")]
+    [HostMethod(Mw5SaveEditorMethodNames.MercsMechsTickHangar)]
     public Task MechsTickHangar(string[] ids, bool on) => On<MechsViewModel>(vm => RowIds.Tick(vm.HangarView, ids, on));
 
-    [HostMethod("mercs.mechs.selectAllVisible")]
+    [HostMethod(Mw5SaveEditorMethodNames.MercsMechsSelectAllVisible)]
     public Task MechsSelectAllVisible() => On<MechsViewModel>(vm => EditorHost.Run(vm.SelectAllVisibleCommand));
 
-    [HostMethod("mercs.mechs.clearSelection")]
+    [HostMethod(Mw5SaveEditorMethodNames.MercsMechsClearSelection)]
     public Task MechsClearSelection() => On<MechsViewModel>(vm => EditorHost.Run(vm.ClearSelectionCommand));
 
-    [HostMethod("mercs.mechs.clearFilters")]
+    [HostMethod(Mw5SaveEditorMethodNames.MercsMechsClearFilters)]
     public Task MechsClearFilters() => On<MechsViewModel>(vm => EditorHost.Run(vm.ClearFiltersCommand));
 
-    [HostMethod("mercs.mechs.addSelected")]
+    [HostMethod(Mw5SaveEditorMethodNames.MercsMechsAddSelected)]
     public Task MechsAddSelected() => On<MechsViewModel>(vm => EditorHost.Run(vm.AddSelectedCommand));
 
-    [HostMethod("mercs.mechs.selectAllHangar")]
+    [HostMethod(Mw5SaveEditorMethodNames.MercsMechsSelectAllHangar)]
     public Task MechsSelectAllHangar() => On<MechsViewModel>(vm => EditorHost.Run(vm.SelectAllHangarCommand));
 
-    [HostMethod("mercs.mechs.clearHangarSelection")]
+    [HostMethod(Mw5SaveEditorMethodNames.MercsMechsClearHangarSelection)]
     public Task MechsClearHangarSelection() => On<MechsViewModel>(vm => EditorHost.Run(vm.ClearHangarSelectionCommand));
 
-    [HostMethod("mercs.mechs.removeSelected")]
+    [HostMethod(Mw5SaveEditorMethodNames.MercsMechsRemoveSelected)]
     public Task MechsRemoveSelected() => On<MechsViewModel>(vm => EditorHost.Run(vm.RemoveSelectedCommand));
 
-    [HostMethod("mercs.mechs.resetSelected")]
+    [HostMethod(Mw5SaveEditorMethodNames.MercsMechsResetSelected)]
     public Task MechsResetSelected() => On<MechsViewModel>(vm => EditorHost.Run(vm.ResetSelectedCommand));
 
-    [HostMethod("mercs.mechs.repairSelected")]
+    [HostMethod(Mw5SaveEditorMethodNames.MercsMechsRepairSelected)]
     public Task MechsRepairSelected() => On<MechsViewModel>(vm => EditorHost.Run(vm.RepairSelectedCommand));
 
-    [HostMethod("mercs.mechs.repairAll")]
+    [HostMethod(Mw5SaveEditorMethodNames.MercsMechsRepairAll)]
     public Task MechsRepairAll() => On<MechsViewModel>(vm => EditorHost.Run(vm.RepairAllCommand));
 
     /// <summary>Opens the Mech Lab for a hangar row, or for the one that is ticked.</summary>
-    [HostMethod("mercs.mechs.editLoadout")]
+    [HostMethod(Mw5SaveEditorMethodNames.MercsMechsEditLoadout)]
     public Task MechsEditLoadout(string? id = null) => On<MechsViewModel>(vm =>
         EditorHost.Run(vm.EditLoadoutCommand, id is null ? null : RowIds.Find(vm.HangarView, id)));
 
     /// <summary>Sets the filters and counts that are given.</summary>
-    [HostMethod("mercs.inventory.edit")]
+    [HostMethod(Mw5SaveEditorMethodNames.MercsInventoryEdit)]
     public Task InventoryEdit(
         string? search = null, ItemFilter? filter = null, int? setCount = null, string? catalogSearch = null,
         ItemFilter? catalogFilter = null, int? addCount = null, bool? addAmmo = null, int? ammoCount = null) => On<InventoryViewModel>(vm =>
@@ -234,56 +234,56 @@ public sealed class MercsPageMethods(EditorHost editor)
         }
     });
 
-    [HostMethod("mercs.inventory.setCount")]
+    [HostMethod(Mw5SaveEditorMethodNames.MercsInventorySetCount)]
     public Task InventorySetCount(string id, int count) => On<InventoryViewModel>(vm => RowIds.Find(vm.ItemsView, id).Count = count);
 
-    [HostMethod("mercs.inventory.tick")]
+    [HostMethod(Mw5SaveEditorMethodNames.MercsInventoryTick)]
     public Task InventoryTick(string[] ids, bool on) => On<InventoryViewModel>(vm => RowIds.Tick(vm.ItemsView, ids, on));
 
-    [HostMethod("mercs.inventory.tickCatalog")]
+    [HostMethod(Mw5SaveEditorMethodNames.MercsInventoryTickCatalog)]
     public Task InventoryTickCatalog(string[] ids, bool on) => On<InventoryViewModel>(vm => RowIds.Tick(vm.CatalogView, ids, on));
 
-    [HostMethod("mercs.inventory.addSelected")]
+    [HostMethod(Mw5SaveEditorMethodNames.MercsInventoryAddSelected)]
     public Task InventoryAddSelected() => On<InventoryViewModel>(vm => EditorHost.Run(vm.AddSelectedCommand));
 
-    [HostMethod("mercs.inventory.setSelectedCount")]
+    [HostMethod(Mw5SaveEditorMethodNames.MercsInventorySetSelectedCount)]
     public Task InventorySetSelectedCount() => On<InventoryViewModel>(vm => EditorHost.Run(vm.SetSelectedCountCommand));
 
-    [HostMethod("mercs.inventory.removeSelected")]
+    [HostMethod(Mw5SaveEditorMethodNames.MercsInventoryRemoveSelected)]
     public Task InventoryRemoveSelected() => On<InventoryViewModel>(vm => EditorHost.Run(vm.RemoveSelectedCommand));
 
-    [HostMethod("mercs.inventory.selectAllVisible")]
+    [HostMethod(Mw5SaveEditorMethodNames.MercsInventorySelectAllVisible)]
     public Task InventorySelectAllVisible() => On<InventoryViewModel>(vm => EditorHost.Run(vm.SelectAllVisibleCommand));
 
-    [HostMethod("mercs.inventory.clearSelection")]
+    [HostMethod(Mw5SaveEditorMethodNames.MercsInventoryClearSelection)]
     public Task InventoryClearSelection() => On<InventoryViewModel>(vm => EditorHost.Run(vm.ClearSelectionCommand));
 
-    [HostMethod("mercs.pilots.select")]
+    [HostMethod(Mw5SaveEditorMethodNames.MercsPilotsSelect)]
     public Task PilotsSelect(string id) => On<PilotsViewModel>(vm => vm.Selected = RowIds.Find(vm.Pilots, id));
 
-    [HostMethod("mercs.pilots.setHireAs")]
+    [HostMethod(Mw5SaveEditorMethodNames.MercsPilotsSetHireAs)]
     public Task PilotsSetHireAs(HireStyle style) => On<PilotsViewModel>(vm => vm.HireAs = RowIds.Pick(vm.HireOptions, o => o.Style == style));
 
-    [HostMethod("mercs.pilots.healAll")]
+    [HostMethod(Mw5SaveEditorMethodNames.MercsPilotsHealAll)]
     public Task PilotsHealAll() => On<PilotsViewModel>(vm => EditorHost.Run(vm.HealAllCommand));
 
-    [HostMethod("mercs.pilots.maxAllCaps")]
+    [HostMethod(Mw5SaveEditorMethodNames.MercsPilotsMaxAllCaps)]
     public Task PilotsMaxAllCaps() => On<PilotsViewModel>(vm => EditorHost.Run(vm.MaxAllCapsCommand));
 
-    [HostMethod("mercs.pilots.hire")]
+    [HostMethod(Mw5SaveEditorMethodNames.MercsPilotsHire)]
     public Task PilotsHire() => On<PilotsViewModel>(vm => EditorHost.Run(vm.HireCommand));
 
-    [HostMethod("mercs.pilots.release")]
+    [HostMethod(Mw5SaveEditorMethodNames.MercsPilotsRelease)]
     public Task PilotsRelease() => On<PilotsViewModel>(vm => EditorHost.Run(vm.ReleaseCommand));
 
-    [HostMethod("mercs.pilots.moveUp")]
+    [HostMethod(Mw5SaveEditorMethodNames.MercsPilotsMoveUp)]
     public Task PilotsMoveUp() => On<PilotsViewModel>(vm => EditorHost.Run(vm.MoveUpCommand));
 
-    [HostMethod("mercs.pilots.moveDown")]
+    [HostMethod(Mw5SaveEditorMethodNames.MercsPilotsMoveDown)]
     public Task PilotsMoveDown() => On<PilotsViewModel>(vm => EditorHost.Run(vm.MoveDownCommand));
 
     /// <summary>Sets the selected pilot's fields that are given.</summary>
-    [HostMethod("mercs.pilot.edit")]
+    [HostMethod(Mw5SaveEditorMethodNames.MercsPilotEdit)]
     public Task PilotEdit(
         string? fullName = null, string? callsign = null, string? bio = null, string? portrait = null, string? voice = null,
         int? salary = null, string? traitToAdd = null, string? persona = null) => Pilot(vm =>
@@ -329,7 +329,7 @@ public sealed class MercsPageMethods(EditorHost editor)
         }
     });
 
-    [HostMethod("mercs.pilot.editSkill")]
+    [HostMethod(Mw5SaveEditorMethodNames.MercsPilotEditSkill)]
     public Task PilotEditSkill(int index, int? cap = null, int? experience = null) => Pilot(vm =>
     {
         var skill = RowIds.At(vm.Skills, index);
@@ -345,23 +345,23 @@ public sealed class MercsPageMethods(EditorHost editor)
         }
     });
 
-    [HostMethod("mercs.pilot.heal")]
+    [HostMethod(Mw5SaveEditorMethodNames.MercsPilotHeal)]
     public Task PilotHeal() => Pilot(vm => EditorHost.Run(vm.HealCommand));
 
-    [HostMethod("mercs.pilot.maxCaps")]
+    [HostMethod(Mw5SaveEditorMethodNames.MercsPilotMaxCaps)]
     public Task PilotMaxCaps() => Pilot(vm => EditorHost.Run(vm.MaxCapsCommand));
 
-    [HostMethod("mercs.pilot.applyPersona")]
+    [HostMethod(Mw5SaveEditorMethodNames.MercsPilotApplyPersona)]
     public Task PilotApplyPersona() => Pilot(vm => EditorHost.Run(vm.ApplyPersonaCommand));
 
-    [HostMethod("mercs.pilot.addTrait")]
+    [HostMethod(Mw5SaveEditorMethodNames.MercsPilotAddTrait)]
     public Task PilotAddTrait() => Pilot(vm => EditorHost.Run(vm.AddTraitCommand));
 
-    [HostMethod("mercs.pilot.removeTrait")]
+    [HostMethod(Mw5SaveEditorMethodNames.MercsPilotRemoveTrait)]
     public Task PilotRemoveTrait(string asset) => Pilot(vm =>
         EditorHost.Run(vm.RemoveTraitCommand, RowIds.Pick(vm.Traits, t => t.Asset == asset)));
 
-    [HostMethod("mercs.factions.setStanding")]
+    [HostMethod(Mw5SaveEditorMethodNames.MercsFactionsSetStanding)]
     public Task FactionsSetStanding(int index, int standing) => On<FactionsViewModel>(vm =>
     {
         var faction = RowIds.At(vm.Factions, index);
@@ -369,7 +369,7 @@ public sealed class MercsPageMethods(EditorHost editor)
     });
 
     /// <summary>Sets every standing; the active limit when none is given.</summary>
-    [HostMethod("mercs.factions.setAll")]
+    [HostMethod(Mw5SaveEditorMethodNames.MercsFactionsSetAll)]
     public Task FactionsSetAll(int? standing = null) => On<FactionsViewModel>(vm =>
         EditorHost.Run(vm.SetAllCommand, standing?.ToString(CultureInfo.InvariantCulture) ?? "max"));
 
