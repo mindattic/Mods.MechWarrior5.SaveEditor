@@ -12,6 +12,8 @@ context only:
   - Clans logic: `src/MechWarrior5.Clans.SaveEditor.Core`.
   - Clans pages: `src/MechWarrior5.SaveEditor.App/Clans/`; their view models:
     `src/MechWarrior5.SaveEditor.Presentation/Clans/` (no WPF).
+  - Electron host: `src/MechWarrior5.SaveEditor.UiHost` serves the same view models over the Electron Bridge. A new
+    command or page property needs its host method (`Methods/`) or slice field (`Slices/`) there too.
 - **Shared code.** Game-neutral code (the Unreal save engine, pak reading, the editor stamp, and the WPF
   theme, dialogs and image service) lives in `shared/` as ordinary projects of this repo: edit, ticket
   (`M5SE`) and commit it like the rest. It used to be a git subtree of `mindattic/Mods.MechWarrior5.Shared`

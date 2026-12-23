@@ -162,6 +162,7 @@ dotnet run --project src/MechWarrior5.SaveEditor.App
 | `src/MechWarrior5.Mercs.SaveEditor.Core` | MW5 Mercenaries save model, editors, catalogs, game-data scanner |
 | `src/MechWarrior5.Clans.SaveEditor.Core` | MW5 Clans save model: inventory actors, mechs, progress, load-menu index |
 | `src/MechWarrior5.SaveEditor.Presentation` | UI strings in six languages and view models (shell, Start, Settings, Company, Mechs, Mech Lab, Inventory, Pilots, Factions; `Clans/`), no WPF |
+| `src/MechWarrior5.SaveEditor.UiHost` | Headless host of the same view models for the Electron app: state slices, host methods and dialogs over MindAttic.Components.Electron.Host |
 | `src/MechWarrior5.SaveEditor.App` | The WPF/MVVM app (`MW5SaveEditor.exe`): one shell per game |
 | `tests/` | NUnit tests (real-save tests are `[Explicit]` and read copies from `MW5_SAVE_DIR`) |
 

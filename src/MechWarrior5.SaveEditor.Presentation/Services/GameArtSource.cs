@@ -4,7 +4,7 @@ using MechWarrior5.Mercs.SaveEditor.Core.Catalog;
 using MechWarrior5.Shared.Assets;
 using MechWarrior5.Shared.Unreal;
 
-namespace MechWarrior5.SaveEditor.App.Services;
+namespace MechWarrior5.SaveEditor.Presentation.Services;
 
 /// <summary>
 /// 'Mech pictures read from the installed games' own files; decoded on demand and kept in memory, nothing downloaded or

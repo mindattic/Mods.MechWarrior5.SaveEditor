@@ -2,7 +2,7 @@ using System.IO;
 using MechWarrior5.Mercs.SaveEditor.Core.Catalog;
 using MechWarrior5.Shared.Assets;
 
-namespace MechWarrior5.SaveEditor.App.Services;
+namespace MechWarrior5.SaveEditor.Presentation.Services;
 
 /// <summary>
 /// MechWarrior 5: Clans' own 'Mech pictures (<c>UI/Textures/Battlemechs/*_Icon_UIX</c>), read from its IoStore paks. Every

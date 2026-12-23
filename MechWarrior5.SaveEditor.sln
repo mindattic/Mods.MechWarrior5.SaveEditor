@@ -31,6 +31,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MechWarrior5.Shared.Ui", "s
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MechWarrior5.SaveEditor.Presentation", "src\MechWarrior5.SaveEditor.Presentation\MechWarrior5.SaveEditor.Presentation.csproj", "{173C9B50-1BD5-4640-AF95-0B88DCD9A68B}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MechWarrior5.SaveEditor.UiHost", "src\MechWarrior5.SaveEditor.UiHost\MechWarrior5.SaveEditor.UiHost.csproj", "{E4527CC2-8736-4A79-B693-6E282792B194}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -161,6 +163,18 @@ Global
 		{173C9B50-1BD5-4640-AF95-0B88DCD9A68B}.Release|x64.Build.0 = Release|Any CPU
 		{173C9B50-1BD5-4640-AF95-0B88DCD9A68B}.Release|x86.ActiveCfg = Release|Any CPU
 		{173C9B50-1BD5-4640-AF95-0B88DCD9A68B}.Release|x86.Build.0 = Release|Any CPU
+		{E4527CC2-8736-4A79-B693-6E282792B194}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E4527CC2-8736-4A79-B693-6E282792B194}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E4527CC2-8736-4A79-B693-6E282792B194}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{E4527CC2-8736-4A79-B693-6E282792B194}.Debug|x64.Build.0 = Debug|Any CPU
+		{E4527CC2-8736-4A79-B693-6E282792B194}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{E4527CC2-8736-4A79-B693-6E282792B194}.Debug|x86.Build.0 = Debug|Any CPU
+		{E4527CC2-8736-4A79-B693-6E282792B194}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E4527CC2-8736-4A79-B693-6E282792B194}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E4527CC2-8736-4A79-B693-6E282792B194}.Release|x64.ActiveCfg = Release|Any CPU
+		{E4527CC2-8736-4A79-B693-6E282792B194}.Release|x64.Build.0 = Release|Any CPU
+		{E4527CC2-8736-4A79-B693-6E282792B194}.Release|x86.ActiveCfg = Release|Any CPU
+		{E4527CC2-8736-4A79-B693-6E282792B194}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -177,5 +191,6 @@ Global
 		{DADB0C53-A83A-4B57-BF81-C1A66778FFBF} = {4F52FD11-658E-A102-6CD3-7D7C16FFA15B}
 		{B2868BB5-A1CA-4E28-88E2-BA001433CE69} = {8535BA8F-DF9C-A316-7699-3D0137456E7C}
 		{173C9B50-1BD5-4640-AF95-0B88DCD9A68B} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
+		{E4527CC2-8736-4A79-B693-6E282792B194} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
 	EndGlobalSection
 EndGlobal

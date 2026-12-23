@@ -47,10 +47,14 @@ through one interface styled after the games' own HUDs.
 ```
 ### 4.1 Projects
 - `src/MechWarrior5.SaveEditor.App` — the WPF app: shell, Mercenaries views, `Clans/` pages, `Localization/`
-  (the `{l:T}` markup extension), `Services/` (art, theme, secondary windows).
+  (the `{l:T}` markup extension), `Services/` (theme, secondary windows).
 - `src/MechWarrior5.SaveEditor.Presentation` — UI strings (`Localization/`, six languages) and the shell, Start, Settings, Company,
   Mechs, Mech Lab, Inventory, Pilots and Factions view models, the Clans view models (`Clans/`), and the settings and
-  seams they use (`Services/`); no WPF, referenced by the app.
+  seams they use (`Services/`, with the 'Mech pictures read from the games' files); no WPF, referenced by the app and the UiHost.
+- `src/MechWarrior5.SaveEditor.UiHost` — the Electron app's headless host (M5SE-T230): `EditorHost` runs the view models on one
+  `EditorThread`, publishes them as state slices (`Slices/`: `shell`, `dialog`, `mercs.*`, `clans.*`; a page's slice is null
+  unless it is on screen) and maps each command to a host method (`Methods/`). Dialogs and the Mech Lab are slices the
+  renderer answers; while one is open every other edit is refused as busy.
 - `src/MechWarrior5.Mercs.SaveEditor.Core`, `src/MechWarrior5.Clans.SaveEditor.Core` — per-game save logic.
 - `shared/src/MechWarrior5.Shared`, `shared/src/MechWarrior5.Shared.Ui` (no WPF: async dialog, picture and settings
   seams), `shared/src/MechWarrior5.Shared.Wpf` — game-neutral code, folded in from the

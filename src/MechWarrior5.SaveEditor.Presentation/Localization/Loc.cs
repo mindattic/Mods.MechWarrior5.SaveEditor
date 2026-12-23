@@ -57,6 +57,18 @@ public sealed class Loc : INotifyPropertyChanged
     public string this[string key] =>
         _current.GetValueOrDefault(key) ?? _english.GetValueOrDefault(key) ?? key;
 
+    /// <summary>Every UI string in the current language, English where it has none; for a UI in another process.</summary>
+    public IReadOnlyDictionary<string, string> Table()
+    {
+        var table = new Dictionary<string, string>(_english);
+        foreach (var (key, text) in _current)
+        {
+            table[key] = text;
+        }
+
+        return table;
+    }
+
     /// <summary>The OS UI language when the editor has it, else English.</summary>
     public static string DefaultLanguage()
     {

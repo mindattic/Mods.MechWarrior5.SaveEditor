@@ -340,7 +340,7 @@ public class RegressionTests
         var catalog = MechCatalog.LoadBuiltIn();
         var data = GameDataScanner.Scan(game!, catalog);
         catalog.Apply(data);
-        using var art = new MechWarrior5.SaveEditor.App.Services.GameArtSource(catalog);
+        using var art = new MechWarrior5.SaveEditor.Presentation.Services.GameArtSource(catalog);
         var withoutArt = catalog.Variants.Where(v => v.ModName is null && !data.MechArt.ContainsKey(v.Asset)).Select(v => v.Asset).ToList();
         var chassis = catalog.Variants.Where(v => v.ModName is null).GroupBy(v => v.ChassisName).Select(g => g.First()).ToList();
         var undecoded = chassis.Where(v => art.GetAsync(new(v.Asset, v.ChassisName)).GetAwaiter().GetResult() is null).Select(v => v.Asset).ToList();
