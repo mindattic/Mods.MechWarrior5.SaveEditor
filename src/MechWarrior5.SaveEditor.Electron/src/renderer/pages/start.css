@@ -1,0 +1,130 @@
+/* Both games' start pages, from StartView.xaml and ClansStartView.xaml. */
+
+.start-columns {
+  display: grid;
+  flex: 1;
+  grid-template-columns: min(30%, 340px) minmax(0, 1fr);
+  gap: 18px;
+  min-height: 0;
+}
+/* The rows go the panel's full width; the space above and below keeps them off its cut corners. */
+.start-columns > .hud-panel,
+.start-clans {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 10px 0 16px;
+}
+.start-heading {
+  display: flex;
+  flex: none;
+  gap: 18px;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 4px 18px 10px;
+}
+.start-heading h2 {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.start-heading .hud-label {
+  flex: none;
+}
+.start-heading__saves {
+  text-transform: uppercase;
+}
+.start-none {
+  padding: 24px 28px;
+}
+.start-none h2 {
+  font-size: 22px;
+}
+.start-none p {
+  margin: 8px 0 0;
+  color: var(--hud-text-muted);
+}
+
+/* A name over its detail. */
+.start-cell {
+  min-width: 0;
+}
+.start-cell__name {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 19px;
+  font-weight: 700;
+}
+.start-cell__name > span:first-child,
+.start-cell__detail {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.start-cell__detail {
+  color: var(--hud-text-muted);
+  font-size: 16px;
+}
+
+/* The campaigns, and the one whose saves are shown. */
+.start-campaigns .ma-listview__row {
+  padding: 0 18px;
+}
+.start-campaigns .start-cell__name {
+  display: block;
+  overflow: hidden;
+  font-size: 21px;
+  text-overflow: ellipsis;
+}
+.hud-rows.start-campaigns .ma-listview__row--selected {
+  box-shadow: inset 4px 0 0 var(--hud-accent);
+}
+
+.start-saves {
+  container-type: inline-size;
+}
+.start-save {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr) 140px 150px 170px;
+  column-gap: 12px;
+  align-items: center;
+  min-width: 0;
+}
+.start-saves .ma-listview__row {
+  padding: 0 18px;
+  border-bottom: 1px solid var(--hud-line);
+}
+.start-fact {
+  font-size: 17px;
+}
+.start-fact .hud-label {
+  font-size: 13px;
+}
+/* In a narrow window the names keep the room. */
+@container (max-width: 640px) {
+  .start-save {
+    grid-template-columns: minmax(0, 1fr) 90px 90px 125px;
+  }
+}
+
+.start-save--clans {
+  grid-template-columns: minmax(0, 1fr) 170px 180px auto;
+}
+.start-save__time {
+  color: var(--hud-text-muted);
+}
+.start-save__kerenskies {
+  color: var(--hud-accent-hot);
+  font-weight: 600;
+}
+.start-clans {
+  flex: 1;
+}
+.start-clans p {
+  max-width: 460px;
+  margin: auto;
+  color: var(--hud-text-muted);
+  font-size: 18px;
+  text-align: center;
+}

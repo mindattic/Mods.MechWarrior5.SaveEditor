@@ -554,3 +554,94 @@
   height: 100%;
   object-fit: contain;
 }
+
+/* A page: its title row (PageHeader), then panels that fill the rest of the window. */
+.hud-page {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 22px 28px;
+}
+.hud-page__header {
+  display: flex;
+  flex: none;
+  gap: 10px;
+  align-items: flex-end;
+  margin-bottom: 14px;
+}
+.hud-page__header h1 {
+  flex: none;
+  margin: 0;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.hud-page__note {
+  flex: 1;
+  min-width: 0;
+  margin: 0 8px 6px;
+  overflow: hidden;
+  color: var(--hud-text-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.hud-page__note span span {
+  color: var(--hud-text-faint);
+}
+
+/* A panel (Panel), with .hud-chamfer: only its cuts take the accent. */
+.hud-panel {
+  --hud-cut: 14px;
+
+  border: 1px solid var(--hud-line);
+  background: var(--hud-panel-gradient);
+}
+.hud-panel::before,
+.hud-panel::after {
+  border-color: var(--hud-accent);
+}
+.hud-panel h2 {
+  margin: 0;
+  color: var(--hud-accent);
+  font-size: 17px;
+  font-weight: 700;
+}
+
+/* A word about a row, beside its name (Chip). */
+.hud-tag {
+  flex: none;
+  height: 20px;
+  padding: 0 6px;
+  border: 1px solid var(--hud-line-bright);
+  background: var(--hud-panel-raised);
+  color: var(--hud-text-muted);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 18px;
+}
+.hud-tag--accent {
+  border-color: var(--hud-accent);
+  background: var(--hud-accent-wash);
+  color: var(--hud-accent-hot);
+}
+
+/* A kit list on a panel (List.Rows): no frame of its own, the HUD's colours for its rows. */
+.hud-rows.ma-listview {
+  flex: 1;
+  border: 0;
+  background: transparent;
+}
+.hud-rows .ma-listview__row {
+  cursor: pointer;
+}
+.hud-rows .ma-listview__row--selected,
+.hud-rows .ma-listview__row--selected:hover:not(.ma-listview__row--disabled) {
+  background: var(--hud-accent-wash);
+}
+.ma-kit .hud-rows.ma-listview:focus-visible {
+  outline: none;
+}
+.hud-rows.ma-listview:focus-visible .ma-listview__row--active {
+  outline: 1px solid var(--hud-accent-hot);
+  outline-offset: -1px;
+}

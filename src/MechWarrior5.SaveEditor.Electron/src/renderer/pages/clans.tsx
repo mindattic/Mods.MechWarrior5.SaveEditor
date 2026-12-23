@@ -1,10 +1,11 @@
 import type { ReactNode } from "react";
 import type { ClansPage } from "../shell/slices";
+import { ClansStartPage } from "./clans/ClansStartPage";
 import { PagePlaceholder } from "./PagePlaceholder";
 
 /** Every Clans page; each placeholder goes when its page is built. */
 const pages: Record<ClansPage, () => ReactNode> = {
-  start: () => <PagePlaceholder title="campaigns" />,
+  start: ClansStartPage,
   resources: () => <PagePlaceholder title="resources" />,
   mechs: () => <PagePlaceholder title="mechs" />,
   inventory: () => <PagePlaceholder title="inventory" />,
