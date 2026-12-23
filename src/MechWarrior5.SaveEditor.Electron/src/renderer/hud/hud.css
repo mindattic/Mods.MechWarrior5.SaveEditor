@@ -26,7 +26,8 @@
 
 /* Cuts the top-left and bottom-right corners by --hud-cut. The clip takes the element's 1px border off there, so the
    pseudo-elements draw it back along each cut, in whatever colour the border has now. */
-.hud-chamfer {
+.hud-chamfer,
+.hud-tabs .ma-tab {
   --hud-cut: 8px;
   --hud-cut-tl: var(--hud-cut);
   --hud-cut-br: var(--hud-cut);
@@ -42,7 +43,9 @@
   );
 }
 .hud-chamfer::before,
-.hud-chamfer::after {
+.hud-chamfer::after,
+.hud-tabs .ma-tab::before,
+.hud-tabs .ma-tab::after {
   position: absolute;
   height: 0;
   border: 0 solid;
@@ -51,14 +54,16 @@
   transform: rotate(-45deg);
   pointer-events: none;
 }
-.hud-chamfer::before {
+.hud-chamfer::before,
+.hud-tabs .ma-tab::before {
   top: calc(var(--hud-cut-tl) - 1px);
   left: -1px;
   width: calc(var(--hud-cut-tl) * 1.4142);
   border-top-width: 1px;
   transform-origin: 0 0;
 }
-.hud-chamfer::after {
+.hud-chamfer::after,
+.hud-tabs .ma-tab::after {
   right: -1px;
   bottom: calc(var(--hud-cut-br) - 1px);
   width: calc(var(--hud-cut-br) * 1.4142);
@@ -101,6 +106,30 @@
 }
 .hud-btn--command:active:not(:disabled) {
   background: var(--hud-accent);
+}
+
+/* Removes or discards something (Button.Danger). */
+.hud-btn--danger {
+  --ma-btn-fg: var(--hud-danger);
+  --ma-btn-border: #e4573d66;
+}
+
+/* Text that acts (Button.Link). */
+.hud-btn--link {
+  --ma-btn-height: auto;
+  --ma-btn-pad-x: 0;
+  --ma-btn-bg: transparent;
+  --ma-btn-fg: var(--hud-accent);
+  --ma-btn-hover-fg: var(--hud-accent-hot);
+
+  border: 0;
+}
+.hud-btn--link:active:not(:disabled) {
+  background: transparent;
+}
+.ma-kit .hud-btn--link:focus-visible {
+  outline: 1px solid var(--hud-accent-hot);
+  outline-offset: 3px;
 }
 
 /* A page in the sidebar (Nav.Item); the open one has aria-current. */
@@ -149,6 +178,12 @@
   font-size: 16px;
 }
 
+/* A filter that is on or off (Toggle.Chip). */
+.hud-btn--chip {
+  --hud-cut: 6px;
+  --ma-btn-pad-x: 12px;
+}
+
 /* A window button (Button.Chrome). */
 .hud-btn--caption {
   --ma-btn-height: 30px;
@@ -168,4 +203,354 @@
 .ma-kit .hud-btn--caption:focus-visible {
   outline: 1px solid var(--hud-accent-hot);
   outline-offset: -1px;
+}
+
+/* Text, number and combo boxes: the implicit TextBox and ComboBox styles, so every field of the kit has them. */
+:root[data-game] .ma-field {
+  border-color: var(--hud-line);
+  border-bottom-width: 2px;
+  background: var(--hud-void);
+  color: var(--hud-text);
+}
+:root[data-game] .ma-field:hover {
+  border-color: var(--hud-line-bright);
+}
+:root[data-game] .ma-field:focus-within,
+:root[data-game] .ma-select:focus-visible,
+:root[data-game] .ma-select--open {
+  border-color: var(--hud-accent);
+  box-shadow: none;
+}
+:root[data-game] .ma-field--invalid {
+  border-color: var(--hud-danger);
+}
+:root[data-game] .ma-field--disabled {
+  opacity: 0.45;
+}
+:root[data-game] .ma-field__input {
+  font-size: 18px;
+  font-weight: 600;
+}
+:root[data-game] .ma-field__input::placeholder,
+:root[data-game] .ma-select__value--placeholder {
+  color: var(--hud-text-faint);
+  font-weight: 500;
+}
+/* HudNumber's, without the stepper. */
+.ma-field > .hud-number {
+  padding-right: 8px;
+  text-align: center;
+}
+:root[data-game] .ma-select {
+  font-weight: 600;
+}
+:root[data-game] .ma-select__chevron {
+  color: var(--hud-accent);
+}
+.ma-select__popover {
+  padding: 0;
+  border-color: var(--hud-accent);
+  background: var(--hud-panel-raised);
+}
+.ma-select__popover .ma-listbox__option {
+  padding: 6px 10px;
+}
+.ma-select__popover .ma-listbox__option--active {
+  background: var(--hud-accent-wash);
+}
+.ma-select__popover .ma-listbox__option--selected {
+  color: var(--hud-accent-hot);
+  box-shadow: none;
+}
+
+/* Tabs that look like the filter chips, as the Mech Lab's. */
+.hud-tabs {
+  border: 0;
+  background: transparent;
+}
+.hud-tabs .ma-tabstrip__list {
+  gap: 6px;
+}
+.hud-tabs .ma-tab {
+  --hud-cut: 6px;
+
+  height: 30px;
+  padding: 0 12px;
+  border: 1px solid var(--hud-line);
+  background: var(--hud-panel);
+  font-weight: 700;
+}
+.hud-tabs .ma-tab:hover:not(.ma-tab--disabled) {
+  border-color: var(--hud-accent-dim);
+  background: var(--hud-panel);
+}
+.hud-tabs .ma-tab--selected,
+.hud-tabs .ma-tab--selected:hover:not(.ma-tab--disabled) {
+  border-color: var(--hud-accent);
+  background: var(--hud-accent-wash);
+  box-shadow: none;
+  color: var(--hud-accent-hot);
+}
+.ma-kit .hud-tabs .ma-tab:focus-visible {
+  border-color: var(--hud-accent-hot);
+  outline: none;
+}
+
+/* Message box (MessageDialog.xaml), in the colour of its tone. */
+.hud-tone--info {
+  --hud-tone: var(--hud-info);
+}
+.hud-tone--success {
+  --hud-tone: var(--hud-ok);
+}
+.hud-tone--warning {
+  --hud-tone: var(--hud-accent);
+}
+.hud-tone--error {
+  --hud-tone: var(--hud-danger);
+}
+.hud-dialog.ma-modal {
+  --hud-cut: 18px;
+
+  max-width: 560px;
+  max-height: min(100%, 720px);
+  border-color: var(--hud-tone);
+  background: var(--hud-panel);
+}
+.hud-dialog::before {
+  border-top-width: 3px;
+}
+.hud-dialog::after {
+  border-bottom-width: 3px;
+}
+.hud-dialog .ma-modal__header {
+  padding: 20px 26px 0;
+}
+.hud-dialog .ma-modal__title {
+  padding-left: 10px;
+  border-left: 6px solid var(--hud-tone);
+  font-size: 26px;
+  line-height: 1;
+}
+.hud-dialog .ma-modal__body {
+  padding: 12px 26px 0;
+  line-height: 1.3;
+}
+.hud-dialog .ma-modal__footer {
+  gap: 10px;
+  padding: 20px 26px 22px;
+  border-top: 0;
+}
+.hud-dialog .ma-modal__footer > .hud-btn {
+  min-width: 110px;
+  text-transform: uppercase;
+}
+.hud-dialog__message {
+  margin: 0;
+  font-size: 18px;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.hud-dialog__section {
+  margin-top: 18px;
+}
+.hud-dialog__section h3 {
+  margin: 0 0 4px;
+  color: var(--hud-tone);
+  font-size: 16px;
+  font-weight: 700;
+}
+.hud-dialog__section ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.hud-dialog__section li {
+  position: relative;
+  padding: 1px 0 1px 14px;
+  color: var(--hud-text-muted);
+  font-size: 17px;
+  overflow-wrap: anywhere;
+}
+.hud-dialog__section li::before {
+  position: absolute;
+  top: calc(1px + 0.65em - 2px);
+  left: 2px;
+  width: 4px;
+  height: 4px;
+  background: var(--hud-tone);
+  content: "";
+}
+
+/* A list of rows to tick (List.Rows and List.Row). The page gives it a height, and may give .hud-checklist__cells a
+   grid that its headings and rows share. */
+.hud-checklist {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.hud-checklist__head {
+  display: flex;
+  flex: none;
+  gap: 10px;
+  align-items: center;
+  /* As far in as the rows' cells, which stop before the scroll bar. */
+  padding: 4px 18px 6px 10px;
+  color: var(--hud-text-muted);
+  font-size: 15px;
+  font-weight: 600;
+}
+.hud-checklist__cells {
+  flex: 1;
+  min-width: 0;
+}
+.hud-checklist__foot {
+  display: flex;
+  flex: none;
+  gap: 8px;
+  align-items: center;
+  padding: 12px 16px;
+  border-top: 1px solid var(--hud-line);
+}
+.hud-checklist__count {
+  margin-right: auto;
+  color: var(--hud-text-muted);
+  font-size: 15px;
+  font-weight: 600;
+}
+.hud-checklist__count b {
+  color: var(--hud-accent-hot);
+}
+.hud-checklist .ma-listview {
+  flex: 1;
+  border: 0;
+  background: transparent;
+  scrollbar-gutter: stable;
+}
+.hud-checklist .ma-listview__row {
+  padding: 0 0 2px;
+}
+.hud-checklist .ma-listview__row,
+.hud-checklist .ma-listview__row--selected,
+.hud-checklist .ma-listview__row:hover:not(.ma-listview__row--disabled) {
+  background: transparent;
+  box-shadow: none;
+}
+.hud-checklist__row {
+  display: flex;
+  flex: 1;
+  gap: 10px;
+  align-items: center;
+  min-width: 0;
+  height: 100%;
+  padding: 0 10px;
+  border-bottom: 1px solid var(--hud-line);
+  background: var(--hud-panel);
+}
+.hud-checklist__row:hover {
+  background: var(--hud-panel-raised);
+}
+.ma-listview__row--selected > .hud-checklist__row {
+  background: var(--hud-accent-wash);
+  box-shadow: inset 3px 0 0 var(--hud-accent);
+}
+.ma-kit .hud-checklist .ma-listview:focus-visible,
+.hud-checklist .ma-listview:focus-visible .ma-listview__row--active {
+  outline: none;
+}
+.ma-listview:focus-visible .ma-listview__row--active > .hud-checklist__row {
+  outline: 1px solid var(--hud-accent-hot);
+  outline-offset: -1px;
+}
+
+/* Check boxes: the kit's, and the one a check list's row draws. */
+:root[data-game] .ma-check__box,
+.hud-checklist__box {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+:root[data-game] .ma-check__input {
+  border-color: var(--hud-line-bright);
+  background: var(--hud-void);
+}
+:root[data-game] .ma-check--checked .ma-check__input,
+:root[data-game] .ma-check--mixed .ma-check__input {
+  border-color: var(--hud-accent-hot);
+  background: var(--hud-accent);
+}
+:root[data-game] .ma-check:hover .ma-check__input {
+  border-color: var(--hud-accent);
+}
+.hud-checklist__box {
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--hud-line-bright);
+  background: var(--hud-void);
+  color: var(--hud-void);
+}
+.hud-checklist__box .hud-glyph {
+  stroke-width: 2.4;
+}
+.hud-checklist__row:hover > .hud-checklist__box {
+  border-color: var(--hud-accent);
+}
+.ma-listview__row--selected .hud-checklist__box {
+  border-color: var(--hud-accent-hot);
+  background: var(--hud-accent);
+}
+
+/* A 'Mech picture (Button.Picture), as large as the page makes it. */
+.hud-picture {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.hud-btn--picture {
+  --ma-btn-height: auto;
+  --ma-btn-pad-x: 1px;
+  --ma-btn-bg: transparent;
+  --ma-btn-border: transparent;
+}
+.hud-btn--picture:active:not(:disabled) {
+  background: transparent;
+}
+.hud-btn--picture > .ma-btn__label,
+.hud-picture img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* The picture shown large (MechArtLightbox.xaml): as tall as the window allows. */
+.hud-lightbox.ma-modal {
+  position: relative;
+  max-width: 1100px;
+  border-color: var(--hud-accent);
+  background: var(--hud-panel);
+}
+.hud-lightbox .ma-modal__title {
+  padding-right: 40px;
+  font-size: 24px;
+}
+.hud-lightbox__close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+}
+.hud-lightbox__picture {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: clamp(240px, 100vh - 200px, 760px);
+  padding: 8px;
+  background: var(--hud-void);
+  color: var(--hud-text-muted);
+  font-size: 17px;
+}
+.hud-lightbox__picture img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }

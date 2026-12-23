@@ -154,20 +154,6 @@
 }
 .editor-sidebar__name.ma-field {
   margin: 4px 0 10px;
-  border-color: var(--hud-line);
-  border-bottom-width: 2px;
-  background: var(--hud-void);
-}
-.editor-sidebar__name.ma-field:hover {
-  border-color: var(--hud-line-bright);
-}
-.editor-sidebar__name.ma-field:focus-within {
-  border-color: var(--hud-accent);
-  box-shadow: none;
-}
-.editor-sidebar__name .ma-field__input {
-  font-size: 18px;
-  font-weight: 600;
 }
 .editor-sidebar__hint {
   margin-top: 4px;

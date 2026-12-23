@@ -1,6 +1,8 @@
 import { ConnectionBanner } from "@mindattic/electron-shell";
 import { useEffect, useLayoutEffect } from "react";
 import { host } from "../host";
+import { HostDialogs } from "../hud/HostDialogs";
+import { MechArtLightbox } from "../hud/MechArtLightbox";
 import { LocProvider } from "../loc";
 import { ClansShell } from "./ClansShell";
 import { EditorTitleBar } from "./EditorTitleBar";
@@ -25,12 +27,15 @@ export function EditorWindow() {
 
   return (
     <LocProvider language={shell?.language}>
-      <div className="editor-window">
-        <EditorTitleBar game={game} open={open} />
-        <ConnectionBanner />
-        {game === "mercs" && mercs && <MercsShell main={mercs} />}
-        {game === "clans" && clans && <ClansShell main={clans} />}
-      </div>
+      <MechArtLightbox>
+        <div className="editor-window">
+          <EditorTitleBar game={game} open={open} />
+          <ConnectionBanner />
+          {game === "mercs" && mercs && <MercsShell main={mercs} />}
+          {game === "clans" && clans && <ClansShell main={clans} />}
+        </div>
+      </MechArtLightbox>
+      <HostDialogs />
     </LocProvider>
   );
 }
