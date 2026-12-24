@@ -1,0 +1,169 @@
+/* The Mech Lab, from LoadoutEditorWindow.xaml: a header band, the open tab's panel scrolling inside, a footer band. */
+
+.ma-modal__backdrop:has(> .lab) {
+  padding: 28px;
+}
+.lab.ma-modal {
+  --hud-cut: 18px;
+
+  width: 100%;
+  max-width: 1080px;
+  height: min(100%, 800px);
+  border-color: var(--hud-accent);
+  outline: none;
+  background: var(--hud-base);
+}
+.lab > .ma-modal__body {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+}
+
+.lab-head {
+  display: flex;
+  flex: none;
+  gap: 14px;
+  align-items: center;
+  height: 86px;
+  padding: 0 18px;
+  border-bottom: 1px solid var(--hud-line);
+  background: var(--hud-void);
+}
+.lab-portrait {
+  flex: none;
+  width: 84px;
+  height: 64px;
+  background: var(--hud-panel);
+  color: var(--hud-text-muted);
+}
+.lab-title {
+  flex: 1;
+  min-width: 0;
+}
+.lab-title > h2 {
+  margin: 0;
+  overflow: hidden;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.lab-head > .hud-tabs {
+  flex: none;
+  align-self: flex-end;
+  margin-bottom: 14px;
+}
+
+.lab-panel {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  margin: 18px 20px;
+  padding: 10px 0;
+}
+.lab-panel[hidden] {
+  display: none;
+}
+/* The rows share its columns, so each is as wide as its widest cell. */
+.lab-scroll {
+  display: grid;
+  flex: 1;
+  align-content: start;
+  min-height: 0;
+  padding: 0 20px;
+  overflow: auto;
+}
+.lab-weapons .lab-scroll {
+  grid-template-columns: minmax(150px, max-content) max-content minmax(0, 1fr) max-content;
+}
+.lab-equipment .lab-scroll {
+  grid-template-columns: minmax(150px, max-content) minmax(150px, max-content) minmax(0, 1fr);
+}
+.lab-armor .lab-scroll {
+  grid-template-columns: minmax(200px, max-content) 130px 130px minmax(0, 1fr);
+}
+.lab-row {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  column-gap: 20px;
+  align-items: center;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--hud-line);
+}
+.lab-row--head {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  padding: 4px 0 8px;
+  background: var(--hud-panel);
+}
+.lab-place {
+  font-size: 18px;
+}
+.lab-hardpoint {
+  color: var(--hud-accent-hot);
+  text-align: center;
+}
+.lab-slot {
+  color: var(--hud-text-muted);
+}
+.lab-groups {
+  display: flex;
+  gap: 8px;
+}
+
+.lab-points {
+  width: 110px;
+}
+.lab-total {
+  display: grid;
+  grid-template-columns: 90px auto 1fr;
+  gap: 12px;
+  color: var(--hud-text-muted);
+  font-size: 18px;
+  font-weight: 600;
+}
+.lab-total > :first-child {
+  text-align: right;
+}
+.lab-total--over {
+  color: var(--hud-danger);
+}
+
+.lab-traits p {
+  margin: 8px 0 10px;
+  color: var(--hud-text-muted);
+}
+.lab-traits .trait-box p {
+  margin: 2px 0 0;
+}
+
+.lab > .ma-modal__footer {
+  gap: 8px;
+  align-items: center;
+  padding: 14px 20px;
+  border-top-color: var(--hud-line);
+  background: var(--hud-void);
+}
+.lab-note {
+  flex: 1;
+  padding: 0 8px;
+  color: var(--hud-text-muted);
+  line-height: 1.2;
+  text-align: right;
+}
+.lab #CancelLab {
+  min-width: 110px;
+}
+.lab #ApplyLab {
+  min-width: 130px;
+}
+
+/* Above the footer: a toast that says why a number was refused would otherwise come up under the click on its buttons. */
+:root:has(.lab) .ma-toast-host--bottom-end {
+  bottom: calc(max(28px, (100vh - 800px) / 2) + 80px);
+}

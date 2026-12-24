@@ -5,6 +5,7 @@ import { useLoc } from "../loc";
 import { Glyph } from "./Glyph";
 import { ShowMechArt, useMechPicture, type ArtRef } from "./MechArt";
 import { sarnaPage } from "./sarna";
+import { useTopModal } from "./useTopModal";
 
 /** Holds the window's one lightbox, for every MechArt inside. */
 export function MechArtLightbox({ children }: { readonly children: ReactNode }) {
@@ -29,11 +30,13 @@ export function MechArtLightbox({ children }: { readonly children: ReactNode }) 
 function Lightbox({ art, onClose }: { readonly art: ArtRef; readonly onClose: () => void }) {
   const t = useLoc();
   const shell = usePlatform();
+  const modal = useTopModal();
   const { url } = useMechPicture(art);
   const page = sarnaPage(art.sarna);
   return (
     <Modal
       open
+      ref={modal}
       className="hud-lightbox"
       title={art.chassis}
       showClose={false}

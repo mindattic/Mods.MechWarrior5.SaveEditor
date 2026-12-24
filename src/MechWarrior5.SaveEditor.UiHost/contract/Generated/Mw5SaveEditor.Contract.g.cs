@@ -641,20 +641,30 @@ public enum HardpointName
     [JsonStringEnumMemberName("melee")] Melee,
 }
 
+/// <param name="Id">New when a stock or imported loadout replaces the rows, and what they can take with them.</param>
+/// <param name="Option">The fitted item's place in the slot's options.</param>
 public sealed record WeaponSlotSlice(
+    [property: JsonPropertyName("id")] string Id,
     [property: JsonPropertyName("slot")] string Slot,
     [property: JsonPropertyName("location")] string Location,
     [property: JsonPropertyName("class")] HardpointName Class,
     [property: JsonPropertyName("classLabel")] string ClassLabel,
     [property: JsonPropertyName("fitted")] string Fitted,
+    [property: JsonPropertyName("option")] long Option,
     [property: JsonPropertyName("groups")] IReadOnlyList<bool> Groups);
 
+/// <param name="Id">New when a stock or imported loadout replaces the rows, and what they can take with them.</param>
+/// <param name="Option">The fitted item's place in the slot's options.</param>
 public sealed record EquipmentSlotSlice(
+    [property: JsonPropertyName("id")] string Id,
     [property: JsonPropertyName("part")] string Part,
     [property: JsonPropertyName("slot")] string Slot,
-    [property: JsonPropertyName("fitted")] string Fitted);
+    [property: JsonPropertyName("fitted")] string Fitted,
+    [property: JsonPropertyName("option")] long Option);
 
+/// <param name="Id">New when a stock or imported loadout replaces the rows, and what they can take with them.</param>
 public sealed record ArmorSlice(
+    [property: JsonPropertyName("id")] string Id,
     [property: JsonPropertyName("label")] string Label,
     [property: JsonPropertyName("hasRear")] bool HasRear,
     [property: JsonPropertyName("front")] long Front,

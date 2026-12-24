@@ -59,11 +59,13 @@ through one interface styled after the games' own HUDs.
   named on the command line; the renderer's typed hooks (`src/renderer/host.ts`) read the UiHost's own contract. `src/renderer/hud/` has the
   pieces both games' pages share: `HostDialogs` answers the `dialog` slice (anything but a chosen answer is Cancel),
   `CheckList` (the pilots page ticks pilots for batch edits, which WPF doesn't; the mechs page's view model unticks what a filter hides),
+  `useTopModal` (a modal opened over another makes the one below inert, or their focus traps would fight),
   `MechArt` with its lightbox, the fields (`HudNumber` refuses anything but a whole number, as WPF does; the view
   model limits it) and the button variants. The UiHost refuses a settings folder
   that is missing or isn't the game's (`SaveFolderProblem`, `GameFolderProblem`) before it is remembered. The close guard (`shell/exitCheck.ts`,
   `src/main/closeGuard.ts`) asks about unsaved changes before the window closes, and warns when the UiHost doesn't answer. The
-  only web address it opens is `https://www.sarna.net` (`externalLinks` in `src/main/index.ts`, `hud/sarna.ts`). The kit
+  only web address it opens is `https://www.sarna.net` (`externalLinks` in `src/main/index.ts`, `hud/sarna.ts`). The
+  Mech Lab (`pages/mercs/MechLab.tsx`) is a modal over the mechs page: the UiHost holds its changes until Apply. The kit
   is packed into `kit/` by MindAttic.Components' `electron/tools/publish-kit.ps1`.
 - `src/MechWarrior5.Mercs.SaveEditor.Core`, `src/MechWarrior5.Clans.SaveEditor.Core` — per-game save logic.
 - `shared/src/MechWarrior5.Shared`, `shared/src/MechWarrior5.Shared.Ui` (no WPF: async dialog, picture and settings

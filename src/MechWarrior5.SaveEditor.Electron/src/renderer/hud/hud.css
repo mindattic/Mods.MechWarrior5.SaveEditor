@@ -643,3 +643,10 @@
   outline: 1px solid var(--hud-accent-hot);
   outline-offset: -1px;
 }
+
+/* A combo box and the button that acts on its choice. */
+.hud-pick {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(76px, auto);
+  gap: 8px;
+}

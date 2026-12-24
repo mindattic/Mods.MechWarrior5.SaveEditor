@@ -77,8 +77,11 @@ public static class MercsSlices
 
     public static LabSlice Of(LoadoutEditorViewModel vm) => new(
         vm.Title, vm.Initials, SharedSlices.Art(vm.Art), vm.Tab.As<LabTab>(), vm.HasStock,
-        [.. vm.Weapons.Select(w => new WeaponSlotSlice(w.Slot, w.Location, w.Class.As<HardpointName>(), w.ClassLabel, w.Selected.Label, w.Groups))],
-        [.. vm.Equipment.Select(e => new EquipmentSlotSlice(e.PartLabel, e.SlotLabel, e.Selected.Label))],
-        [.. vm.Armor.Select(a => new ArmorSlice(a.Label, a.HasRear, a.Front, a.Rear, a.Max, a.IsOverMax))],
+        [.. vm.Weapons.Select(w => new WeaponSlotSlice(RowIds.Of(w), w.Slot, w.Location, w.Class.As<HardpointName>(), w.ClassLabel, w.Selected.Label,
+            OptionOf(w.Options, w.Selected), w.Groups))],
+        [.. vm.Equipment.Select(e => new EquipmentSlotSlice(RowIds.Of(e), e.PartLabel, e.SlotLabel, e.Selected.Label, OptionOf(e.Options, e.Selected)))],
+        [.. vm.Armor.Select(a => new ArmorSlice(RowIds.Of(a), a.Label, a.HasRear, a.Front, a.Rear, a.Max, a.IsOverMax))],
         SharedSlices.Choices(vm.Traits), SharedSlices.Choices(vm.TraitChoices), vm.TraitToAdd?.Asset);
+
+    private static int OptionOf(IReadOnlyList<ItemOption> options, ItemOption fitted) => options.TakeWhile(o => o != fitted).Count();
 }

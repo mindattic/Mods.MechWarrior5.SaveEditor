@@ -4441,6 +4441,10 @@
               "items": {
                 "type": "object",
                 "properties": {
+                  "id": {
+                    "type": "string",
+                    "description": "New when a stock or imported loadout replaces the rows, and what they can take with them."
+                  },
                   "slot": {
                     "type": "string"
                   },
@@ -4465,6 +4469,10 @@
                   "fitted": {
                     "type": "string"
                   },
+                  "option": {
+                    "type": "integer",
+                    "description": "The fitted item's place in the slot's options."
+                  },
                   "groups": {
                     "type": "array",
                     "items": {
@@ -4473,11 +4481,13 @@
                   }
                 },
                 "required": [
+                  "id",
                   "slot",
                   "location",
                   "class",
                   "classLabel",
                   "fitted",
+                  "option",
                   "groups"
                 ],
                 "additionalProperties": false
@@ -4488,6 +4498,10 @@
               "items": {
                 "type": "object",
                 "properties": {
+                  "id": {
+                    "type": "string",
+                    "description": "New when a stock or imported loadout replaces the rows, and what they can take with them."
+                  },
                   "part": {
                     "type": "string"
                   },
@@ -4496,12 +4510,18 @@
                   },
                   "fitted": {
                     "type": "string"
+                  },
+                  "option": {
+                    "type": "integer",
+                    "description": "The fitted item's place in the slot's options."
                   }
                 },
                 "required": [
+                  "id",
                   "part",
                   "slot",
-                  "fitted"
+                  "fitted",
+                  "option"
                 ],
                 "additionalProperties": false
               }
@@ -4511,6 +4531,10 @@
               "items": {
                 "type": "object",
                 "properties": {
+                  "id": {
+                    "type": "string",
+                    "description": "New when a stock or imported loadout replaces the rows, and what they can take with them."
+                  },
                   "label": {
                     "type": "string"
                   },
@@ -4531,6 +4555,7 @@
                   }
                 },
                 "required": [
+                  "id",
                   "label",
                   "hasRear",
                   "front",

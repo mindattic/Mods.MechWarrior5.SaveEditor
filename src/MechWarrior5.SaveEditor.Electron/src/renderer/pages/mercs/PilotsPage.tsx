@@ -5,10 +5,10 @@ import type contract from "../../../../contract";
 import { host, useHostCommand } from "../../host";
 import { CheckList } from "../../hud/CheckList";
 import { HudCombo, HudNumber, type Choice } from "../../hud/fields";
-import { Glyph } from "../../hud/Glyph";
 import { PageHeader } from "../../hud/PageHeader";
 import { useLoc } from "../../loc";
 import { useFolderBox } from "../useFolderBox";
+import { TraitBox } from "./TraitBox";
 
 type Pilots = NonNullable<StateOf<typeof contract, "mercs.pilots">>;
 type PilotRow = Pilots["pilots"][number];
@@ -270,7 +270,7 @@ function Appearance({ pilot }: PartProps) {
       <label className="hud-label" htmlFor="Persona">
         {t("persona_preset_name_callsign_portrait_voice")}
       </label>
-      <div className="pilots-pick">
+      <div className="hud-pick">
         <HudCombo
           id="Persona"
           choices={pilot.personas}
@@ -294,38 +294,16 @@ function Traits({ pilot }: PartProps) {
   return (
     <>
       <h3>{t("pilot_traits")}</h3>
-      <ul id="PilotTraits" className="hud-panel hud-chamfer pilots-traits">
-        {pilot.traits.length === 0 && <li className="pilots-traits__none">{t("pilot_has_no_traits")}</li>}
-        {pilot.traits.map(({ key, label, description }, index) => (
-          <li key={index}>
-            <div>
-              <b>{label}</b>
-              {description && <p>{description}</p>}
-            </div>
-            <Button
-              variant="hud-link"
-              title={t("remove_trait")}
-              aria-label={`${t("remove_trait")} ${label}`}
-              onClick={() => void remove({ asset: key })}
-            >
-              <Glyph name="close" size={11} />
-            </Button>
-          </li>
-        ))}
-      </ul>
-      <div className="pilots-pick">
-        <HudCombo
-          id="TraitToAdd"
-          aria-label={t("pick_a_trait_to_add")}
-          choices={pilot.traitChoices}
-          value={pilot.traitToAdd}
-          placeholder={t("pick_a_trait_to_add")}
-          onValueChange={(traitToAdd) => void edit({ traitToAdd })}
-        />
-        <Button id="AddTrait" variant="hud" onClick={() => void add({})}>
-          {t("add")}
-        </Button>
-      </div>
+      <TraitBox
+        id="PilotTraits"
+        traits={pilot.traits}
+        emptyText={t("pilot_has_no_traits")}
+        choices={pilot.traitChoices}
+        traitToAdd={pilot.traitToAdd}
+        onPick={(traitToAdd) => void edit({ traitToAdd })}
+        onAdd={() => void add({})}
+        onRemove={(asset) => void remove({ asset })}
+      />
     </>
   );
 }

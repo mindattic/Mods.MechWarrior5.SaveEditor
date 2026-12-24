@@ -1,0 +1,37 @@
+/* The traits of a pilot or a 'Mech (TraitBox). */
+
+.hud-panel.trait-box {
+  margin: 6px 0 8px;
+  padding: 8px 0;
+  list-style: none;
+}
+.trait-box > li {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--hud-line);
+  background: var(--hud-panel);
+}
+.trait-box > li > div {
+  flex: 1;
+  min-width: 0;
+}
+.trait-box b {
+  font-size: 17px;
+}
+.trait-box p {
+  margin: 2px 0 0;
+  color: var(--hud-text-muted);
+  font-size: 15px;
+}
+.trait-box .hud-btn {
+  flex: none;
+  width: 28px;
+  height: 28px;
+}
+.trait-box > .trait-box__none {
+  border: 0;
+  background: transparent;
+  color: var(--hud-text-muted);
+}

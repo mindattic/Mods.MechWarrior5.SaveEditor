@@ -6,12 +6,11 @@ import { host, useHostCommand } from "../../host";
 import { CheckList } from "../../hud/CheckList";
 import { HudCombo, HudNumber } from "../../hud/fields";
 import { Glyph } from "../../hud/Glyph";
-import type { DialogRequest } from "../../hud/hostDialog";
 import { MechArt } from "../../hud/MechArt";
-import { MessageDialog } from "../../hud/MessageDialog";
 import { PageHeader } from "../../hud/PageHeader";
 import { sarnaPage } from "../../hud/sarna";
 import { useLoc } from "../../loc";
+import { MechLab } from "./MechLab";
 
 type Mechs = NonNullable<StateOf<typeof contract, "mercs.mechs">>;
 type HangarMech = Mechs["hangar"][number];
@@ -36,7 +35,7 @@ export function MechsPage() {
         <Hangar mechs={mechs} />
         <Requisition mechs={mechs} />
       </div>
-      <LabNotice />
+      <MechLab />
     </div>
   );
 }
@@ -411,24 +410,4 @@ function Names({ mech }: RowPartProps) {
       <span>{mech.subtitle}</span>
     </span>
   );
-}
-
-/**
- * Stands in for the Mech Lab until M5SE-T258 builds it: says so and closes the one the UiHost opened, which would
- * otherwise refuse every other command.
- */
-function LabNotice() {
-  const t = useLoc();
-  const lab = host.useHostState("mercs.lab");
-  const cancel = useHostCommand("mercs.lab.cancel");
-  if (!lab) return null;
-  const request: DialogRequest = {
-    id: "lab",
-    kind: "message",
-    tone: "info",
-    title: t("mech_lab"),
-    message: `${lab.title}\n\n${t("mech_lab_not_built")}`,
-    confirmText: t("close"),
-  };
-  return <MessageDialog request={request} onAnswer={() => void cancel({})} />;
 }

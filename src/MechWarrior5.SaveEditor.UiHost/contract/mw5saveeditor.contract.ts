@@ -365,6 +365,8 @@ const mercsSettings = t
   })
   .named('MercsSettingsSlice');
 
+const labRowId = t.string().describe('New when a stock or imported loadout replaces the rows, and what they can take with them.');
+const fittedOption = t.integer().describe("The fitted item's place in the slot's options.");
 const lab = t
   .object({
     title: t.string(),
@@ -375,19 +377,26 @@ const lab = t
     weapons: t.array(
       t
         .object({
+          id: labRowId,
           slot: t.string(),
           location: t.string(),
           class: t.enum(['unknown', 'energy', 'ballistic', 'missile', 'ams', 'omni', 'melee']).named('HardpointName'),
           classLabel: t.string(),
           fitted: t.string(),
+          option: fittedOption,
           groups: t.array(t.boolean()),
         })
         .named('WeaponSlotSlice'),
     ),
-    equipment: t.array(t.object({ part: t.string(), slot: t.string(), fitted: t.string() }).named('EquipmentSlotSlice')),
+    equipment: t.array(
+      t
+        .object({ id: labRowId, part: t.string(), slot: t.string(), fitted: t.string(), option: fittedOption })
+        .named('EquipmentSlotSlice'),
+    ),
     armor: t.array(
       t
         .object({
+          id: labRowId,
           label: t.string(),
           hasRear: t.boolean(),
           front: t.integer(),

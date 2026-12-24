@@ -184,46 +184,6 @@
 .pilots-salary {
   width: 160px;
 }
-.pilots-pick {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(76px, auto);
-  gap: 8px;
-}
-
-.pilots-detail .pilots-traits {
-  margin: 6px 0 8px;
-  padding: 8px 0;
-}
-.pilots-traits > li {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  padding: 8px 14px;
-  border-bottom: 1px solid var(--hud-line);
-  background: var(--hud-panel);
-}
-.pilots-traits > li > div {
-  flex: 1;
-  min-width: 0;
-}
-.pilots-traits b {
-  font-size: 17px;
-}
-.pilots-traits p {
-  margin: 2px 0 0;
-  color: var(--hud-text-muted);
-  font-size: 15px;
-}
-.pilots-traits .hud-btn {
-  flex: none;
-  width: 28px;
-  height: 28px;
-}
-.pilots-traits > .pilots-traits__none {
-  border: 0;
-  background: transparent;
-  color: var(--hud-text-muted);
-}
 
 .pilots-skill {
   display: grid;

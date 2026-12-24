@@ -1,6 +1,7 @@
 import { Button, cx, Modal } from "@mindattic/electron-react";
 import { useEffect, useRef } from "react";
 import type { DialogChoice, DialogRequest } from "./hostDialog";
+import { useTopModal } from "./useTopModal";
 
 export interface MessageDialogProps {
   /** A message, confirm or saveChanges request; its texts come in the chosen language. */
@@ -15,22 +16,27 @@ export interface MessageDialogProps {
 export function MessageDialog({ request, onAnswer }: MessageDialogProps) {
   const { kind, title, tone, message, sections = [], confirmText, discardText, cancelText } = request;
   const safe = useRef<HTMLButtonElement>(null);
+  const modal = useTopModal();
   const asks = kind !== "message";
 
   // On the document, not the box: after a click beside it the focus is on neither, and Esc must still cancel.
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape" && !event.repeat) onAnswer("cancel");
+      if (event.key !== "Escape" || event.repeat || modal.current?.inert) return;
+      // Used here: a modal below that hears it next is no longer inert.
+      event.preventDefault();
+      onAnswer("cancel");
     };
     document.addEventListener("keydown", onKeyDown);
     return () => {
       document.removeEventListener("keydown", onKeyDown);
     };
-  }, [onAnswer]);
+  }, [onAnswer, modal]);
 
   return (
     <Modal
       open
+      ref={modal}
       role="alertdialog"
       className={cx("hud-dialog hud-chamfer", `hud-tone--${tone}`)}
       title={title}
