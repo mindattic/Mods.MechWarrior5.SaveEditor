@@ -6,6 +6,7 @@ using MechWarrior5.Clans.SaveEditor.Core.Game;
 using MechWarrior5.Clans.SaveEditor.Core.Saves;
 using MechWarrior5.SaveEditor.Presentation.Localization;
 using MechWarrior5.SaveEditor.Presentation.Services;
+using MechWarrior5.Shared.Unreal;
 
 namespace MechWarrior5.SaveEditor.Presentation.Clans;
 
@@ -456,6 +457,52 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
     }
 
     public bool FolderExists => Directory.Exists(main.SaveFolder);
+
+    /// <summary>
+    /// Why <paramref name="folder"/> can't be the save folder, or null when it can: empty means the default one, which may
+    /// not exist yet. Only looks; choosing a folder never touches the files in it or in the one before.
+    /// </summary>
+    public static string? SaveFolderProblem(string folder)
+    {
+        folder = folder.Trim();
+        if (folder.Length == 0 || string.Equals(folder, SaveLibrary.DefaultFolder, StringComparison.OrdinalIgnoreCase))
+        {
+            return null;
+        }
+
+        return !Path.IsPathFullyQualified(folder) || !Directory.Exists(folder)
+            ? Loc.Text("folder_missing", "There is no folder {0}. Enter the full path of a folder that exists.", folder)
+            : HoldsSaves(folder)
+                ? null
+                : Loc.Text("clans_folder_no_saves", "{0} holds no MechWarrior 5: Clans saves. Enter the folder that has the game's .sav files.", folder);
+    }
+
+    /// <summary>Whether the folder has the load-menu index or a Clans save, which Mercenaries' saves are told from by their archive header.</summary>
+    private static bool HoldsSaves(string folder)
+    {
+        try
+        {
+            return Directory.EnumerateFiles(folder, "UserSaveMetaData*.sav").Any() || Directory.EnumerateFiles(folder, "*_*.sav").Any(IsClansSave);
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+        {
+            return false;
+        }
+    }
+
+    private static bool IsClansSave(string path)
+    {
+        try
+        {
+            using var stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);
+            var head = new byte[5];
+            return stream.ReadAtLeast(head, head.Length, throwOnEndOfStream: false) == head.Length && GzipChunkArchive.IsArchive(head);
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+        {
+            return false;
+        }
+    }
 
     [RelayCommand]
     private void ResetFolder() => SaveFolder = SaveLibrary.DefaultFolder;

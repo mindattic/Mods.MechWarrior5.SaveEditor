@@ -37,6 +37,7 @@ public sealed class MercsMethods(EditorHost editor)
     [HostMethod(Mw5SaveEditorMethodNames.MercsSettingsEdit)]
     public Task SettingsEdit(bool? addonsOff = null, string? gameFolder = null) => On<SettingsViewModel>(vm =>
     {
+        EditorHost.CheckFolder(gameFolder is null ? null : SettingsViewModel.GameFolderProblem(gameFolder), "gameFolder");
         if (addonsOff is { } newAddonsOff)
         {
             vm.AddonsOff = newAddonsOff;
@@ -44,7 +45,7 @@ public sealed class MercsMethods(EditorHost editor)
 
         if (gameFolder is { } newGameFolder)
         {
-            vm.GameFolder = newGameFolder;
+            vm.GameFolder = newGameFolder.Trim();
         }
     });
 
@@ -67,7 +68,12 @@ public sealed class MercsMethods(EditorHost editor)
     public Task SettingsBrowseGameFolder() => On<SettingsViewModel>(vm => EditorHost.Run(vm.BrowseGameFolderCommand));
 
     [HostMethod(Mw5SaveEditorMethodNames.MercsSettingsRescanGame)]
-    public Task SettingsRescanGame() => On<SettingsViewModel>(vm => EditorHost.Run(vm.RescanGameCommand));
+    public Task SettingsRescanGame() => On<SettingsViewModel>(vm =>
+    {
+        // A folder that was right when it was chosen may be gone by now.
+        EditorHost.CheckFolder(SettingsViewModel.GameFolderProblem(vm.GameFolder), "gameFolder");
+        EditorHost.Run(vm.RescanGameCommand);
+    });
 
     private Task Main(Action<MainViewModel> edit) => editor.Edit(shell => edit(shell.Mercs));
 

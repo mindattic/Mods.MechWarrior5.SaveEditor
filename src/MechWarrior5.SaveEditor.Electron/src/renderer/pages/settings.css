@@ -1,0 +1,140 @@
+/* Both games' settings pages, from SettingsView.xaml and ClansSettingsView.xaml. */
+
+/* As long as its panels: the window scrolls it. */
+.settings-page {
+  height: auto;
+  padding-bottom: 28px;
+}
+.settings-panels {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.settings-wide {
+  grid-column: 1 / -1;
+}
+.settings-panels > .hud-panel {
+  padding: 18px 22px;
+}
+.settings-panels p {
+  margin: 12px 0 0;
+  color: var(--hud-text-muted);
+  overflow-wrap: anywhere;
+}
+.settings-panels p + h2 {
+  margin-top: 24px;
+}
+.settings-panels ul {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.settings-panels .hud-label {
+  display: block;
+  margin: 14px 0 4px;
+}
+.settings-panels .hud-label + ul {
+  margin-top: 0;
+}
+.settings-panels .settings-summary {
+  margin-top: 10px;
+  color: var(--hud-text);
+}
+.settings-summary--large {
+  font-size: 18px;
+  font-weight: 600;
+}
+.settings-panels .settings-problem {
+  color: var(--hud-danger);
+}
+.settings-panels .settings-active {
+  color: var(--hud-accent-hot);
+}
+
+.settings-language {
+  width: 240px;
+}
+.settings-folder,
+.settings-buttons {
+  display: flex;
+  gap: 8px;
+}
+.settings-panels h2 + .settings-folder {
+  margin-top: 8px;
+}
+.settings-folder .ma-field {
+  flex: 1;
+  min-width: 0;
+}
+.settings-folder + .hud-btn {
+  margin-top: 10px;
+}
+.settings-buttons {
+  margin-top: 12px;
+}
+
+.settings-heading {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+.settings-heading h2 {
+  margin-right: auto;
+}
+
+.settings-rows > li {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--hud-line);
+}
+.settings-rows strong {
+  font-size: 18px;
+  font-weight: 700;
+}
+.settings-rows p {
+  margin: 0;
+  font-size: 15px;
+}
+.settings-rows .settings-url {
+  font-size: 14px;
+}
+.settings-lines > li {
+  color: var(--hud-text-muted);
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.settings-lines.settings-problem > li {
+  color: inherit;
+}
+.settings-addon {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.settings-addon > div {
+  flex: 1;
+  min-width: 0;
+}
+.settings-addon > b {
+  color: var(--hud-text-muted);
+}
+.settings-compat {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 12px;
+  align-items: baseline;
+}
+.settings-compat strong {
+  font-size: 16px;
+}
+.settings-compat span {
+  color: var(--hud-text-muted);
+}
+.settings-app {
+  font-size: 18px;
+}
+.settings-panels .settings-app b {
+  color: var(--hud-text);
+}
+.settings-app span {
+  color: var(--hud-accent-hot);
+}

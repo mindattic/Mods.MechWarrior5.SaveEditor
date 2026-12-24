@@ -151,7 +151,11 @@ public sealed class ClansMethods(EditorHost editor)
     public Task InventorySelectNone() => On<InventoryViewModel>(vm => EditorHost.Run(vm.SelectNoneCommand));
 
     [HostMethod(Mw5SaveEditorMethodNames.ClansSettingsSetSaveFolder)]
-    public Task SettingsSetSaveFolder(string folder) => On<SettingsViewModel>(vm => vm.SaveFolder = folder);
+    public Task SettingsSetSaveFolder(string folder) => On<SettingsViewModel>(vm =>
+    {
+        EditorHost.CheckFolder(SettingsViewModel.SaveFolderProblem(folder), "folder");
+        vm.SaveFolder = folder.Trim();
+    });
 
     [HostMethod(Mw5SaveEditorMethodNames.ClansSettingsResetFolder)]
     public Task SettingsResetFolder() => On<SettingsViewModel>(vm => EditorHost.Run(vm.ResetFolderCommand));

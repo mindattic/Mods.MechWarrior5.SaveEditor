@@ -12,6 +12,15 @@ const inEnglish: Translate = (key) => english[key];
 
 const LocContext = createContext<Translate>(inEnglish);
 
+/** A language the strings exist in. */
+export interface Language {
+  readonly code: string;
+  readonly name: string;
+}
+
+const noLanguages: readonly Language[] = [];
+const LanguagesContext = createContext(noLanguages);
+
 /** Reads loc.get's strings for `language`, again each time it changes; English until they arrive. */
 export function LocProvider({
   language,
@@ -32,10 +41,19 @@ export function LocProvider({
 
   const strings = data?.strings;
   const translate = useMemo<Translate>(() => (strings ? (key) => strings[key] ?? english[key] : inEnglish), [strings]);
-  return <LocContext value={translate}>{children}</LocContext>;
+  return (
+    <LocContext value={translate}>
+      <LanguagesContext value={data?.languages ?? noLanguages}>{children}</LanguagesContext>
+    </LocContext>
+  );
 }
 
 /** `const t = useLoc()`, then `t("save_as")`. */
 export function useLoc(): Translate {
   return use(LocContext);
+}
+
+/** The languages to choose from; none until loc.get has answered. */
+export function useLanguages(): readonly Language[] {
+  return use(LanguagesContext);
 }

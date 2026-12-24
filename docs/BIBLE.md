@@ -58,7 +58,9 @@ through one interface styled after the games' own HUDs.
 - `src/MechWarrior5.SaveEditor.Electron` — the Electron app (M5SE-T237), in progress: main starts the UiHost, handing it a save
   named on the command line; the renderer's typed hooks (`src/renderer/host.ts`) read the UiHost's own contract. `src/renderer/hud/` has the
   pieces both games' pages share: `HostDialogs` answers the `dialog` slice (anything but a chosen answer is Cancel),
-  `CheckList`, `MechArt` with its lightbox, the fields and the button variants. The kit
+  `CheckList`, `MechArt` with its lightbox, the fields and the button variants. The UiHost refuses a settings folder
+  that is missing or isn't the game's (`SaveFolderProblem`, `GameFolderProblem`) before it is remembered. The close guard (`shell/exitCheck.ts`,
+  `src/main/closeGuard.ts`) asks about unsaved changes before the window closes, and warns when the UiHost doesn't answer. The kit
   is packed into `kit/` by MindAttic.Components' `electron/tools/publish-kit.ps1`.
 - `src/MechWarrior5.Mercs.SaveEditor.Core`, `src/MechWarrior5.Clans.SaveEditor.Core` — per-game save logic.
 - `shared/src/MechWarrior5.Shared`, `shared/src/MechWarrior5.Shared.Ui` (no WPF: async dialog, picture and settings

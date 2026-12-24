@@ -6,6 +6,7 @@ import "./theme/theme.css";
 import "./hud/hud.css";
 import "./shell/shell.css";
 import "./pages/start.css";
+import "./pages/settings.css";
 import { createBridge } from "@mindattic/electron-react";
 import { defineApp, restoreTheme, ShellRoot } from "@mindattic/electron-shell";
 import { createRoot } from "react-dom/client";

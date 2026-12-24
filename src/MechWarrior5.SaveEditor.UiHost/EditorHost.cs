@@ -109,6 +109,15 @@ public sealed partial class EditorHost(IElectronState state, LaunchArguments lau
         command.Execute(parameter);
     }
 
+    /// <summary>Refuses a folder for the reason given, before anything is changed; null means it can be used.</summary>
+    public static void CheckFolder(string? problem, string field)
+    {
+        if (problem is not null)
+        {
+            throw new HostMethodException(JsonRpcErrorCodes.InvalidParams, problem, new { fields = new[] { field } });
+        }
+    }
+
     /// <summary>
     /// Starts work that may wait for the player, without making the call wait too. async void: a failure is posted to the
     /// editor thread and reaches <see cref="OnUnhandled"/>.

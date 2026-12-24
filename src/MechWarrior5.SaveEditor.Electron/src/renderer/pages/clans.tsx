@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import type { ClansPage } from "../shell/slices";
+import { ClansSettingsPage } from "./clans/ClansSettingsPage";
 import { ClansStartPage } from "./clans/ClansStartPage";
 import { PagePlaceholder } from "./PagePlaceholder";
 
@@ -11,7 +12,7 @@ const pages: Record<ClansPage, () => ReactNode> = {
   inventory: () => <PagePlaceholder title="inventory" />,
   pilots: () => <PagePlaceholder title="pilots" />,
   progress: () => <PagePlaceholder title="progress" />,
-  settings: () => <PagePlaceholder title="settings" />,
+  settings: ClansSettingsPage,
 };
 
 export function ClansPageView({ page }: { readonly page: ClansPage }) {

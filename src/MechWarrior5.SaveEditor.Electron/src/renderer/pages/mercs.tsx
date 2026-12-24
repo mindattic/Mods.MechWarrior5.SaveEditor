@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import type { MercsPage } from "../shell/slices";
+import { SettingsPage } from "./mercs/SettingsPage";
 import { StartPage } from "./mercs/StartPage";
 import { PagePlaceholder } from "./PagePlaceholder";
 
@@ -11,7 +12,7 @@ const pages: Record<MercsPage, () => ReactNode> = {
   inventory: () => <PagePlaceholder title="inventory" />,
   pilots: () => <PagePlaceholder title="pilots" />,
   factions: () => <PagePlaceholder title="factions" />,
-  settings: () => <PagePlaceholder title="settings" />,
+  settings: SettingsPage,
 };
 
 export function MercsPageView({ page }: { readonly page: MercsPage }) {

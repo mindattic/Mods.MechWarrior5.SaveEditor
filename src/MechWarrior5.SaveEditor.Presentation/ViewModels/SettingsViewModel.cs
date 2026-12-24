@@ -3,6 +3,7 @@ using System.Reflection;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using MechWarrior5.Mercs.SaveEditor.Core.Addons;
+using MechWarrior5.Mercs.SaveEditor.Core.Catalog;
 using MechWarrior5.SaveEditor.Presentation.Localization;
 using MechWarrior5.SaveEditor.Presentation.Services;
 
@@ -142,13 +143,36 @@ public sealed partial class SettingsViewModel : ObservableObject
 
     public string SettingsFile => _settings.FilePath;
 
+    /// <summary>
+    /// Why <paramref name="folder"/> can't be the game folder, or null when it can: empty means detect it. A scan given a
+    /// wrong folder would silently read a detected install instead.
+    /// </summary>
+    public static string? GameFolderProblem(string folder)
+    {
+        folder = folder.Trim();
+        return folder.Length == 0 ? null
+            : !Path.IsPathFullyQualified(folder) || !Directory.Exists(folder)
+                ? Loc.Text("folder_missing", "There is no folder {0}. Enter the full path of a folder that exists.", folder)
+            : !File.Exists(Path.Combine(folder, GameInstall.PakRelative))
+                ? Loc.Text("game_folder_wrong", "{0} isn't a MechWarrior 5: Mercenaries folder. Choose the one that contains the MW5Mercs folder, or leave the box empty to detect it.", folder)
+            : null;
+    }
+
     [RelayCommand]
     private async Task BrowseGameFolder()
     {
-        if (await _dialogs.PickFolder(Loc.Text("pick_game_folder", "Pick the MechWarrior 5 Mercenaries folder")) is { } folder)
+        if (await _dialogs.PickFolder(Loc.Text("pick_game_folder", "Pick the MechWarrior 5 Mercenaries folder")) is not { } folder)
         {
-            GameFolder = folder;
+            return;
         }
+
+        if (GameFolderProblem(folder) is { } problem)
+        {
+            await _dialogs.Show(Loc.Text("error", "Error"), problem, DialogTone.Error);
+            return;
+        }
+
+        GameFolder = folder;
     }
 
     [RelayCommand]
