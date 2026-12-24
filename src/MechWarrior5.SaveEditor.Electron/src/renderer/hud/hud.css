@@ -236,9 +236,7 @@
   color: var(--hud-text-faint);
   font-weight: 500;
 }
-/* HudNumber's, without the stepper. */
 .ma-field > .hud-number {
-  padding-right: 8px;
   text-align: center;
 }
 :root[data-game] .ma-select {

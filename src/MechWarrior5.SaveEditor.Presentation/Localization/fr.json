@@ -335,6 +335,8 @@
  "nothing_selected_text": "Cochez les mechs voulus (Maj+clic pour une plage, Ctrl+A pour tout l'affichage), puis ajoutez-les.",
  "nothing_to_remove": "Rien à retirer",
  "nothing_to_remove_text": "Seuls les mechs du stockage à froid peuvent être retirés. Ceux du MechBay restent, vos lances et pilotes y font référence.",
+ "number_too_large": "{0} est un nombre trop grand.",
+ "number_whole": "Saisissez un nombre entier en chiffres uniquement, par exemple 5000.",
  "on_hand": "EN STOCK",
  "open": "OUVRIR",
  "open_on_sarna": "Ouvrir la page technique de ce Mech sur Sarna.net dans le navigateur",

@@ -41,6 +41,15 @@ export function useHostCommand<M extends HostMethodName>(method: M) {
   );
 }
 
+/**
+ * Says why what was typed in a field can't be sent to the UiHost, and counts as a failed command, so that Ctrl+S or
+ * closing from that field stops as it does when the UiHost refuses. `field` is the toast's id.
+ */
+export function refuseEdit(field: string, message: string): void {
+  failures++;
+  toast({ id: field, kind: "error", message });
+}
+
 async function settled(): Promise<void> {
   for (let seen; seen !== latest;) {
     seen = latest;

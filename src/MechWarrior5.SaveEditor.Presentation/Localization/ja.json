@@ -335,6 +335,8 @@
  "nothing_selected_text": "追加したいメックにチェックを入れてください（Shift+クリックで範囲、Ctrl+A で表示中すべて）。",
  "nothing_to_remove": "削除できるものがありません",
  "nothing_to_remove_text": "削除できるのはコールドストレージのメックだけです。メックベイのメックは小隊やパイロットが参照しているため残ります。",
+ "number_too_large": "{0} は大きすぎます。",
+ "number_whole": "5000 のように、数字だけで整数を入力してください。",
  "on_hand": "在庫",
  "open": "開く",
  "open_on_sarna": "このメックの技術ページを Sarna.net でブラウザーに開く",

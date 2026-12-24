@@ -335,6 +335,8 @@
  "nothing_selected_text": "Marca los mechs que quieras (Mayús+clic elige un rango, Ctrl+A todo lo mostrado) y añádelos.",
  "nothing_to_remove": "Nada que quitar",
  "nothing_to_remove_text": "Solo se pueden quitar mechs del almacén en frío. Los del MechBay se quedan porque tus lanzas y pilotos dependen de ellos.",
+ "number_too_large": "{0} es un número demasiado grande.",
+ "number_whole": "Escribe un número entero solo con dígitos, por ejemplo 5000.",
  "on_hand": "EN EXISTENCIA",
  "open": "ABRIR",
  "open_on_sarna": "Abrir la página técnica de este Mech en Sarna.net en el navegador",

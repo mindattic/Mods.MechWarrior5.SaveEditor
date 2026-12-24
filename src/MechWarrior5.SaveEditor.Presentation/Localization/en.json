@@ -344,6 +344,8 @@
  "nothing_selected_text": "Tick the mechs you want (Shift+click selects a range, Ctrl+A selects everything shown), then add them.",
  "nothing_to_remove": "Nothing to remove",
  "nothing_to_remove_text": "Only cold-storage mechs can be removed. MechBay mechs stay because your lances and pilots refer to them.",
+ "number_too_large": "{0} is too large a number.",
+ "number_whole": "Enter a whole number in digits only, such as 5000.",
  "on_hand": "ON HAND",
  "open": "OPEN",
  "open_on_sarna": "Open this 'Mech's technical page on Sarna.net in your browser",

@@ -1,0 +1,189 @@
+/* The Mercenaries company page, from CompanyView.xaml: each column fills the window and its long panel scrolls inside. */
+
+.company-columns {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  min-height: 0;
+}
+.company-column {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-height: 0;
+}
+.company-column > .hud-panel {
+  flex: none;
+  padding: 18px 22px;
+}
+.company-column > .company-fill {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+/* To the panel's edge, so the scroll bar is beside the text and not over it. */
+.company-scroll {
+  flex: 1;
+  min-height: 0;
+  margin-right: -14px;
+  padding-right: 14px;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+}
+.company-scroll > * + h2,
+.company-scroll > .company-heading {
+  margin-top: 22px;
+}
+.company-column h2 + .ma-check {
+  margin-top: 6px;
+}
+.company-column .hud-label {
+  display: block;
+  margin: 14px 0 4px;
+}
+.company-column p {
+  margin: 6px 0;
+  color: var(--hud-text-muted);
+  font-size: 15px;
+}
+.company-column p.company-warning {
+  color: var(--hud-danger);
+}
+.company-column ul {
+  padding: 0;
+  list-style: none;
+}
+
+.company-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+:root[data-game] .ma-field__input.company-name {
+  font-size: 20px;
+}
+.company-reputation {
+  width: 180px;
+}
+.company-date {
+  font-size: 20px;
+  font-weight: 600;
+}
+.company-date-box {
+  width: 150px;
+}
+.company-cbills {
+  font-size: 42px;
+}
+.company-cbills-box {
+  width: 260px;
+}
+.company-cbills-box + .company-row {
+  margin-top: 14px;
+}
+.company-cbills-box + .company-row > .hud-btn {
+  min-width: 80px;
+}
+
+.company-assets {
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  column-gap: 12px;
+  margin: 0;
+}
+.company-assets dd {
+  margin: 0;
+}
+
+/* Text, its points, and the buttons that raise them, which go under the text in a narrow window. */
+.company-points {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.company-points > :first-child {
+  flex: 1 1 200px;
+}
+.company-points > .ma-field {
+  flex: none;
+  width: 90px;
+}
+.company-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.company-careers {
+  margin: 0;
+}
+.company-careers > li {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--hud-line);
+}
+.company-careers strong {
+  font-size: 17px;
+}
+.company-careers__level {
+  color: var(--hud-text-muted);
+  font-size: 14px;
+}
+.company-off > :first-child {
+  opacity: 0.45;
+}
+
+.company-traits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 6px 0 4px;
+}
+.company-traits > .hud-tag {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  height: 28px;
+  padding: 0 8px;
+  color: var(--hud-text);
+  font-size: 16px;
+}
+.company-trait-box {
+  flex: 1;
+  min-width: 0;
+}
+
+.company-column .company-dlcs {
+  margin: 4px -14px 0 0;
+  padding-right: 14px;
+}
+.company-dlcs > li {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 3px 0;
+}
+/* One width for every code. */
+.company-dlcs .hud-tag {
+  width: 72px;
+  overflow: hidden;
+  text-align: center;
+}
+.company-dlcs__name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 17px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.company-dlcs b {
+  flex: none;
+  color: var(--hud-text-faint);
+  font-size: 15px;
+}
+.company-dlcs .company-owned {
+  color: var(--hud-ok);
+}

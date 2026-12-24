@@ -335,6 +335,8 @@
  "nothing_selected_text": "Gewünschte Mechs markieren (Umschalt+Klick wählt einen Bereich, Strg+A alles Angezeigte) und hinzufügen.",
  "nothing_to_remove": "Nichts zu entfernen",
  "nothing_to_remove_text": "Nur Mechs im Kühllager lassen sich entfernen. Mechs im Hangar bleiben, da Lanzen und Piloten auf sie verweisen.",
+ "number_too_large": "{0} ist eine zu große Zahl.",
+ "number_whole": "Gib eine ganze Zahl nur mit Ziffern ein, z. B. 5000.",
  "on_hand": "VORRÄTIG",
  "open": "ÖFFNEN",
  "open_on_sarna": "Die technische Seite dieses Mechs auf Sarna.net im Browser öffnen",
