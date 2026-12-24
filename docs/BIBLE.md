@@ -58,7 +58,7 @@ through one interface styled after the games' own HUDs.
 - `src/MechWarrior5.SaveEditor.Electron` — the Electron app (M5SE-T237), in progress: main starts the UiHost, handing it a save
   named on the command line; the renderer's typed hooks (`src/renderer/host.ts`) read the UiHost's own contract. `src/renderer/hud/` has the
   pieces both games' pages share: `HostDialogs` answers the `dialog` slice (anything but a chosen answer is Cancel),
-  `CheckList` (the pilots page ticks pilots for batch edits, which WPF doesn't; the mechs page's view model unticks what a filter hides),
+  `CheckList` (the pilots page ticks pilots for batch edits, which WPF doesn't; the mechs and inventory pages' view models untick what a filter hides),
   `useTopModal` (a modal opened over another makes the one below inert, or their focus traps would fight),
   `MechArt` with its lightbox, the fields (`HudNumber` refuses anything but a whole number, as WPF does; the view
   model limits it) and the button variants. The UiHost refuses a settings folder

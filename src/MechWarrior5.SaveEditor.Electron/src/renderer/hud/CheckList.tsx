@@ -1,5 +1,14 @@
 import { Checkbox, cx, ListView } from "@mindattic/electron-react";
-import { useCallback, useId, useMemo, useRef, type KeyboardEvent, type MouseEvent, type ReactNode } from "react";
+import {
+  useCallback,
+  useId,
+  useMemo,
+  useRef,
+  type KeyboardEvent,
+  type MouseEvent,
+  type ReactNode,
+  type UIEvent,
+} from "react";
 import { useLoc } from "../loc";
 import { Glyph } from "./Glyph";
 
@@ -140,6 +149,7 @@ export function CheckList<T extends CheckRow>(props: CheckListProps<T>) {
         label={label}
         emptyText={emptyText ?? ""}
         onKeyDown={onKeyDown}
+        onScroll={leaveHiddenField}
         onActivate={onOpen}
         renderItem={(row) => (
           <div
@@ -170,6 +180,15 @@ function isNested({ target, currentTarget }: MouseEvent | KeyboardEvent): boolea
   const control = target instanceof Element ? target.closest("button, input, select, textarea, a[href]") : null;
   // A combo box's list is drawn outside the row, but React still bubbles its events through it.
   return (control !== null && currentTarget.contains(control)) || !currentTarget.contains(target as Node);
+}
+
+/** Commits a row's box once it scrolls out of sight: the list then drops the row, and what was typed would go with it. */
+function leaveHiddenField({ currentTarget: list }: UIEvent<HTMLDivElement>): void {
+  const field = document.activeElement;
+  if (!(field instanceof HTMLInputElement) || !list.contains(field)) return;
+  const { top, bottom } = field.getBoundingClientRect();
+  const view = list.getBoundingClientRect();
+  if (bottom <= view.top || top >= view.bottom) list.focus({ preventScroll: true });
 }
 
 function keepNested(event: MouseEvent | KeyboardEvent): void {

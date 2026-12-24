@@ -1,20 +1,21 @@
 import type { ReactNode } from "react";
 import type { MercsPage } from "../shell/slices";
 import { CompanyPage } from "./mercs/CompanyPage";
+import { FactionsPage } from "./mercs/FactionsPage";
+import { InventoryPage } from "./mercs/InventoryPage";
 import { MechsPage } from "./mercs/MechsPage";
 import { PilotsPage } from "./mercs/PilotsPage";
 import { SettingsPage } from "./mercs/SettingsPage";
 import { StartPage } from "./mercs/StartPage";
-import { PagePlaceholder } from "./PagePlaceholder";
 
-/** Every Mercenaries page; each placeholder goes when its page is built. */
+/** Every Mercenaries page. */
 const pages: Record<MercsPage, () => ReactNode> = {
   start: StartPage,
   company: CompanyPage,
   mechs: MechsPage,
-  inventory: () => <PagePlaceholder title="inventory" />,
+  inventory: InventoryPage,
   pilots: PilotsPage,
-  factions: () => <PagePlaceholder title="factions" />,
+  factions: FactionsPage,
   settings: SettingsPage,
 };
 

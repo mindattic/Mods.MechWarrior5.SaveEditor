@@ -8,32 +8,6 @@
   gap: 18px;
   min-height: 0;
 }
-.mechs-panel {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  min-height: 0;
-  padding-top: 14px;
-  container-type: inline-size;
-}
-.mechs-head {
-  display: flex;
-  flex: none;
-  gap: 10px;
-  align-items: baseline;
-  padding: 0 18px;
-}
-.mechs-head h2 {
-  flex: 1;
-  min-width: 0;
-  font-size: 19px;
-}
-.mechs-head .hud-label {
-  flex: none;
-}
-.mechs-head b {
-  color: var(--hud-text);
-}
 
 .mechs-filters {
   display: grid;
@@ -93,7 +67,7 @@
     grid-template-columns: 68px minmax(0, 1fr) 60px 54px 18px;
     gap: 8px;
   }
-  .mechs-requisition .mechs-head h2 {
+  .mechs-requisition .hud-list-head h2 {
     font-size: 17px;
   }
   .mechs-chips > .hud-btn--chip {

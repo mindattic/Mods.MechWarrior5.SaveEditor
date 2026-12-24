@@ -1,6 +1,6 @@
-import { Button, Checkbox, cx, Textbox, usePlatform } from "@mindattic/electron-react";
+import { Button, Checkbox, cx, usePlatform } from "@mindattic/electron-react";
 import type { StateOf } from "@mindattic/electron-bridge/contract";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo } from "react";
 import type contract from "../../../../contract";
 import { host, useHostCommand } from "../../host";
 import { CheckList } from "../../hud/CheckList";
@@ -8,6 +8,7 @@ import { HudCombo, HudNumber } from "../../hud/fields";
 import { Glyph } from "../../hud/Glyph";
 import { MechArt } from "../../hud/MechArt";
 import { PageHeader } from "../../hud/PageHeader";
+import { SearchBox } from "../../hud/SearchBox";
 import { sarnaPage } from "../../hud/sarna";
 import { useLoc } from "../../loc";
 import { MechLab } from "./MechLab";
@@ -55,8 +56,8 @@ function Hangar({ mechs }: PartProps) {
   const remove = useHostCommand("mercs.mechs.removeSelected");
   const noneTicked = mechs.hangarSelectedCount === 0;
   return (
-    <section className="hud-panel hud-chamfer mechs-panel">
-      <header className="mechs-head">
+    <section className="hud-panel hud-chamfer hud-list-panel">
+      <header className="hud-list-head">
         <h2>{t("company_hangar")}</h2>
         <span id="HangarCounts" className="hud-label">
           {t("bay").trim()} <b>{mechs.bayCount}</b> {t("cold").trim()} <b>{mechs.coldCount}</b>
@@ -168,8 +169,8 @@ function Requisition({ mechs }: PartProps) {
   const clear = useHostCommand("mercs.mechs.clearSelection");
   const add = useHostCommand("mercs.mechs.addSelected");
   return (
-    <section className="hud-panel hud-chamfer mechs-panel mechs-requisition">
-      <header className="mechs-head">
+    <section className="hud-panel hud-chamfer hud-list-panel mechs-requisition">
+      <header className="hud-list-head">
         <h2>{t("requisition_add_to_cold_storage")}</h2>
         <span id="ShownCount" className="hud-label">
           <b>{mechs.catalog.length}</b> {t("shown")}
@@ -276,7 +277,12 @@ function Filters({ mechs }: PartProps) {
   const sources = useMemo(() => mechs.sources.map((label, index) => ({ key: String(index), label })), [mechs.sources]);
   return (
     <div className="mechs-filters">
-      <SearchBox search={mechs.search} onSearch={(search) => edit({ search })} />
+      <SearchBox
+        id="Search"
+        label={t("search_code_chassis_hero_or_dlc")}
+        search={mechs.search}
+        onSearch={(search) => edit({ search })}
+      />
       <HudCombo
         id="Source"
         aria-label={t("source")}
@@ -328,55 +334,6 @@ function Filters({ mechs }: PartProps) {
         </Button>
       </div>
     </div>
-  );
-}
-
-const SEARCH_DELAY_MS = 120;
-
-interface SearchBoxProps {
-  readonly search: string;
-  readonly onSearch: (search: string) => Promise<unknown>;
-}
-
-/** Searches while typing, once the keys pause; leaving the box doesn't wait for that. */
-function SearchBox({ search, onSearch }: SearchBoxProps) {
-  const t = useLoc();
-  const [draft, setDraft] = useState<string>();
-  const timer = useRef<number>(undefined);
-  useEffect(
-    () => () => {
-      window.clearTimeout(timer.current);
-    },
-    [],
-  );
-
-  const send = (text: string) => {
-    window.clearTimeout(timer.current);
-    timer.current = undefined;
-    void onSearch(text).then(() => {
-      setDraft((now) => (now === text ? undefined : now));
-    });
-  };
-  return (
-    <Textbox
-      id="Search"
-      autoComplete="off"
-      spellCheck={false}
-      prefix={<Glyph name="search" />}
-      placeholder={t("search_code_chassis_hero_or_dlc")}
-      aria-label={t("search_code_chassis_hero_or_dlc")}
-      value={draft ?? search}
-      onValueChange={(text) => {
-        setDraft(text);
-        window.clearTimeout(timer.current);
-        timer.current = window.setTimeout(() => {
-          send(text);
-        }, SEARCH_DELAY_MS);
-      }}
-      onBlur={() => {
-        if (draft !== undefined && timer.current !== undefined) send(draft);
-      }}
-    />
   );
 }
 

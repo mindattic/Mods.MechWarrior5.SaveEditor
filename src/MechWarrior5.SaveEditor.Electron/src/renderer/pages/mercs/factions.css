@@ -1,0 +1,88 @@
+/* The Mercenaries factions page, from FactionsView.xaml: a standing meter per faction, in a panel that scrolls. */
+
+.factions-panel {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  /* The scroll bar stops short of the cut corner. */
+  padding: 10px 4px 14px 10px;
+}
+.factions-list {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding: 0 12px 0 8px;
+  overflow-y: auto;
+  list-style: none;
+  scrollbar-gutter: stable;
+}
+.factions-list > li {
+  display: grid;
+  grid-template-columns: minmax(0, 220px) minmax(0, 1fr) 90px 124px;
+  gap: 24px;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--hud-line);
+}
+.factions-list b {
+  overflow-wrap: anywhere;
+  font-size: 19px;
+}
+.factions-mood {
+  color: var(--hud-text-muted);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.factions-meter {
+  position: relative;
+  height: 32px;
+}
+.factions-meter::before,
+.factions-meter::after,
+.factions-bar {
+  position: absolute;
+  content: "";
+  pointer-events: none;
+}
+.factions-meter::before {
+  inset: 13px 0;
+  background: var(--hud-void);
+}
+/* Zero. */
+.factions-meter::after {
+  top: 8px;
+  left: calc(var(--zero) * 100% - 1px);
+  width: 2px;
+  height: 16px;
+  background: var(--hud-line-bright);
+}
+.factions-bar {
+  top: 13px;
+  left: calc(var(--from) * 100%);
+  width: calc(var(--size) * 100%);
+  height: 6px;
+  background: var(--hud-accent);
+}
+.factions-bar--below {
+  background: var(--hud-danger);
+}
+/* The slider itself is unseen, over the bar; its thumb is thin so that a click lands on the value under the pointer. */
+.factions-meter > input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  appearance: none;
+  cursor: pointer;
+}
+.factions-meter > input::-webkit-slider-thumb {
+  width: 1px;
+  height: 32px;
+  appearance: none;
+}
+.factions-meter:has(> input:focus-visible) {
+  outline: 1px solid var(--hud-accent-hot);
+}
