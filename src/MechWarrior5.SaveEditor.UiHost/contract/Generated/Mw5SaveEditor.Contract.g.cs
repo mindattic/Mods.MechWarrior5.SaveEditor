@@ -546,7 +546,8 @@ public sealed record PilotSlice(
     [property: JsonPropertyName("initials")] string Initials,
     [property: JsonPropertyName("isPlayer")] bool IsPlayer,
     [property: JsonPropertyName("health")] string Health,
-    [property: JsonPropertyName("isHealthy")] bool IsHealthy);
+    [property: JsonPropertyName("isHealthy")] bool IsHealthy,
+    [property: JsonPropertyName("isChecked")] bool IsChecked);
 
 public sealed record SkillSlice(
     [property: JsonPropertyName("name")] string Name,
@@ -857,6 +858,9 @@ public static class Mw5SaveEditorMethodNames
     public const string MercsPilotsSetHireAs = "mercs.pilots.setHireAs";
     public const string MercsPilotsHealAll = "mercs.pilots.healAll";
     public const string MercsPilotsMaxAllCaps = "mercs.pilots.maxAllCaps";
+    public const string MercsPilotsTick = "mercs.pilots.tick";
+    public const string MercsPilotsHealTicked = "mercs.pilots.healTicked";
+    public const string MercsPilotsMaxTickedCaps = "mercs.pilots.maxTickedCaps";
     public const string MercsPilotsHire = "mercs.pilots.hire";
     public const string MercsPilotsRelease = "mercs.pilots.release";
     public const string MercsPilotsMoveUp = "mercs.pilots.moveUp";

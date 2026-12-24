@@ -1,0 +1,262 @@
+/* The Mercenaries pilots page, from PilotsView.xaml: the roster beside the selected pilot, each scrolling inside. */
+
+.pilots-columns {
+  display: grid;
+  flex: 1;
+  grid-template-rows: minmax(0, 1fr);
+  grid-template-columns: 340px minmax(0, 1fr);
+  gap: 18px;
+  min-height: 0;
+}
+
+.pilots-roster {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding-top: 10px;
+}
+.pilots-list {
+  flex: 1;
+}
+/* The selected pilot has the wash and the bar; a ticked one only its check. */
+.pilots-list .ma-listview__row--selected > .hud-checklist__row {
+  background: var(--hud-panel);
+  box-shadow: none;
+}
+.pilots-list .hud-checklist__row:hover {
+  background: var(--hud-panel-raised);
+}
+.pilots-list .hud-checklist__row:has(> .hud-checklist__cells > [aria-current="true"]) {
+  background: var(--hud-accent-wash);
+  box-shadow: inset 4px 0 0 var(--hud-accent);
+}
+.pilots-list .hud-checklist__row {
+  padding-right: 0;
+}
+.pilots-list .hud-checklist__cells:has(> .pilots-row) {
+  height: 100%;
+}
+.pilots-list .hud-checklist__foot {
+  flex-wrap: wrap;
+  padding: 10px 14px;
+}
+.pilots-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  padding: 0 10px 0 0;
+  border: 0;
+  background: transparent;
+  color: var(--hud-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.pilots-row:focus-visible {
+  outline: none;
+}
+.pilots-initials {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: var(--hud-accent);
+}
+.pilots-initials svg {
+  position: absolute;
+  inset: 0;
+  fill: var(--hud-void);
+  stroke: var(--hud-line-bright);
+  stroke-width: 1.5;
+}
+.pilots-initials b {
+  position: relative;
+}
+.pilots-who {
+  flex: 1;
+  min-width: 0;
+  font-size: 15px;
+  line-height: 1.25;
+}
+.pilots-who > b {
+  display: block;
+  overflow: hidden;
+  font-size: 18px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pilots-commander {
+  margin-right: 8px;
+  color: var(--hud-accent);
+  font-size: 14px;
+}
+.pilots-health {
+  color: var(--hud-ok);
+  font-weight: 600;
+}
+.pilots-health--hurt {
+  color: var(--hud-danger);
+}
+
+.pilots-hiring {
+  display: grid;
+  flex: none;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  padding: 12px 14px;
+  border-top: 1px solid var(--hud-line);
+}
+.pilots-hiring > :first-child {
+  grid-column: span 2;
+}
+
+.pilots-detail {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 18px 24px;
+}
+.pilots-detail > header {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 14px;
+}
+/* In a narrow window the buttons go under the name. */
+.pilots-detail > header > h2 {
+  flex: 1 1 160px;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--hud-text);
+  font-size: 28px;
+  line-height: 1.25;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pilots-detail > header > .hud-btn {
+  flex: none;
+}
+/* To the panel's edge, so the scroll bar is beside the fields and not over them. */
+.pilots-scroll {
+  flex: 1;
+  min-height: 0;
+  margin-right: -14px;
+  padding-right: 14px;
+  overflow-y: auto;
+  container-type: inline-size;
+  scrollbar-gutter: stable;
+}
+/* The skills go under the rest where two columns don't fit. */
+.pilots-parts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 22px 28px;
+}
+@container (min-width: 680px) {
+  .pilots-parts {
+    grid-template-columns: minmax(0, 1fr) minmax(360px, 1fr);
+  }
+}
+.pilots-detail h3 {
+  margin: 0;
+  color: var(--hud-accent);
+  font-size: 17px;
+  font-weight: 700;
+}
+.pilots-detail * + h3 {
+  margin-top: 22px;
+}
+.pilots-detail label.hud-label {
+  display: block;
+  margin: 10px 0 4px;
+}
+.pilots-detail ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pilots-salary {
+  width: 160px;
+}
+.pilots-pick {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(76px, auto);
+  gap: 8px;
+}
+
+.pilots-detail .pilots-traits {
+  margin: 6px 0 8px;
+  padding: 8px 0;
+}
+.pilots-traits > li {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--hud-line);
+  background: var(--hud-panel);
+}
+.pilots-traits > li > div {
+  flex: 1;
+  min-width: 0;
+}
+.pilots-traits b {
+  font-size: 17px;
+}
+.pilots-traits p {
+  margin: 2px 0 0;
+  color: var(--hud-text-muted);
+  font-size: 15px;
+}
+.pilots-traits .hud-btn {
+  flex: none;
+  width: 28px;
+  height: 28px;
+}
+.pilots-traits > .pilots-traits__none {
+  border: 0;
+  background: transparent;
+  color: var(--hud-text-muted);
+}
+
+.pilots-skill {
+  display: grid;
+  grid-template-columns: 146px minmax(0, 1fr) 100px;
+  align-items: center;
+}
+.pilots-skill.hud-label {
+  margin: 10px 0 6px;
+}
+.pilots-skills > li {
+  padding: 7px 0;
+  border-bottom: 1px solid var(--hud-line);
+  font-size: 18px;
+}
+.pilots-skill__parent {
+  color: var(--hud-accent);
+}
+.pilots-cap {
+  display: flex;
+  align-items: center;
+  margin-right: 16px;
+}
+.pilots-cap > .ma-range {
+  flex: 1;
+  min-width: 0;
+}
+.pilots-cap .ma-range__input {
+  width: 0;
+}
+.pilots-cap > output {
+  width: 28px;
+  color: var(--hud-accent-hot);
+  font-size: 19px;
+  font-weight: 700;
+  text-align: right;
+}

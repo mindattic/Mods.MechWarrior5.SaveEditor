@@ -6,6 +6,7 @@ using MechWarrior5.Mercs.SaveEditor.Core.Catalog;
 using MechWarrior5.Mercs.SaveEditor.Core.Game;
 
 using MechWarrior5.SaveEditor.Presentation.Localization;
+using MechWarrior5.Shared.Ui.ViewModels;
 
 namespace MechWarrior5.SaveEditor.Presentation.ViewModels;
 
@@ -55,7 +56,7 @@ public sealed record TraitRow(string Asset, string Label, string? Description = 
     public bool HasDescription => Description is not null;
 }
 
-public sealed partial class PilotViewModel : ObservableObject
+public sealed partial class PilotViewModel : SelectableItem
 {
     private readonly PilotCatalog _catalog;
 
@@ -261,9 +262,12 @@ public sealed partial class PilotsViewModel : ObservableObject
 
     public ObservableCollection<PilotViewModel> Pilots { get; } = [];
 
-    /// <summary>Keeps the previously selected pilot selected (the page is rebuilt on a language change or rescan).</summary>
-    public void CarryOver(PilotsViewModel old) =>
+    /// <summary>Keeps the selected pilot and the ticks (the page is rebuilt on a language change or rescan).</summary>
+    public void CarryOver(PilotsViewModel old)
+    {
+        Tick(old.TickedIds());
         Selected = Pilots.FirstOrDefault(p => p.Pilot.PersonaId == old.Selected?.Pilot.PersonaId) ?? Selected;
+    }
 
     [RelayCommand]
     private void HealAll()
@@ -278,6 +282,24 @@ public sealed partial class PilotsViewModel : ObservableObject
     private void MaxAllCaps()
     {
         foreach (var pilot in Pilots)
+        {
+            pilot.MaxCapsCommand.Execute(null);
+        }
+    }
+
+    [RelayCommand]
+    private void HealTicked()
+    {
+        foreach (var pilot in Pilots.Where(p => p.IsChecked))
+        {
+            pilot.HealCommand.Execute(null);
+        }
+    }
+
+    [RelayCommand]
+    private void MaxTickedCaps()
+    {
+        foreach (var pilot in Pilots.Where(p => p.IsChecked))
         {
             pilot.MaxCapsCommand.Execute(null);
         }
@@ -342,13 +364,28 @@ public sealed partial class PilotsViewModel : ObservableObject
         }
     }
 
+    /// <summary>An empty id names no pilot in particular, so its tick isn't kept: it could end up on another pilot.</summary>
+    private HashSet<Guid> TickedIds() =>
+        [.. Pilots.Where(p => p.IsChecked).Select(p => p.Pilot.PersonaId).Where(id => id != Guid.Empty)];
+
+    private void Tick(HashSet<Guid> ids)
+    {
+        foreach (var pilot in Pilots)
+        {
+            pilot.IsChecked = ids.Contains(pilot.Pilot.PersonaId);
+        }
+    }
+
     private void Rebuild(Pilot? select)
     {
+        var ticked = TickedIds();
         Pilots.Clear();
         foreach (var pilot in _doc.Roster.Pilots)
         {
             Pilots.Add(new PilotViewModel(pilot, _catalog));
         }
+
+        Tick(ticked);
 
         Selected = Pilots.FirstOrDefault(p => select is not null && p.Pilot.PersonaId == select.PersonaId)
             ?? (Pilots.Count > 0 ? Pilots[0] : null);

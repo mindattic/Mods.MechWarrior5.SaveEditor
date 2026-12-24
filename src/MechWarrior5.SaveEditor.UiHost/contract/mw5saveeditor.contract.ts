@@ -276,6 +276,7 @@ const mercsPilots = t
           isPlayer: t.boolean(),
           health: t.string(),
           isHealthy: t.boolean(),
+          isChecked: t.boolean(),
         })
         .named('PilotSlice'),
     ),
@@ -663,6 +664,9 @@ export default defineContract({
     'mercs.pilots.setHireAs': { params: t.object({ style: hireStyle }), result: done },
     'mercs.pilots.healAll': { params: none, result: done },
     'mercs.pilots.maxAllCaps': { params: none, result: done },
+    'mercs.pilots.tick': { params: tick, result: done },
+    'mercs.pilots.healTicked': { params: none, result: done },
+    'mercs.pilots.maxTickedCaps': { params: none, result: done },
     'mercs.pilots.hire': { params: none, result: done },
     'mercs.pilots.release': { params: none, result: done },
     'mercs.pilots.moveUp': { params: none, result: done },

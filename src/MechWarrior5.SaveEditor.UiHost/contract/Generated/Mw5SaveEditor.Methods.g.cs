@@ -211,6 +211,15 @@ public interface IMw5SaveEditorMethods
     [HostMethod(Mw5SaveEditorMethodNames.MercsPilotsMaxAllCaps)]
     Task<Done> MercsPilotsMaxAllCapsAsync(NoParams parameters, CancellationToken cancellationToken);
 
+    [HostMethod(Mw5SaveEditorMethodNames.MercsPilotsTick)]
+    Task<Done> MercsPilotsTickAsync(TickParams parameters, CancellationToken cancellationToken);
+
+    [HostMethod(Mw5SaveEditorMethodNames.MercsPilotsHealTicked)]
+    Task<Done> MercsPilotsHealTickedAsync(NoParams parameters, CancellationToken cancellationToken);
+
+    [HostMethod(Mw5SaveEditorMethodNames.MercsPilotsMaxTickedCaps)]
+    Task<Done> MercsPilotsMaxTickedCapsAsync(NoParams parameters, CancellationToken cancellationToken);
+
     [HostMethod(Mw5SaveEditorMethodNames.MercsPilotsHire)]
     Task<Done> MercsPilotsHireAsync(NoParams parameters, CancellationToken cancellationToken);
 

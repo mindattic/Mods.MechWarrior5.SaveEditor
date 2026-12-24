@@ -67,7 +67,7 @@ public static class MercsSlices
         [.. vm.Personas.Select(p => new Choice(p.Asset, p.DisplayName, null))], SharedSlices.Choices(vm.TraitChoices));
 
     private static MercsPilotsSlice Of(PilotsViewModel vm) => new(
-        [.. vm.Pilots.Select(p => new PilotSlice(RowIds.Of(p), p.Name, p.Initials, p.IsPlayer, p.Health, p.IsHealthy))],
+        [.. vm.Pilots.Select(p => new PilotSlice(RowIds.Of(p), p.Name, p.Initials, p.IsPlayer, p.Health, p.IsHealthy, p.IsChecked))],
         vm.Selected is { } selected ? Of(selected) : null,
         [.. vm.HireOptions.Select(o => new HireSlice(o.Style.As<HireStyleName>(), o.Label))],
         (vm.HireAs ?? vm.HireOptions[0]).Style.As<HireStyleName>());

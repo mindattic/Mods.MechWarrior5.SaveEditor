@@ -270,6 +270,15 @@ public sealed class MercsPageMethods(EditorHost editor)
     [HostMethod(Mw5SaveEditorMethodNames.MercsPilotsMaxAllCaps)]
     public Task PilotsMaxAllCaps() => On<PilotsViewModel>(vm => EditorHost.Run(vm.MaxAllCapsCommand));
 
+    [HostMethod(Mw5SaveEditorMethodNames.MercsPilotsTick)]
+    public Task PilotsTick(string[] ids, bool on) => On<PilotsViewModel>(vm => RowIds.Tick(vm.Pilots, ids, on));
+
+    [HostMethod(Mw5SaveEditorMethodNames.MercsPilotsHealTicked)]
+    public Task PilotsHealTicked() => On<PilotsViewModel>(vm => EditorHost.Run(vm.HealTickedCommand));
+
+    [HostMethod(Mw5SaveEditorMethodNames.MercsPilotsMaxTickedCaps)]
+    public Task PilotsMaxTickedCaps() => On<PilotsViewModel>(vm => EditorHost.Run(vm.MaxTickedCapsCommand));
+
     [HostMethod(Mw5SaveEditorMethodNames.MercsPilotsHire)]
     public Task PilotsHire() => On<PilotsViewModel>(vm => EditorHost.Run(vm.HireCommand));
 

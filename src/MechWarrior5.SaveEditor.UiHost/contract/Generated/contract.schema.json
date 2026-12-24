@@ -1318,6 +1318,65 @@
         "description": "The command has started; its result arrives as slices."
       }
     },
+    "mercs.pilots.tick": {
+      "params": {
+        "type": "object",
+        "properties": {
+          "ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "on": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "ids",
+          "on"
+        ],
+        "additionalProperties": false,
+        "description": "Ticks or unticks rows; none change when any id is unknown."
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "mercs.pilots.healTicked": {
+      "params": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
+    "mercs.pilots.maxTickedCaps": {
+      "params": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false,
+        "description": "The command has started; its result arrives as slices."
+      }
+    },
     "mercs.pilots.hire": {
       "params": {
         "type": "object",
@@ -3809,6 +3868,9 @@
                   },
                   "isHealthy": {
                     "type": "boolean"
+                  },
+                  "isChecked": {
+                    "type": "boolean"
                   }
                 },
                 "required": [
@@ -3817,7 +3879,8 @@
                   "initials",
                   "isPlayer",
                   "health",
-                  "isHealthy"
+                  "isHealthy",
+                  "isChecked"
                 ],
                 "additionalProperties": false
               }
