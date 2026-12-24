@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import type { MercsPage } from "../shell/slices";
 import { CompanyPage } from "./mercs/CompanyPage";
+import { MechsPage } from "./mercs/MechsPage";
 import { PilotsPage } from "./mercs/PilotsPage";
 import { SettingsPage } from "./mercs/SettingsPage";
 import { StartPage } from "./mercs/StartPage";
@@ -10,7 +11,7 @@ import { PagePlaceholder } from "./PagePlaceholder";
 const pages: Record<MercsPage, () => ReactNode> = {
   start: StartPage,
   company: CompanyPage,
-  mechs: () => <PagePlaceholder title="mechs" />,
+  mechs: MechsPage,
   inventory: () => <PagePlaceholder title="inventory" />,
   pilots: PilotsPage,
   factions: () => <PagePlaceholder title="factions" />,

@@ -298,6 +298,7 @@
  "mech_experience_mxp": "ОПЫТ МЕХА (MXP)",
  "mech_has_no_traits": "У этого меха нет черт. Добавьте ниже.",
  "mech_lab": "МЕХЛАБОРАТОРИЯ",
+ "mech_lab_not_built": "В версии на Electron пока нет мехлаба. Ничего не изменено.",
  "mech_logistics": "ЛОГИСТИКА МЕХОВ",
  "mech_traits": "ЧЕРТЫ МЕХА",
  "mech_traits_unlocked": "ОТКРЫТЫЕ ЧЕРТЫ МЕХОВ",

@@ -27,9 +27,13 @@ public sealed class ShellMethods(EditorHost editor)
     [HostMethod(Mw5SaveEditorMethodNames.DialogAnswer)]
     public Task Answer(string id, DialogChoice choice, string? path = null) => editor.Answer(id, choice, path);
 
+    /// <summary>
+    /// Takes its params as one object: a list asks for many pictures at once, and the kit's binding of separate
+    /// nullable params isn't safe for calls that run side by side.
+    /// </summary>
     [HostMethod(Mw5SaveEditorMethodNames.ArtGet)]
-    public async Task<ArtResult> GetArt(string chassis, string? asset = null) =>
-        await editor.Art(new MechArtKey(asset, chassis)) is { } art
+    public async Task<ArtResult> GetArt(ArtGetParams picture) =>
+        await editor.Art(new MechArtKey(picture.Asset, picture.Chassis)) is { } art
             ? new ArtResult(Convert.ToBase64String(art.Png), art.Width, art.Height, "image/png")
             : new ArtResult(null, 0, 0, "image/png");
 

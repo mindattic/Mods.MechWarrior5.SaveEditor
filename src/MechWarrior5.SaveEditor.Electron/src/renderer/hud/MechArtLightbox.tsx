@@ -4,6 +4,7 @@ import { host } from "../host";
 import { useLoc } from "../loc";
 import { Glyph } from "./Glyph";
 import { ShowMechArt, useMechPicture, type ArtRef } from "./MechArt";
+import { sarnaPage } from "./sarna";
 
 /** Holds the window's one lightbox, for every MechArt inside. */
 export function MechArtLightbox({ children }: { readonly children: ReactNode }) {
@@ -70,10 +71,4 @@ function Lightbox({ art, onClose }: { readonly art: ArtRef; readonly onClose: ()
       </div>
     </Modal>
   );
-}
-
-/** The address when it is a page of Sarna.net, as SarnaLink.Open checks; nothing else is ever opened. */
-function sarnaPage(address: string | null): string | undefined {
-  const url = address === null ? null : URL.parse(address);
-  return url?.protocol === "https:" && url.host === "www.sarna.net" ? url.href : undefined;
 }

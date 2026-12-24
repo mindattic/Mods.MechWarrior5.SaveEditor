@@ -440,7 +440,8 @@ public sealed partial class MechsViewModel : ObservableObject
             row.IsChecked = ticked.Contains(row.Variant.Asset);
         }
 
-        var hangar = old.Hangar.Where(r => r.IsChecked).Select(r => r.Record.ItemId).ToHashSet();
+        // An empty id names no mech in particular, so its tick isn't kept: it could end up on another mech.
+        var hangar = old.Hangar.Where(r => r.IsChecked).Select(r => r.Record.ItemId).Where(id => id != Guid.Empty).ToHashSet();
         foreach (var row in Hangar)
         {
             row.IsChecked = hangar.Contains(row.Record.ItemId);

@@ -15,7 +15,7 @@ export interface CheckListProps<T extends CheckRow> {
   readonly getLabel: (row: T) => string;
   /** A row's cells after its check box; the list's `columns` and these share a grid when `className` sets one. */
   readonly renderRow: (row: T) => ReactNode;
-  /** Ticks or unticks rows: a host method taking TickParams. Its promise settles when the host has answered. */
+  /** Ticks or unticks rows: a host method taking TickParams. Its promise gives the host's answer, undefined when it refused. */
   readonly onTick: (ids: string[], on: boolean) => Promise<unknown>;
   /** A double click or Enter on a row. */
   readonly onOpen?: (row: T) => void;
@@ -34,6 +34,9 @@ export interface CheckListProps<T extends CheckRow> {
 }
 
 const getKey = (row: CheckRow) => row.id;
+
+/** How long after its answer the host's changed rows may take to arrive. */
+const ROWS_FOLLOW_MS = 300;
 
 /**
  * A table of rows to tick, as CheckList.cs: a click anywhere on a row ticks it, Shift+click gives every row from the
@@ -59,7 +62,7 @@ export function CheckList<T extends CheckRow>(props: CheckListProps<T>) {
   const getItemId = useCallback((row: T) => `${prefix}${row.id}`, [prefix]);
   const ticked = useMemo(() => new Set(rows.filter((row) => row.isChecked).map(getKey)), [rows]);
   const anchor = useRef<string>(undefined);
-  // Ticks the host hasn't answered yet, so the second of two quick clicks undoes the first instead of repeating it.
+  // Ticks the rows may not show yet, so the second of two quick clicks undoes the first instead of repeating it.
   const sent = useRef(new Map<string, { readonly on: boolean }>());
 
   const isOn = (row: T) => sent.current.get(row.id)?.on ?? row.isChecked;
@@ -68,8 +71,13 @@ export function CheckList<T extends CheckRow>(props: CheckListProps<T>) {
     if (ids.length === 0) return;
     const mark = { on };
     for (const id of ids) sent.current.set(id, mark);
-    void onTick(ids, on).finally(() => {
+    const forget = () => {
       for (const id of ids) if (sent.current.get(id) === mark) sent.current.delete(id);
+    };
+    // The host answers just before it sends the rows as they are now.
+    void onTick(ids, on).then((done) => {
+      if (done === undefined) forget();
+      else window.setTimeout(forget, ROWS_FOLLOW_MS);
     });
   };
   const toggle = (row: T) => {

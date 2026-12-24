@@ -8,6 +8,7 @@ import "./shell/shell.css";
 import "./pages/start.css";
 import "./pages/settings.css";
 import "./pages/mercs/company.css";
+import "./pages/mercs/mechs.css";
 import "./pages/mercs/pilots.css";
 import { createBridge } from "@mindattic/electron-react";
 import { defineApp, restoreTheme, ShellRoot } from "@mindattic/electron-shell";

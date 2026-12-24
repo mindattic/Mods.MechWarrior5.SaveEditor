@@ -48,7 +48,7 @@ public static class MercsSlices
         vm.Search, [.. vm.Sources.Select(s => s.Label)], vm.Sources.TakeWhile(s => s != vm.Source).Count(), vm.HasDlcInfo, vm.OwnedDlcOnly,
         vm.HeroesOnly, vm.LightChecked, vm.MediumChecked, vm.HeavyChecked, vm.AssaultChecked, vm.Copies, vm.SelectedCount,
         vm.AllVisibleChecked, vm.ShowColdStorageOnly, vm.HangarCount, vm.BayCount, vm.ColdCount, vm.HangarSelectedCount,
-        [.. vm.CatalogView.Select(m => new CatalogMechSlice(RowIds.Of(m), m.Code, m.Title, m.Subtitle, m.Initials, m.ClassLabel, m.DlcCode,
+        [.. vm.CatalogView.Select(m => new CatalogMechSlice(RowIds.Of(m), m.Code, m.Title, m.Subtitle, m.Initials, m.Variant.Tons, m.ClassLabel, m.DlcCode,
             m.DlcName, m.IsMod, m.IsHero, m.IsDlcOwned, m.OwnedCount, m.IsChecked, SharedSlices.Art(m.Art)))],
         [.. vm.HangarView.Select(m => new HangarMechSlice(RowIds.Of(m), m.Code, m.Title, m.Subtitle, m.Initials, m.LocationLabel, m.Tons,
             m.IsColdStorage, m.IsNew, m.IsChecked, SharedSlices.Art(m.Art)))]);

@@ -3440,6 +3440,9 @@
                   "initials": {
                     "type": "string"
                   },
+                  "tons": {
+                    "type": "integer"
+                  },
                   "classLabel": {
                     "type": "string"
                   },
@@ -3528,6 +3531,7 @@
                   "title",
                   "subtitle",
                   "initials",
+                  "tons",
                   "classLabel",
                   "dlcCode",
                   "dlcName",

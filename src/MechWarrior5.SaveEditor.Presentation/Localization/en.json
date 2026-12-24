@@ -305,6 +305,7 @@
  "mech_experience_mxp": "MECH EXPERIENCE (MXP)",
  "mech_has_no_traits": "This 'Mech has no traits. Add one below.",
  "mech_lab": "MECH LAB",
+ "mech_lab_not_built": "The Electron version doesn't have the Mech Lab yet. Nothing was changed.",
  "mech_logistics": "MECH LOGISTICS",
  "mech_traits": "'MECH TRAITS",
  "mech_traits_unlocked": "'MECH TRAITS UNLOCKED",

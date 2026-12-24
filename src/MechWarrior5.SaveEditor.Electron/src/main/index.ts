@@ -11,6 +11,8 @@ void createApp({
   bridgeRole: "electron",
   // The renderer draws the title bar; the colour is the Mercenaries palette's base, shown until its first paint.
   window: { width: 1440, height: 900, minWidth: 1100, minHeight: 680, frameless: true, backgroundColor: "#0c1014" },
+  // The only site the app ever opens, in the player's browser: the 'Mechs' pages.
+  externalLinks: ["https://www.sarna.net"],
   // The page answers a close when the person has. A page that can't is guardUnsavedChanges' to notice: the kit would
   // close the window without an answer, so its limit is as long as a timer can be.
   closeTimeoutMs: 2 ** 31 - 1,

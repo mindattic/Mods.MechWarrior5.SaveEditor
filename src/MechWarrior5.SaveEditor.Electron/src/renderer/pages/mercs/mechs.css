@@ -1,0 +1,231 @@
+/* The Mercenaries mechs page, from MechsView.xaml: the company's hangar beside the requisition, each scrolling inside. */
+
+.mechs-columns {
+  display: grid;
+  flex: 1;
+  grid-template-rows: minmax(0, 1fr);
+  grid-template-columns: minmax(370px, 5fr) minmax(0, 8fr);
+  gap: 18px;
+  min-height: 0;
+}
+.mechs-panel {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  padding-top: 14px;
+  container-type: inline-size;
+}
+.mechs-head {
+  display: flex;
+  flex: none;
+  gap: 10px;
+  align-items: baseline;
+  padding: 0 18px;
+}
+.mechs-head h2 {
+  flex: 1;
+  min-width: 0;
+  font-size: 19px;
+}
+.mechs-head .hud-label {
+  flex: none;
+}
+.mechs-head b {
+  color: var(--hud-text);
+}
+
+.mechs-filters {
+  display: grid;
+  flex: none;
+  grid-template-columns: minmax(0, 1fr) minmax(0, min(280px, 42%));
+  gap: 10px;
+  padding: 10px 18px 6px;
+}
+.mechs-only {
+  flex: none;
+  padding: 10px 18px 6px;
+}
+.mechs-chips {
+  display: flex;
+  flex-wrap: wrap;
+  grid-column: 1 / -1;
+  gap: 6px;
+  align-items: center;
+}
+
+.mechs-list {
+  flex: 1;
+}
+.mechs-list .hud-checklist__cells:has(> .mechs-row) {
+  height: 100%;
+}
+.mechs-list .hud-checklist__head .hud-checklist__cells {
+  height: auto;
+}
+.mechs-row {
+  display: grid;
+  gap: 12px;
+  align-items: center;
+  height: 100%;
+}
+/* Fixed columns: the list draws only the rows on screen, so no column can take the widest row's width. */
+.mechs-hangar .mechs-row {
+  grid-template-columns: 96px minmax(0, 1fr) minmax(0, max-content);
+}
+.mechs-catalog .mechs-row {
+  grid-template-columns: 112px minmax(0, 1fr) 56px 72px 74px 58px 20px;
+}
+.mechs-variant {
+  grid-column: 1 / 3;
+}
+.mechs-catalog .hud-checklist__head span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* In a narrow window the weight and class stay in the line under the name. */
+@container (max-width: 600px) {
+  .mechs-extra {
+    display: none;
+  }
+  .mechs-catalog .mechs-row {
+    grid-template-columns: 68px minmax(0, 1fr) 60px 54px 18px;
+    gap: 8px;
+  }
+  .mechs-requisition .mechs-head h2 {
+    font-size: 17px;
+  }
+  .mechs-chips > .hud-btn--chip {
+    --ma-btn-pad-x: 8px;
+  }
+  .mechs-requisition .hud-btn {
+    font-size: 15px;
+  }
+  .mechs-add > .hud-btn {
+    --ma-btn-pad-x: 10px;
+  }
+  .mechs-requisition .mechs-copies {
+    width: 52px;
+  }
+}
+
+.mechs-portrait {
+  width: 100%;
+  height: 66px;
+}
+.mechs-initials {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 34px;
+  color: var(--hud-text-muted);
+  font-size: 16px;
+}
+.mechs-initials svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: var(--hud-panel);
+  stroke: var(--hud-line-bright);
+  stroke-width: 1.5;
+}
+.mechs-initials b {
+  position: relative;
+}
+
+.mechs-names {
+  min-width: 0;
+  line-height: 1.2;
+}
+.mechs-names > * {
+  display: block;
+  overflow: hidden;
+  font-size: 17px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mechs-names > .mechs-code {
+  color: var(--hud-accent-hot);
+  font-size: 21px;
+}
+.mechs-names > span {
+  color: var(--hud-text-muted);
+  font-size: 15px;
+}
+
+.mechs-tags {
+  display: grid;
+  gap: 4px;
+  text-align: center;
+}
+.mechs-row .hud-tag {
+  overflow: hidden;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mechs-tags .hud-glyph {
+  margin-right: 5px;
+  color: var(--hud-info);
+  vertical-align: -1px;
+}
+.mechs-row .mechs-dlc {
+  border-color: #86c25b66;
+  background: var(--hud-ok-wash);
+  color: var(--hud-text);
+}
+.mechs-row .mechs-dlc--missing {
+  border-color: #e4573d66;
+  background: var(--hud-danger-wash);
+  color: var(--hud-text);
+}
+.mechs-tons {
+  font-size: 20px;
+}
+.mechs-class {
+  overflow: hidden;
+  color: var(--hud-text-muted);
+  text-overflow: ellipsis;
+}
+.mechs-owned > span,
+.mechs-owned--none {
+  color: var(--hud-text-muted);
+}
+
+/* The links and the count on one line, the buttons under them. */
+.mechs-list .hud-checklist__foot {
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  padding: 10px 14px 12px;
+}
+.mechs-batch {
+  display: grid;
+  flex: 1 0 100%;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.mechs-batch > #EditLoadout {
+  grid-column: 1 / -1;
+}
+.mechs-add {
+  display: flex;
+  flex: 1 0 100%;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: flex-end;
+}
+.mechs-copies {
+  width: 64px;
+}
+.mechs-batch > .hud-btn:not(#EditLoadout) {
+  --ma-btn-pad-x: 6px;
+}
+@container (max-width: 380px) {
+  .mechs-batch > .hud-btn:not(#EditLoadout) {
+    font-size: 14px;
+  }
+}

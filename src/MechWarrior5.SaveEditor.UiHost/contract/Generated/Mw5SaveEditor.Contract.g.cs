@@ -450,6 +450,7 @@ public sealed record CatalogMechSlice(
     [property: JsonPropertyName("title")] string Title,
     [property: JsonPropertyName("subtitle")] string Subtitle,
     [property: JsonPropertyName("initials")] string Initials,
+    [property: JsonPropertyName("tons")] long Tons,
     [property: JsonPropertyName("classLabel")] string ClassLabel,
     [property: JsonPropertyName("dlcCode")] string? DlcCode,
     [property: JsonPropertyName("dlcName")] string? DlcName,

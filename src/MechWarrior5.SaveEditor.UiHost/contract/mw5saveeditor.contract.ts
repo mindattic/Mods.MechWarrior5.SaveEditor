@@ -197,6 +197,7 @@ const mercsMechs = t
           title: t.string(),
           subtitle: t.string(),
           initials: t.string(),
+          tons: t.integer(),
           classLabel: t.string(),
           dlcCode: text(),
           dlcName: text(),
