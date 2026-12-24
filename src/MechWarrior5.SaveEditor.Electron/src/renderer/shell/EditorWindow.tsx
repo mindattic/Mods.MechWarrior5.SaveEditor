@@ -5,8 +5,10 @@ import { HostDialogs } from "../hud/HostDialogs";
 import { MechArtLightbox } from "../hud/MechArtLightbox";
 import { LocProvider } from "../loc";
 import { ClansShell } from "./ClansShell";
+import { CloseGuard } from "./CloseGuard";
 import { EditorTitleBar } from "./EditorTitleBar";
 import { MercsShell } from "./MercsShell";
+import { useShortcuts } from "./useShortcuts";
 
 /** The one window: the title bar over the shell of the game on screen, in that game's palette and the chosen language. */
 export function EditorWindow() {
@@ -17,6 +19,7 @@ export function EditorWindow() {
   const theme = shell?.theme;
   const open = game === "clans" ? clans : mercs;
   const title = open?.windowTitle;
+  useShortcuts(game, open);
 
   useLayoutEffect(() => {
     if (theme) document.documentElement.dataset.game = theme;
@@ -36,6 +39,7 @@ export function EditorWindow() {
         </div>
       </MechArtLightbox>
       <HostDialogs />
+      <CloseGuard />
     </LocProvider>
   );
 }

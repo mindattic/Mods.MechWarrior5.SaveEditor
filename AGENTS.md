@@ -18,6 +18,9 @@ context only:
     typechecks it and regenerates the C# records and names in `contract/Generated/` that both folders use.
   - Electron app: `src/MechWarrior5.SaveEditor.Electron`. Run `npm install` and `npm run build` (typecheck and bundle) there;
     `npm run dev` runs it against the UiHost's Debug build, so build the solution first.
+    Every edit a page sends goes through `useHostCommand` (`src/renderer/host.ts`), which keeps them in order: a save must not
+    overtake the edit before it. No close may skip the unsaved-changes question: `shell/CloseGuard.tsx` asks the UiHost, and
+    `src/main/closeGuard.ts` stops whatever the page hasn't confirmed (M5SE-T272).
 - **Shared code.** Game-neutral code (the Unreal save engine, pak reading, the editor stamp, and the WPF
   theme, dialogs and image service) lives in `shared/` as ordinary projects of this repo: edit, ticket
   (`M5SE`) and commit it like the rest. It used to be a git subtree of `mindattic/Mods.MechWarrior5.Shared`
