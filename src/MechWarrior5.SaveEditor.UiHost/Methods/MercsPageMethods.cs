@@ -1,17 +1,27 @@
 using System.Globalization;
 using MechWarrior5.Mercs.SaveEditor.Core.Game;
 using MechWarrior5.SaveEditor.Presentation.ViewModels;
+using MechWarrior5.SaveEditor.UiHost.Slices;
 
 namespace MechWarrior5.SaveEditor.UiHost.Methods;
 
-/// <summary>The Mercenaries pages that edit the open save.</summary>
-public sealed class MercsPageMethods(EditorHost editor)
+// The Mercenaries pages that edit the open save.
+public sealed partial class EditorMethods
 {
     /// <summary>Sets the fields that are given.</summary>
-    [HostMethod(Mw5SaveEditorMethodNames.MercsCompanyEdit)]
-    public Task CompanyEdit(
-        string? companyName = null, long? cBills = null, int? reputation = null, string? dateText = null, int? arenaFame = null,
-        bool? cantinasUnlocked = null, string? unlockToAdd = null) => On<CompanyViewModel>(vm =>
+    public Task<Done> MercsCompanyEditAsync(MercsCompanyEditParams parameters, CancellationToken cancellationToken) => parameters switch
+    {
+        (
+            CompanyName: var companyName, CBills: var cBills, Reputation: var reputation, DateText: var dateText,
+            ArenaFame: var arenaFame, CantinasUnlocked: var cantinasUnlocked, UnlockToAdd: var unlockToAdd) =>
+            MercsCompanyEdit(
+                companyName, cBills, EditorHost.Whole(reputation), dateText, EditorHost.Whole(arenaFame), cantinasUnlocked,
+                unlockToAdd),
+    };
+
+    private Task<Done> MercsCompanyEdit(
+        string? companyName, long? cBills, int? reputation, string? dateText, int? arenaFame,
+        bool? cantinasUnlocked, string? unlockToAdd) => OnMercsPage<CompanyViewModel>(vm =>
     {
         if (companyName is { } newCompanyName)
         {
@@ -49,51 +59,81 @@ public sealed class MercsPageMethods(EditorHost editor)
         }
     });
 
-    [HostMethod(Mw5SaveEditorMethodNames.MercsCompanyAddCBills)]
-    public Task CompanyAddCBills(long amount) => On<CompanyViewModel>(vm => EditorHost.Run(vm.AddCBillsCommand, amount.ToString(CultureInfo.InvariantCulture)));
+    public Task<Done> MercsCompanyAddCBillsAsync(MercsCompanyAddCBillsParams parameters, CancellationToken cancellationToken) => parameters switch
+    {
+        (Amount: var amount) =>
+            OnMercsPage<CompanyViewModel>(vm => EditorHost.Run(vm.AddCBillsCommand, amount.ToString(CultureInfo.InvariantCulture))),
+    };
 
-    [HostMethod(Mw5SaveEditorMethodNames.MercsCompanyMaxCBills)]
-    public Task CompanyMaxCBills() => On<CompanyViewModel>(vm => EditorHost.Run(vm.MaxCBillsCommand));
+    public Task<Done> MercsCompanyMaxCBillsAsync(NoParams parameters, CancellationToken cancellationToken) =>
+        OnMercsPage<CompanyViewModel>(vm => EditorHost.Run(vm.MaxCBillsCommand));
 
-    [HostMethod(Mw5SaveEditorMethodNames.MercsCompanyMoveDate)]
-    public Task CompanyMoveDate() => On<CompanyViewModel>(vm => EditorHost.Run(vm.MoveDateCommand));
+    public Task<Done> MercsCompanyMoveDateAsync(NoParams parameters, CancellationToken cancellationToken) =>
+        OnMercsPage<CompanyViewModel>(vm => EditorHost.Run(vm.MoveDateCommand));
 
-    [HostMethod(Mw5SaveEditorMethodNames.MercsCompanyExport)]
-    public Task CompanyExport() => On<CompanyViewModel>(vm => EditorHost.Run(vm.ExportCommand));
+    public Task<Done> MercsCompanyExportAsync(NoParams parameters, CancellationToken cancellationToken) =>
+        OnMercsPage<CompanyViewModel>(vm => EditorHost.Run(vm.ExportCommand));
 
-    [HostMethod(Mw5SaveEditorMethodNames.MercsCompanyImport)]
-    public Task CompanyImport() => On<CompanyViewModel>(vm => EditorHost.Run(vm.ImportCommand));
+    public Task<Done> MercsCompanyImportAsync(NoParams parameters, CancellationToken cancellationToken) =>
+        OnMercsPage<CompanyViewModel>(vm => EditorHost.Run(vm.ImportCommand));
 
-    [HostMethod(Mw5SaveEditorMethodNames.MercsCompanyUnlockTrait)]
-    public Task CompanyUnlockTrait() => On<CompanyViewModel>(vm => EditorHost.Run(vm.UnlockTraitCommand));
+    public Task<Done> MercsCompanyUnlockTraitAsync(NoParams parameters, CancellationToken cancellationToken) =>
+        OnMercsPage<CompanyViewModel>(vm => EditorHost.Run(vm.UnlockTraitCommand));
 
-    [HostMethod(Mw5SaveEditorMethodNames.MercsCompanyArenaNextRank)]
-    public Task CompanyArenaNextRank() => On<CompanyViewModel>(vm => EditorHost.Run(vm.ArenaNextRankCommand));
+    public Task<Done> MercsCompanyArenaNextRankAsync(NoParams parameters, CancellationToken cancellationToken) =>
+        OnMercsPage<CompanyViewModel>(vm => EditorHost.Run(vm.ArenaNextRankCommand));
 
-    [HostMethod(Mw5SaveEditorMethodNames.MercsCompanyArenaMaxRank)]
-    public Task CompanyArenaMaxRank() => On<CompanyViewModel>(vm => EditorHost.Run(vm.ArenaMaxRankCommand));
+    public Task<Done> MercsCompanyArenaMaxRankAsync(NoParams parameters, CancellationToken cancellationToken) =>
+        OnMercsPage<CompanyViewModel>(vm => EditorHost.Run(vm.ArenaMaxRankCommand));
 
-    [HostMethod(Mw5SaveEditorMethodNames.MercsCompanyMaxCareers)]
-    public Task CompanyMaxCareers() => On<CompanyViewModel>(vm => EditorHost.Run(vm.MaxCareersCommand));
+    public Task<Done> MercsCompanyMaxCareersAsync(NoParams parameters, CancellationToken cancellationToken) =>
+        OnMercsPage<CompanyViewModel>(vm => EditorHost.Run(vm.MaxCareersCommand));
 
-    [HostMethod(Mw5SaveEditorMethodNames.MercsCompanyLockTrait)]
-    public Task CompanyLockTrait(string asset) => On<CompanyViewModel>(vm =>
-        EditorHost.Run(vm.LockTraitCommand, RowIds.Pick(vm.UnlockedTraits, t => t.Asset == asset)));
+    public Task<Done> MercsCompanyLockTraitAsync(AssetParams parameters, CancellationToken cancellationToken) => parameters switch
+    {
+        (Asset: var asset) => OnMercsPage<CompanyViewModel>(vm =>
+            EditorHost.Run(vm.LockTraitCommand, RowIds.Pick(vm.UnlockedTraits, t => t.Asset == asset))),
+    };
 
-    [HostMethod(Mw5SaveEditorMethodNames.MercsCompanySetCareer)]
-    public Task CompanySetCareer(int index, int points) => On<CompanyViewModel>(vm => Career(vm, index).Points = points);
+    public Task<Done> MercsCompanySetCareerAsync(MercsCompanySetCareerParams parameters, CancellationToken cancellationToken) => parameters switch
+    {
+        (Index: var index, Points: var points) => MercsCompanySetCareer(EditorHost.Whole(index), EditorHost.Whole(points)),
+    };
 
-    [HostMethod(Mw5SaveEditorMethodNames.MercsCompanyCareerNextLevel)]
-    public Task CompanyCareerNextLevel(int index) => On<CompanyViewModel>(vm => EditorHost.Run(Career(vm, index).NextLevelCommand));
+    private Task<Done> MercsCompanySetCareer(int index, int points) =>
+        OnMercsPage<CompanyViewModel>(vm => Career(vm, index).Points = points);
 
-    [HostMethod(Mw5SaveEditorMethodNames.MercsCompanyCareerMax)]
-    public Task CompanyCareerMax(int index) => On<CompanyViewModel>(vm => EditorHost.Run(Career(vm, index).MaxCommand));
+    public Task<Done> MercsCompanyCareerNextLevelAsync(IndexParams parameters, CancellationToken cancellationToken) => parameters switch
+    {
+        (Index: var index) => MercsCompanyCareerNextLevel(EditorHost.Whole(index)),
+    };
+
+    private Task<Done> MercsCompanyCareerNextLevel(int index) =>
+        OnMercsPage<CompanyViewModel>(vm => EditorHost.Run(Career(vm, index).NextLevelCommand));
+
+    public Task<Done> MercsCompanyCareerMaxAsync(IndexParams parameters, CancellationToken cancellationToken) => parameters switch
+    {
+        (Index: var index) => MercsCompanyCareerMax(EditorHost.Whole(index)),
+    };
+
+    private Task<Done> MercsCompanyCareerMax(int index) =>
+        OnMercsPage<CompanyViewModel>(vm => EditorHost.Run(Career(vm, index).MaxCommand));
 
     /// <summary>Sets the filters and counts that are given.</summary>
-    [HostMethod(Mw5SaveEditorMethodNames.MercsMechsEdit)]
-    public Task MechsEdit(
-        string? search = null, int? source = null, bool? ownedDlcOnly = null, bool? heroesOnly = null, bool? light = null,
-        bool? medium = null, bool? heavy = null, bool? assault = null, int? copies = null, bool? showColdStorageOnly = null) => On<MechsViewModel>(vm =>
+    public Task<Done> MercsMechsEditAsync(MercsMechsEditParams parameters, CancellationToken cancellationToken) => parameters switch
+    {
+        (
+            Search: var search, Source: var source, OwnedDlcOnly: var ownedDlcOnly, HeroesOnly: var heroesOnly, Light: var light,
+            Medium: var medium, Heavy: var heavy, Assault: var assault, Copies: var copies,
+            ShowColdStorageOnly: var showColdStorageOnly) =>
+            MercsMechsEdit(
+                search, EditorHost.Whole(source), ownedDlcOnly, heroesOnly, light, medium, heavy, assault, EditorHost.Whole(copies),
+                showColdStorageOnly),
+    };
+
+    private Task<Done> MercsMechsEdit(
+        string? search, int? source, bool? ownedDlcOnly, bool? heroesOnly, bool? light,
+        bool? medium, bool? heavy, bool? assault, int? copies, bool? showColdStorageOnly) => OnMercsPage<MechsViewModel>(vm =>
     {
         if (search is { } newSearch)
         {
@@ -146,52 +186,67 @@ public sealed class MercsPageMethods(EditorHost editor)
         }
     });
 
-    [HostMethod(Mw5SaveEditorMethodNames.MercsMechsTickCatalog)]
-    public Task MechsTickCatalog(string[] ids, bool on) => On<MechsViewModel>(vm => RowIds.Tick(vm.CatalogView, ids, on));
+    public Task<Done> MercsMechsTickCatalogAsync(TickParams parameters, CancellationToken cancellationToken) => parameters switch
+    {
+        (Ids: var ids, On: var on) => OnMercsPage<MechsViewModel>(vm => RowIds.Tick(vm.CatalogView, ids, on)),
+    };
 
-    [HostMethod(Mw5SaveEditorMethodNames.MercsMechsTickHangar)]
-    public Task MechsTickHangar(string[] ids, bool on) => On<MechsViewModel>(vm => RowIds.Tick(vm.HangarView, ids, on));
+    public Task<Done> MercsMechsTickHangarAsync(TickParams parameters, CancellationToken cancellationToken) => parameters switch
+    {
+        (Ids: var ids, On: var on) => OnMercsPage<MechsViewModel>(vm => RowIds.Tick(vm.HangarView, ids, on)),
+    };
 
-    [HostMethod(Mw5SaveEditorMethodNames.MercsMechsSelectAllVisible)]
-    public Task MechsSelectAllVisible() => On<MechsViewModel>(vm => EditorHost.Run(vm.SelectAllVisibleCommand));
+    public Task<Done> MercsMechsSelectAllVisibleAsync(NoParams parameters, CancellationToken cancellationToken) =>
+        OnMercsPage<MechsViewModel>(vm => EditorHost.Run(vm.SelectAllVisibleCommand));
 
-    [HostMethod(Mw5SaveEditorMethodNames.MercsMechsClearSelection)]
-    public Task MechsClearSelection() => On<MechsViewModel>(vm => EditorHost.Run(vm.ClearSelectionCommand));
+    public Task<Done> MercsMechsClearSelectionAsync(NoParams parameters, CancellationToken cancellationToken) =>
+        OnMercsPage<MechsViewModel>(vm => EditorHost.Run(vm.ClearSelectionCommand));
 
-    [HostMethod(Mw5SaveEditorMethodNames.MercsMechsClearFilters)]
-    public Task MechsClearFilters() => On<MechsViewModel>(vm => EditorHost.Run(vm.ClearFiltersCommand));
+    public Task<Done> MercsMechsClearFiltersAsync(NoParams parameters, CancellationToken cancellationToken) =>
+        OnMercsPage<MechsViewModel>(vm => EditorHost.Run(vm.ClearFiltersCommand));
 
-    [HostMethod(Mw5SaveEditorMethodNames.MercsMechsAddSelected)]
-    public Task MechsAddSelected() => On<MechsViewModel>(vm => EditorHost.Run(vm.AddSelectedCommand));
+    public Task<Done> MercsMechsAddSelectedAsync(NoParams parameters, CancellationToken cancellationToken) =>
+        OnMercsPage<MechsViewModel>(vm => EditorHost.Run(vm.AddSelectedCommand));
 
-    [HostMethod(Mw5SaveEditorMethodNames.MercsMechsSelectAllHangar)]
-    public Task MechsSelectAllHangar() => On<MechsViewModel>(vm => EditorHost.Run(vm.SelectAllHangarCommand));
+    public Task<Done> MercsMechsSelectAllHangarAsync(NoParams parameters, CancellationToken cancellationToken) =>
+        OnMercsPage<MechsViewModel>(vm => EditorHost.Run(vm.SelectAllHangarCommand));
 
-    [HostMethod(Mw5SaveEditorMethodNames.MercsMechsClearHangarSelection)]
-    public Task MechsClearHangarSelection() => On<MechsViewModel>(vm => EditorHost.Run(vm.ClearHangarSelectionCommand));
+    public Task<Done> MercsMechsClearHangarSelectionAsync(NoParams parameters, CancellationToken cancellationToken) =>
+        OnMercsPage<MechsViewModel>(vm => EditorHost.Run(vm.ClearHangarSelectionCommand));
 
-    [HostMethod(Mw5SaveEditorMethodNames.MercsMechsRemoveSelected)]
-    public Task MechsRemoveSelected() => On<MechsViewModel>(vm => EditorHost.Run(vm.RemoveSelectedCommand));
+    public Task<Done> MercsMechsRemoveSelectedAsync(NoParams parameters, CancellationToken cancellationToken) =>
+        OnMercsPage<MechsViewModel>(vm => EditorHost.Run(vm.RemoveSelectedCommand));
 
-    [HostMethod(Mw5SaveEditorMethodNames.MercsMechsResetSelected)]
-    public Task MechsResetSelected() => On<MechsViewModel>(vm => EditorHost.Run(vm.ResetSelectedCommand));
+    public Task<Done> MercsMechsResetSelectedAsync(NoParams parameters, CancellationToken cancellationToken) =>
+        OnMercsPage<MechsViewModel>(vm => EditorHost.Run(vm.ResetSelectedCommand));
 
-    [HostMethod(Mw5SaveEditorMethodNames.MercsMechsRepairSelected)]
-    public Task MechsRepairSelected() => On<MechsViewModel>(vm => EditorHost.Run(vm.RepairSelectedCommand));
+    public Task<Done> MercsMechsRepairSelectedAsync(NoParams parameters, CancellationToken cancellationToken) =>
+        OnMercsPage<MechsViewModel>(vm => EditorHost.Run(vm.RepairSelectedCommand));
 
-    [HostMethod(Mw5SaveEditorMethodNames.MercsMechsRepairAll)]
-    public Task MechsRepairAll() => On<MechsViewModel>(vm => EditorHost.Run(vm.RepairAllCommand));
+    public Task<Done> MercsMechsRepairAllAsync(NoParams parameters, CancellationToken cancellationToken) =>
+        OnMercsPage<MechsViewModel>(vm => EditorHost.Run(vm.RepairAllCommand));
 
     /// <summary>Opens the Mech Lab for a hangar row, or for the one that is ticked.</summary>
-    [HostMethod(Mw5SaveEditorMethodNames.MercsMechsEditLoadout)]
-    public Task MechsEditLoadout(string? id = null) => On<MechsViewModel>(vm =>
-        EditorHost.Run(vm.EditLoadoutCommand, id is null ? null : RowIds.Find(vm.HangarView, id)));
+    public Task<Done> MercsMechsEditLoadoutAsync(MercsMechsEditLoadoutParams parameters, CancellationToken cancellationToken) => parameters switch
+    {
+        (Id: var id) => OnMercsPage<MechsViewModel>(vm =>
+            EditorHost.Run(vm.EditLoadoutCommand, id is null ? null : RowIds.Find(vm.HangarView, id))),
+    };
 
     /// <summary>Sets the filters and counts that are given.</summary>
-    [HostMethod(Mw5SaveEditorMethodNames.MercsInventoryEdit)]
-    public Task InventoryEdit(
-        string? search = null, ItemFilter? filter = null, int? setCount = null, string? catalogSearch = null,
-        ItemFilter? catalogFilter = null, int? addCount = null, bool? addAmmo = null, int? ammoCount = null) => On<InventoryViewModel>(vm =>
+    public Task<Done> MercsInventoryEditAsync(MercsInventoryEditParams parameters, CancellationToken cancellationToken) => parameters switch
+    {
+        (
+            Search: var search, Filter: var filter, SetCount: var setCount, CatalogSearch: var catalogSearch,
+            CatalogFilter: var catalogFilter, AddCount: var addCount, AddAmmo: var addAmmo, AmmoCount: var ammoCount) =>
+            MercsInventoryEdit(
+                search, filter?.As<ItemFilter>(), EditorHost.Whole(setCount), catalogSearch, catalogFilter?.As<ItemFilter>(),
+                EditorHost.Whole(addCount), addAmmo, EditorHost.Whole(ammoCount)),
+    };
+
+    private Task<Done> MercsInventoryEdit(
+        string? search, ItemFilter? filter, int? setCount, string? catalogSearch,
+        ItemFilter? catalogFilter, int? addCount, bool? addAmmo, int? ammoCount) => OnMercsPage<InventoryViewModel>(vm =>
     {
         if (search is { } newSearch)
         {
@@ -234,68 +289,90 @@ public sealed class MercsPageMethods(EditorHost editor)
         }
     });
 
-    [HostMethod(Mw5SaveEditorMethodNames.MercsInventorySetCount)]
-    public Task InventorySetCount(string id, int count) => On<InventoryViewModel>(vm => RowIds.Find(vm.ItemsView, id).Count = count);
+    public Task<Done> MercsInventorySetCountAsync(MercsInventorySetCountParams parameters, CancellationToken cancellationToken) => parameters switch
+    {
+        (Id: var id, Count: var count) => MercsInventorySetCount(id, EditorHost.Whole(count)),
+    };
 
-    [HostMethod(Mw5SaveEditorMethodNames.MercsInventoryTick)]
-    public Task InventoryTick(string[] ids, bool on) => On<InventoryViewModel>(vm => RowIds.Tick(vm.ItemsView, ids, on));
+    private Task<Done> MercsInventorySetCount(string id, int count) =>
+        OnMercsPage<InventoryViewModel>(vm => RowIds.Find(vm.ItemsView, id).Count = count);
 
-    [HostMethod(Mw5SaveEditorMethodNames.MercsInventoryTickCatalog)]
-    public Task InventoryTickCatalog(string[] ids, bool on) => On<InventoryViewModel>(vm => RowIds.Tick(vm.CatalogView, ids, on));
+    public Task<Done> MercsInventoryTickAsync(TickParams parameters, CancellationToken cancellationToken) => parameters switch
+    {
+        (Ids: var ids, On: var on) => OnMercsPage<InventoryViewModel>(vm => RowIds.Tick(vm.ItemsView, ids, on)),
+    };
 
-    [HostMethod(Mw5SaveEditorMethodNames.MercsInventoryAddSelected)]
-    public Task InventoryAddSelected() => On<InventoryViewModel>(vm => EditorHost.Run(vm.AddSelectedCommand));
+    public Task<Done> MercsInventoryTickCatalogAsync(TickParams parameters, CancellationToken cancellationToken) => parameters switch
+    {
+        (Ids: var ids, On: var on) => OnMercsPage<InventoryViewModel>(vm => RowIds.Tick(vm.CatalogView, ids, on)),
+    };
 
-    [HostMethod(Mw5SaveEditorMethodNames.MercsInventorySetSelectedCount)]
-    public Task InventorySetSelectedCount() => On<InventoryViewModel>(vm => EditorHost.Run(vm.SetSelectedCountCommand));
+    public Task<Done> MercsInventoryAddSelectedAsync(NoParams parameters, CancellationToken cancellationToken) =>
+        OnMercsPage<InventoryViewModel>(vm => EditorHost.Run(vm.AddSelectedCommand));
 
-    [HostMethod(Mw5SaveEditorMethodNames.MercsInventoryRemoveSelected)]
-    public Task InventoryRemoveSelected() => On<InventoryViewModel>(vm => EditorHost.Run(vm.RemoveSelectedCommand));
+    public Task<Done> MercsInventorySetSelectedCountAsync(NoParams parameters, CancellationToken cancellationToken) =>
+        OnMercsPage<InventoryViewModel>(vm => EditorHost.Run(vm.SetSelectedCountCommand));
 
-    [HostMethod(Mw5SaveEditorMethodNames.MercsInventorySelectAllVisible)]
-    public Task InventorySelectAllVisible() => On<InventoryViewModel>(vm => EditorHost.Run(vm.SelectAllVisibleCommand));
+    public Task<Done> MercsInventoryRemoveSelectedAsync(NoParams parameters, CancellationToken cancellationToken) =>
+        OnMercsPage<InventoryViewModel>(vm => EditorHost.Run(vm.RemoveSelectedCommand));
 
-    [HostMethod(Mw5SaveEditorMethodNames.MercsInventoryClearSelection)]
-    public Task InventoryClearSelection() => On<InventoryViewModel>(vm => EditorHost.Run(vm.ClearSelectionCommand));
+    public Task<Done> MercsInventorySelectAllVisibleAsync(NoParams parameters, CancellationToken cancellationToken) =>
+        OnMercsPage<InventoryViewModel>(vm => EditorHost.Run(vm.SelectAllVisibleCommand));
 
-    [HostMethod(Mw5SaveEditorMethodNames.MercsPilotsSelect)]
-    public Task PilotsSelect(string id) => On<PilotsViewModel>(vm => vm.Selected = RowIds.Find(vm.Pilots, id));
+    public Task<Done> MercsInventoryClearSelectionAsync(NoParams parameters, CancellationToken cancellationToken) =>
+        OnMercsPage<InventoryViewModel>(vm => EditorHost.Run(vm.ClearSelectionCommand));
 
-    [HostMethod(Mw5SaveEditorMethodNames.MercsPilotsSetHireAs)]
-    public Task PilotsSetHireAs(HireStyle style) => On<PilotsViewModel>(vm => vm.HireAs = RowIds.Pick(vm.HireOptions, o => o.Style == style));
+    public Task<Done> MercsPilotsSelectAsync(RowParams parameters, CancellationToken cancellationToken) => parameters switch
+    {
+        (Id: var id) => OnMercsPage<PilotsViewModel>(vm => vm.Selected = RowIds.Find(vm.Pilots, id)),
+    };
 
-    [HostMethod(Mw5SaveEditorMethodNames.MercsPilotsHealAll)]
-    public Task PilotsHealAll() => On<PilotsViewModel>(vm => EditorHost.Run(vm.HealAllCommand));
+    public Task<Done> MercsPilotsSetHireAsAsync(MercsPilotsSetHireAsParams parameters, CancellationToken cancellationToken) => parameters switch
+    {
+        (Style: var style) => OnMercsPage<PilotsViewModel>(vm => vm.HireAs = RowIds.Pick(vm.HireOptions, o => o.Style == style.As<HireStyle>())),
+    };
 
-    [HostMethod(Mw5SaveEditorMethodNames.MercsPilotsMaxAllCaps)]
-    public Task PilotsMaxAllCaps() => On<PilotsViewModel>(vm => EditorHost.Run(vm.MaxAllCapsCommand));
+    public Task<Done> MercsPilotsHealAllAsync(NoParams parameters, CancellationToken cancellationToken) =>
+        OnMercsPage<PilotsViewModel>(vm => EditorHost.Run(vm.HealAllCommand));
 
-    [HostMethod(Mw5SaveEditorMethodNames.MercsPilotsTick)]
-    public Task PilotsTick(string[] ids, bool on) => On<PilotsViewModel>(vm => RowIds.Tick(vm.Pilots, ids, on));
+    public Task<Done> MercsPilotsMaxAllCapsAsync(NoParams parameters, CancellationToken cancellationToken) =>
+        OnMercsPage<PilotsViewModel>(vm => EditorHost.Run(vm.MaxAllCapsCommand));
 
-    [HostMethod(Mw5SaveEditorMethodNames.MercsPilotsHealTicked)]
-    public Task PilotsHealTicked() => On<PilotsViewModel>(vm => EditorHost.Run(vm.HealTickedCommand));
+    public Task<Done> MercsPilotsTickAsync(TickParams parameters, CancellationToken cancellationToken) => parameters switch
+    {
+        (Ids: var ids, On: var on) => OnMercsPage<PilotsViewModel>(vm => RowIds.Tick(vm.Pilots, ids, on)),
+    };
 
-    [HostMethod(Mw5SaveEditorMethodNames.MercsPilotsMaxTickedCaps)]
-    public Task PilotsMaxTickedCaps() => On<PilotsViewModel>(vm => EditorHost.Run(vm.MaxTickedCapsCommand));
+    public Task<Done> MercsPilotsHealTickedAsync(NoParams parameters, CancellationToken cancellationToken) =>
+        OnMercsPage<PilotsViewModel>(vm => EditorHost.Run(vm.HealTickedCommand));
 
-    [HostMethod(Mw5SaveEditorMethodNames.MercsPilotsHire)]
-    public Task PilotsHire() => On<PilotsViewModel>(vm => EditorHost.Run(vm.HireCommand));
+    public Task<Done> MercsPilotsMaxTickedCapsAsync(NoParams parameters, CancellationToken cancellationToken) =>
+        OnMercsPage<PilotsViewModel>(vm => EditorHost.Run(vm.MaxTickedCapsCommand));
 
-    [HostMethod(Mw5SaveEditorMethodNames.MercsPilotsRelease)]
-    public Task PilotsRelease() => On<PilotsViewModel>(vm => EditorHost.Run(vm.ReleaseCommand));
+    public Task<Done> MercsPilotsHireAsync(NoParams parameters, CancellationToken cancellationToken) =>
+        OnMercsPage<PilotsViewModel>(vm => EditorHost.Run(vm.HireCommand));
 
-    [HostMethod(Mw5SaveEditorMethodNames.MercsPilotsMoveUp)]
-    public Task PilotsMoveUp() => On<PilotsViewModel>(vm => EditorHost.Run(vm.MoveUpCommand));
+    public Task<Done> MercsPilotsReleaseAsync(NoParams parameters, CancellationToken cancellationToken) =>
+        OnMercsPage<PilotsViewModel>(vm => EditorHost.Run(vm.ReleaseCommand));
 
-    [HostMethod(Mw5SaveEditorMethodNames.MercsPilotsMoveDown)]
-    public Task PilotsMoveDown() => On<PilotsViewModel>(vm => EditorHost.Run(vm.MoveDownCommand));
+    public Task<Done> MercsPilotsMoveUpAsync(NoParams parameters, CancellationToken cancellationToken) =>
+        OnMercsPage<PilotsViewModel>(vm => EditorHost.Run(vm.MoveUpCommand));
+
+    public Task<Done> MercsPilotsMoveDownAsync(NoParams parameters, CancellationToken cancellationToken) =>
+        OnMercsPage<PilotsViewModel>(vm => EditorHost.Run(vm.MoveDownCommand));
 
     /// <summary>Sets the selected pilot's fields that are given.</summary>
-    [HostMethod(Mw5SaveEditorMethodNames.MercsPilotEdit)]
-    public Task PilotEdit(
-        string? fullName = null, string? callsign = null, string? bio = null, string? portrait = null, string? voice = null,
-        int? salary = null, string? traitToAdd = null, string? persona = null) => Pilot(vm =>
+    public Task<Done> MercsPilotEditAsync(MercsPilotEditParams parameters, CancellationToken cancellationToken) => parameters switch
+    {
+        (
+            FullName: var fullName, Callsign: var callsign, Bio: var bio, Portrait: var portrait, Voice: var voice,
+            Salary: var salary, TraitToAdd: var traitToAdd, Persona: var persona) =>
+            MercsPilotEdit(fullName, callsign, bio, portrait, voice, EditorHost.Whole(salary), traitToAdd, persona),
+    };
+
+    private Task<Done> MercsPilotEdit(
+        string? fullName, string? callsign, string? bio, string? portrait, string? voice,
+        int? salary, string? traitToAdd, string? persona) => OnPilot(vm =>
     {
         if (fullName is { } newFullName)
         {
@@ -338,8 +415,13 @@ public sealed class MercsPageMethods(EditorHost editor)
         }
     });
 
-    [HostMethod(Mw5SaveEditorMethodNames.MercsPilotEditSkill)]
-    public Task PilotEditSkill(int index, int? cap = null, int? experience = null) => Pilot(vm =>
+    public Task<Done> MercsPilotEditSkillAsync(MercsPilotEditSkillParams parameters, CancellationToken cancellationToken) => parameters switch
+    {
+        (Index: var index, Cap: var cap, Experience: var experience) =>
+            MercsPilotEditSkill(EditorHost.Whole(index), EditorHost.Whole(cap), EditorHost.Whole(experience)),
+    };
+
+    private Task<Done> MercsPilotEditSkill(int index, int? cap, int? experience) => OnPilot(vm =>
     {
         var skill = RowIds.At(vm.Skills, index);
 
@@ -354,40 +436,45 @@ public sealed class MercsPageMethods(EditorHost editor)
         }
     });
 
-    [HostMethod(Mw5SaveEditorMethodNames.MercsPilotHeal)]
-    public Task PilotHeal() => Pilot(vm => EditorHost.Run(vm.HealCommand));
+    public Task<Done> MercsPilotHealAsync(NoParams parameters, CancellationToken cancellationToken) =>
+        OnPilot(vm => EditorHost.Run(vm.HealCommand));
 
-    [HostMethod(Mw5SaveEditorMethodNames.MercsPilotMaxCaps)]
-    public Task PilotMaxCaps() => Pilot(vm => EditorHost.Run(vm.MaxCapsCommand));
+    public Task<Done> MercsPilotMaxCapsAsync(NoParams parameters, CancellationToken cancellationToken) =>
+        OnPilot(vm => EditorHost.Run(vm.MaxCapsCommand));
 
-    [HostMethod(Mw5SaveEditorMethodNames.MercsPilotApplyPersona)]
-    public Task PilotApplyPersona() => Pilot(vm => EditorHost.Run(vm.ApplyPersonaCommand));
+    public Task<Done> MercsPilotApplyPersonaAsync(NoParams parameters, CancellationToken cancellationToken) =>
+        OnPilot(vm => EditorHost.Run(vm.ApplyPersonaCommand));
 
-    [HostMethod(Mw5SaveEditorMethodNames.MercsPilotAddTrait)]
-    public Task PilotAddTrait() => Pilot(vm => EditorHost.Run(vm.AddTraitCommand));
+    public Task<Done> MercsPilotAddTraitAsync(NoParams parameters, CancellationToken cancellationToken) =>
+        OnPilot(vm => EditorHost.Run(vm.AddTraitCommand));
 
-    [HostMethod(Mw5SaveEditorMethodNames.MercsPilotRemoveTrait)]
-    public Task PilotRemoveTrait(string asset) => Pilot(vm =>
-        EditorHost.Run(vm.RemoveTraitCommand, RowIds.Pick(vm.Traits, t => t.Asset == asset)));
+    public Task<Done> MercsPilotRemoveTraitAsync(AssetParams parameters, CancellationToken cancellationToken) => parameters switch
+    {
+        (Asset: var asset) => OnPilot(vm =>
+            EditorHost.Run(vm.RemoveTraitCommand, RowIds.Pick(vm.Traits, t => t.Asset == asset))),
+    };
 
-    [HostMethod(Mw5SaveEditorMethodNames.MercsFactionsSetStanding)]
-    public Task FactionsSetStanding(int index, int standing) => On<FactionsViewModel>(vm =>
+    public Task<Done> MercsFactionsSetStandingAsync(MercsFactionsSetStandingParams parameters, CancellationToken cancellationToken) => parameters switch
+    {
+        (Index: var index, Standing: var standing) => MercsFactionsSetStanding(EditorHost.Whole(index), EditorHost.Whole(standing)),
+    };
+
+    private Task<Done> MercsFactionsSetStanding(int index, int standing) => OnMercsPage<FactionsViewModel>(vm =>
     {
         var faction = RowIds.At(vm.Factions, index);
         faction.Standing = Math.Clamp(standing, faction.MinStanding, faction.MaxStanding);
     });
 
     /// <summary>Sets every standing; the active limit when none is given.</summary>
-    [HostMethod(Mw5SaveEditorMethodNames.MercsFactionsSetAll)]
-    public Task FactionsSetAll(int? standing = null) => On<FactionsViewModel>(vm =>
+    public Task<Done> MercsFactionsSetAllAsync(MercsFactionsSetAllParams parameters, CancellationToken cancellationToken) => parameters switch
+    {
+        (Standing: var standing) => MercsFactionsSetAll(EditorHost.Whole(standing)),
+    };
+
+    private Task<Done> MercsFactionsSetAll(int? standing) => OnMercsPage<FactionsViewModel>(vm =>
         EditorHost.Run(vm.SetAllCommand, standing?.ToString(CultureInfo.InvariantCulture) ?? "max"));
 
-    /// <summary>Runs on the page's view model, which exists on the wire only while its page is on screen.</summary>
-    private Task On<T>(Action<T> edit)
-        where T : class => editor.Edit(shell => edit(
-            shell.Mercs.CurrentView as T ?? throw new HostMethodException(JsonRpcErrorCodes.NotFound, "That page isn't open.")));
-
-    private Task Pilot(Action<PilotViewModel> edit) => On<PilotsViewModel>(vm => edit(
+    private Task<Done> OnPilot(Action<PilotViewModel> edit) => OnMercsPage<PilotsViewModel>(vm => edit(
         vm.Selected ?? throw new HostMethodException(JsonRpcErrorCodes.NotFound, "No pilot is selected.")));
 
     private static CareerRowViewModel Career(CompanyViewModel vm, int index)

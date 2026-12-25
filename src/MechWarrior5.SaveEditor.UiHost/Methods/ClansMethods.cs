@@ -1,41 +1,61 @@
 using System.Globalization;
 using MechWarrior5.SaveEditor.Presentation.Clans;
+using MechWarrior5.SaveEditor.UiHost.Slices;
 
 namespace MechWarrior5.SaveEditor.UiHost.Methods;
 
-/// <summary>The Clans editor: its save, navigation and pages.</summary>
-public sealed class ClansMethods(EditorHost editor)
+// The Clans editor: its save, navigation and pages.
+public sealed partial class EditorMethods
 {
-    [HostMethod(Mw5SaveEditorMethodNames.ClansNavigate)]
-    public Task Navigate(Page page) => Main(vm => EditorHost.Run(vm.NavigateCommand, page));
+    public Task<Done> ClansNavigateAsync(ClansNavigateParams parameters, CancellationToken cancellationToken) => parameters switch
+    {
+        (Page: var page) => OnClans(vm => EditorHost.Run(vm.NavigateCommand, page.As<Page>())),
+    };
 
-    [HostMethod(Mw5SaveEditorMethodNames.ClansBrowse)]
-    public Task Browse() => Main(vm => EditorHost.Run(vm.BrowseCommand));
+    public Task<Done> ClansBrowseAsync(NoParams parameters, CancellationToken cancellationToken) =>
+        OnClans(vm => EditorHost.Run(vm.BrowseCommand));
 
-    [HostMethod(Mw5SaveEditorMethodNames.ClansSave)]
-    public Task Save() => Main(vm => EditorHost.Run(vm.SaveCommand));
+    public Task<Done> ClansSaveAsync(NoParams parameters, CancellationToken cancellationToken) =>
+        OnClans(vm => EditorHost.Run(vm.SaveCommand));
 
-    [HostMethod(Mw5SaveEditorMethodNames.ClansClose)]
-    public Task Close() => Main(vm => EditorHost.Run(vm.CloseCommand));
+    public Task<Done> ClansCloseAsync(NoParams parameters, CancellationToken cancellationToken) =>
+        OnClans(vm => EditorHost.Run(vm.CloseCommand));
 
-    [HostMethod(Mw5SaveEditorMethodNames.ClansSetSaveName)]
-    public Task SetSaveName(string name) => Main(vm => vm.SaveName = name);
+    public Task<Done> ClansSetSaveNameAsync(NameParams parameters, CancellationToken cancellationToken) => parameters switch
+    {
+        (Name: var name) => OnClans(vm => vm.SaveName = name),
+    };
 
-    [HostMethod(Mw5SaveEditorMethodNames.ClansStartOpen)]
-    public Task StartOpen(string path) => On<StartViewModel>(vm => EditorHost.Run(vm.OpenCommand, RowIds.Pick(vm.Saves, s => s.Path == path)));
+    public Task<Done> ClansStartOpenAsync(PathParams parameters, CancellationToken cancellationToken) => parameters switch
+    {
+        (Path: var path) => OnClansPage<StartViewModel>(vm => EditorHost.Run(vm.OpenCommand, RowIds.Pick(vm.Saves, s => s.Path == path))),
+    };
 
-    [HostMethod(Mw5SaveEditorMethodNames.ClansStartReload)]
-    public Task StartReload() => On<StartViewModel>(vm => EditorHost.Run(vm.ReloadCommand));
+    public Task<Done> ClansStartReloadAsync(NoParams parameters, CancellationToken cancellationToken) =>
+        OnClansPage<StartViewModel>(vm => EditorHost.Run(vm.ReloadCommand));
 
-    [HostMethod(Mw5SaveEditorMethodNames.ClansResourcesSetAmount)]
-    public Task ResourcesSetAmount(string asset, int amount) => On<ResourcesViewModel>(vm => Amount(vm, asset).Amount = amount);
+    public Task<Done> ClansResourcesSetAmountAsync(ClansResourcesSetAmountParams parameters, CancellationToken cancellationToken) => parameters switch
+    {
+        (Asset: var asset, Amount: var amount) => ClansResourcesSetAmount(asset, EditorHost.Whole(amount)),
+    };
 
-    [HostMethod(Mw5SaveEditorMethodNames.ClansResourcesAdd)]
-    public Task ResourcesAdd(string asset, int step) => On<ResourcesViewModel>(vm =>
+    private Task<Done> ClansResourcesSetAmount(string asset, int amount) =>
+        OnClansPage<ResourcesViewModel>(vm => Amount(vm, asset).Amount = amount);
+
+    public Task<Done> ClansResourcesAddAsync(ClansResourcesAddParams parameters, CancellationToken cancellationToken) => parameters switch
+    {
+        (Asset: var asset, Step: var step) => ClansResourcesAdd(asset, EditorHost.Whole(step)),
+    };
+
+    private Task<Done> ClansResourcesAdd(string asset, int step) => OnClansPage<ResourcesViewModel>(vm =>
         EditorHost.Run(Amount(vm, asset).AddCommand, step.ToString(CultureInfo.CurrentCulture)));
 
-    [HostMethod(Mw5SaveEditorMethodNames.ClansMechsEdit)]
-    public Task MechsEdit(string? filter = null, int? copies = null, string? newName = null) => On<MechsViewModel>(vm =>
+    public Task<Done> ClansMechsEditAsync(ClansMechsEditParams parameters, CancellationToken cancellationToken) => parameters switch
+    {
+        (Filter: var filter, Copies: var copies, NewName: var newName) => ClansMechsEdit(filter, EditorHost.Whole(copies), newName),
+    };
+
+    private Task<Done> ClansMechsEdit(string? filter, int? copies, string? newName) => OnClansPage<MechsViewModel>(vm =>
     {
         if (filter is { } newFilter)
         {
@@ -53,32 +73,38 @@ public sealed class ClansMethods(EditorHost editor)
         }
     });
 
-    [HostMethod(Mw5SaveEditorMethodNames.ClansMechsTick)]
-    public Task MechsTick(string[] ids, bool on) => On<MechsViewModel>(vm => RowIds.Tick(vm.View, ids, on));
+    public Task<Done> ClansMechsTickAsync(TickParams parameters, CancellationToken cancellationToken) => parameters switch
+    {
+        (Ids: var ids, On: var on) => OnClansPage<MechsViewModel>(vm => RowIds.Tick(vm.View, ids, on)),
+    };
 
-    [HostMethod(Mw5SaveEditorMethodNames.ClansMechsSelectAll)]
-    public Task MechsSelectAll() => On<MechsViewModel>(vm => EditorHost.Run(vm.SelectAllCommand));
+    public Task<Done> ClansMechsSelectAllAsync(NoParams parameters, CancellationToken cancellationToken) =>
+        OnClansPage<MechsViewModel>(vm => EditorHost.Run(vm.SelectAllCommand));
 
-    [HostMethod(Mw5SaveEditorMethodNames.ClansMechsSelectNone)]
-    public Task MechsSelectNone() => On<MechsViewModel>(vm => EditorHost.Run(vm.SelectNoneCommand));
+    public Task<Done> ClansMechsSelectNoneAsync(NoParams parameters, CancellationToken cancellationToken) =>
+        OnClansPage<MechsViewModel>(vm => EditorHost.Run(vm.SelectNoneCommand));
 
-    [HostMethod(Mw5SaveEditorMethodNames.ClansMechsSelectDamaged)]
-    public Task MechsSelectDamaged() => On<MechsViewModel>(vm => EditorHost.Run(vm.SelectDamagedCommand));
+    public Task<Done> ClansMechsSelectDamagedAsync(NoParams parameters, CancellationToken cancellationToken) =>
+        OnClansPage<MechsViewModel>(vm => EditorHost.Run(vm.SelectDamagedCommand));
 
-    [HostMethod(Mw5SaveEditorMethodNames.ClansMechsRepair)]
-    public Task MechsRepair() => On<MechsViewModel>(vm => EditorHost.Run(vm.RepairCommand));
+    public Task<Done> ClansMechsRepairAsync(NoParams parameters, CancellationToken cancellationToken) =>
+        OnClansPage<MechsViewModel>(vm => EditorHost.Run(vm.RepairCommand));
 
-    [HostMethod(Mw5SaveEditorMethodNames.ClansMechsDuplicate)]
-    public Task MechsDuplicate() => On<MechsViewModel>(vm => EditorHost.Run(vm.DuplicateCommand));
+    public Task<Done> ClansMechsDuplicateAsync(NoParams parameters, CancellationToken cancellationToken) =>
+        OnClansPage<MechsViewModel>(vm => EditorHost.Run(vm.DuplicateCommand));
 
-    [HostMethod(Mw5SaveEditorMethodNames.ClansMechsRemove)]
-    public Task MechsRemove() => On<MechsViewModel>(vm => EditorHost.Run(vm.RemoveCommand));
+    public Task<Done> ClansMechsRemoveAsync(NoParams parameters, CancellationToken cancellationToken) =>
+        OnClansPage<MechsViewModel>(vm => EditorHost.Run(vm.RemoveCommand));
 
-    [HostMethod(Mw5SaveEditorMethodNames.ClansMechsRename)]
-    public Task MechsRename() => On<MechsViewModel>(vm => EditorHost.Run(vm.RenameCommand));
+    public Task<Done> ClansMechsRenameAsync(NoParams parameters, CancellationToken cancellationToken) =>
+        OnClansPage<MechsViewModel>(vm => EditorHost.Run(vm.RenameCommand));
 
-    [HostMethod(Mw5SaveEditorMethodNames.ClansPilotsEdit)]
-    public Task PilotsEdit(string id, int? experience = null, string? skillToAdd = null) => On<PilotsViewModel>(vm =>
+    public Task<Done> ClansPilotsEditAsync(ClansPilotsEditParams parameters, CancellationToken cancellationToken) => parameters switch
+    {
+        (Id: var id, Experience: var experience, SkillToAdd: var skillToAdd) => ClansPilotsEdit(id, EditorHost.Whole(experience), skillToAdd),
+    };
+
+    private Task<Done> ClansPilotsEdit(string id, int? experience, string? skillToAdd) => OnClansPage<PilotsViewModel>(vm =>
     {
         var pilot = RowIds.Find(vm.Pilots, id);
 
@@ -93,24 +119,44 @@ public sealed class ClansMethods(EditorHost editor)
         }
     });
 
-    [HostMethod(Mw5SaveEditorMethodNames.ClansPilotsAddXp)]
-    public Task PilotsAddXp(string id, int step) => On<PilotsViewModel>(vm =>
+    public Task<Done> ClansPilotsAddXpAsync(ClansPilotsAddXpParams parameters, CancellationToken cancellationToken) => parameters switch
+    {
+        (Id: var id, Step: var step) => ClansPilotsAddXp(id, EditorHost.Whole(step)),
+    };
+
+    private Task<Done> ClansPilotsAddXp(string id, int step) => OnClansPage<PilotsViewModel>(vm =>
         EditorHost.Run(RowIds.Find(vm.Pilots, id).AddXpCommand, step.ToString(CultureInfo.CurrentCulture)));
 
-    [HostMethod(Mw5SaveEditorMethodNames.ClansPilotsAddSkill)]
-    public Task PilotsAddSkill(string id) => On<PilotsViewModel>(vm => EditorHost.Run(RowIds.Find(vm.Pilots, id).AddSkillCommand));
+    public Task<Done> ClansPilotsAddSkillAsync(RowParams parameters, CancellationToken cancellationToken) => parameters switch
+    {
+        (Id: var id) => OnClansPage<PilotsViewModel>(vm => EditorHost.Run(RowIds.Find(vm.Pilots, id).AddSkillCommand)),
+    };
 
-    [HostMethod(Mw5SaveEditorMethodNames.ClansPilotsMaxSkills)]
-    public Task PilotsMaxSkills(string id) => On<PilotsViewModel>(vm => EditorHost.Run(RowIds.Find(vm.Pilots, id).MaxSkillsCommand));
+    public Task<Done> ClansPilotsMaxSkillsAsync(RowParams parameters, CancellationToken cancellationToken) => parameters switch
+    {
+        (Id: var id) => OnClansPage<PilotsViewModel>(vm => EditorHost.Run(RowIds.Find(vm.Pilots, id).MaxSkillsCommand)),
+    };
 
-    [HostMethod(Mw5SaveEditorMethodNames.ClansPilotsSetRank)]
-    public Task PilotsSetRank(string id, string asset, int rank) => On<PilotsViewModel>(vm => Skill(vm, id, asset).Rank = rank);
+    public Task<Done> ClansPilotsSetRankAsync(ClansPilotsSetRankParams parameters, CancellationToken cancellationToken) => parameters switch
+    {
+        (Id: var id, Asset: var asset, Rank: var rank) => ClansPilotsSetRank(id, asset, EditorHost.Whole(rank)),
+    };
 
-    [HostMethod(Mw5SaveEditorMethodNames.ClansPilotsRemoveSkill)]
-    public Task PilotsRemoveSkill(string id, string asset) => On<PilotsViewModel>(vm => EditorHost.Run(Skill(vm, id, asset).RemoveCommand));
+    private Task<Done> ClansPilotsSetRank(string id, string asset, int rank) =>
+        OnClansPage<PilotsViewModel>(vm => Skill(vm, id, asset).Rank = rank);
 
-    [HostMethod(Mw5SaveEditorMethodNames.ClansInventoryEdit)]
-    public Task InventoryEdit(string? filter = null, int? addCount = null, string? itemToAdd = null) => On<InventoryViewModel>(vm =>
+    public Task<Done> ClansPilotsRemoveSkillAsync(ClansPilotsRemoveSkillParams parameters, CancellationToken cancellationToken) => parameters switch
+    {
+        (Id: var id, Asset: var asset) => OnClansPage<PilotsViewModel>(vm => EditorHost.Run(Skill(vm, id, asset).RemoveCommand)),
+    };
+
+    public Task<Done> ClansInventoryEditAsync(ClansInventoryEditParams parameters, CancellationToken cancellationToken) => parameters switch
+    {
+        (Filter: var filter, AddCount: var addCount, ItemToAdd: var itemToAdd) =>
+            ClansInventoryEdit(filter, EditorHost.Whole(addCount), itemToAdd),
+    };
+
+    private Task<Done> ClansInventoryEdit(string? filter, int? addCount, string? itemToAdd) => OnClansPage<InventoryViewModel>(vm =>
     {
         if (filter is { } newFilter)
         {
@@ -128,48 +174,63 @@ public sealed class ClansMethods(EditorHost editor)
         }
     });
 
-    [HostMethod(Mw5SaveEditorMethodNames.ClansInventorySetQuantity)]
-    public Task InventorySetQuantity(string id, int quantity) => On<InventoryViewModel>(vm => RowIds.Find(vm.View, id).Quantity = quantity);
+    public Task<Done> ClansInventorySetQuantityAsync(ClansInventorySetQuantityParams parameters, CancellationToken cancellationToken) => parameters switch
+    {
+        (Id: var id, Quantity: var quantity) => ClansInventorySetQuantity(id, EditorHost.Whole(quantity)),
+    };
 
-    [HostMethod(Mw5SaveEditorMethodNames.ClansInventoryTick)]
-    public Task InventoryTick(string[] ids, bool on) => On<InventoryViewModel>(vm => RowIds.Tick(vm.View, ids, on));
+    private Task<Done> ClansInventorySetQuantity(string id, int quantity) =>
+        OnClansPage<InventoryViewModel>(vm => RowIds.Find(vm.View, id).Quantity = quantity);
 
-    [HostMethod(Mw5SaveEditorMethodNames.ClansInventoryAddToTicked)]
-    public Task InventoryAddToTicked(int amount) => On<InventoryViewModel>(vm =>
+    public Task<Done> ClansInventoryTickAsync(TickParams parameters, CancellationToken cancellationToken) => parameters switch
+    {
+        (Ids: var ids, On: var on) => OnClansPage<InventoryViewModel>(vm => RowIds.Tick(vm.View, ids, on)),
+    };
+
+    public Task<Done> ClansInventoryAddToTickedAsync(ClansInventoryAddToTickedParams parameters, CancellationToken cancellationToken) => parameters switch
+    {
+        (Amount: var amount) => ClansInventoryAddToTicked(EditorHost.Whole(amount)),
+    };
+
+    private Task<Done> ClansInventoryAddToTicked(int amount) => OnClansPage<InventoryViewModel>(vm =>
         EditorHost.Run(vm.AddToTickedCommand, amount.ToString(CultureInfo.CurrentCulture)));
 
-    [HostMethod(Mw5SaveEditorMethodNames.ClansInventoryAddItem)]
-    public Task InventoryAddItem() => On<InventoryViewModel>(vm => EditorHost.Run(vm.AddItemCommand));
+    public Task<Done> ClansInventoryAddItemAsync(NoParams parameters, CancellationToken cancellationToken) =>
+        OnClansPage<InventoryViewModel>(vm => EditorHost.Run(vm.AddItemCommand));
 
-    [HostMethod(Mw5SaveEditorMethodNames.ClansInventoryRemoveTicked)]
-    public Task InventoryRemoveTicked() => On<InventoryViewModel>(vm => EditorHost.Run(vm.RemoveTickedCommand));
+    public Task<Done> ClansInventoryRemoveTickedAsync(NoParams parameters, CancellationToken cancellationToken) =>
+        OnClansPage<InventoryViewModel>(vm => EditorHost.Run(vm.RemoveTickedCommand));
 
-    [HostMethod(Mw5SaveEditorMethodNames.ClansInventorySelectAll)]
-    public Task InventorySelectAll() => On<InventoryViewModel>(vm => EditorHost.Run(vm.SelectAllCommand));
+    public Task<Done> ClansInventorySelectAllAsync(NoParams parameters, CancellationToken cancellationToken) =>
+        OnClansPage<InventoryViewModel>(vm => EditorHost.Run(vm.SelectAllCommand));
 
-    [HostMethod(Mw5SaveEditorMethodNames.ClansInventorySelectNone)]
-    public Task InventorySelectNone() => On<InventoryViewModel>(vm => EditorHost.Run(vm.SelectNoneCommand));
+    public Task<Done> ClansInventorySelectNoneAsync(NoParams parameters, CancellationToken cancellationToken) =>
+        OnClansPage<InventoryViewModel>(vm => EditorHost.Run(vm.SelectNoneCommand));
 
-    [HostMethod(Mw5SaveEditorMethodNames.ClansSettingsSetSaveFolder)]
-    public Task SettingsSetSaveFolder(string folder) => On<SettingsViewModel>(vm =>
+    public Task<Done> ClansSettingsSetSaveFolderAsync(ClansSettingsSetSaveFolderParams parameters, CancellationToken cancellationToken) => parameters switch
+    {
+        (Folder: var folder) => ClansSettingsSetSaveFolder(folder),
+    };
+
+    private Task<Done> ClansSettingsSetSaveFolder(string folder) => OnClansPage<SettingsViewModel>(vm =>
     {
         EditorHost.CheckFolder(SettingsViewModel.SaveFolderProblem(folder), "folder");
         vm.SaveFolder = folder.Trim();
     });
 
-    [HostMethod(Mw5SaveEditorMethodNames.ClansSettingsResetFolder)]
-    public Task SettingsResetFolder() => On<SettingsViewModel>(vm => EditorHost.Run(vm.ResetFolderCommand));
+    public Task<Done> ClansSettingsResetFolderAsync(NoParams parameters, CancellationToken cancellationToken) =>
+        OnClansPage<SettingsViewModel>(vm => EditorHost.Run(vm.ResetFolderCommand));
 
-    [HostMethod(Mw5SaveEditorMethodNames.ClansSettingsChooseOodle)]
-    public Task SettingsChooseOodle() => On<SettingsViewModel>(vm => EditorHost.Run(vm.ChooseOodleCommand));
+    public Task<Done> ClansSettingsChooseOodleAsync(NoParams parameters, CancellationToken cancellationToken) =>
+        OnClansPage<SettingsViewModel>(vm => EditorHost.Run(vm.ChooseOodleCommand));
 
-    [HostMethod(Mw5SaveEditorMethodNames.ClansSettingsSearchAgain)]
-    public Task SettingsSearchAgain() => On<SettingsViewModel>(vm => EditorHost.Run(vm.SearchAgainCommand));
+    public Task<Done> ClansSettingsSearchAgainAsync(NoParams parameters, CancellationToken cancellationToken) =>
+        OnClansPage<SettingsViewModel>(vm => EditorHost.Run(vm.SearchAgainCommand));
 
-    private Task Main(Action<ClansMainViewModel> edit) => editor.Edit(shell => edit(shell.Clans));
+    private Task<Done> OnClans(Action<ClansMainViewModel> edit) => editor.Edit(shell => edit(shell.Clans));
 
     /// <summary>Runs on the page's view model, which exists on the wire only while its page is on screen.</summary>
-    private Task On<T>(Action<T> edit)
+    private Task<Done> OnClansPage<T>(Action<T> edit)
         where T : class => editor.Edit(shell => edit(
             shell.Clans.CurrentView as T ?? throw new HostMethodException(JsonRpcErrorCodes.NotFound, "That page isn't open.")));
 

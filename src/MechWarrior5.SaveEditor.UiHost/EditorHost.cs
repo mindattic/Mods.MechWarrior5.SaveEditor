@@ -1,3 +1,5 @@
+using System.Runtime.CompilerServices;
+
 using CommunityToolkit.Mvvm.Input;
 using MechWarrior5.Mercs.SaveEditor.Core.Catalog;
 using MechWarrior5.SaveEditor.Presentation.Clans;
@@ -64,14 +66,14 @@ public sealed partial class EditorHost(IElectronState state, LaunchArguments lau
     /// Changes the editor as the player would. Refused while a dialog or the Mech Lab is open: both are modal, and the
     /// view models rely on nothing else being edited meanwhile.
     /// </summary>
-    public Task Edit(Action<ShellViewModel> edit) => Do(() =>
+    public Task<Done> Edit(Action<ShellViewModel> edit) => Do(() =>
     {
         CheckNothingModal();
         edit(Shell);
     });
 
     /// <summary>Changes the open Mech Lab.</summary>
-    public Task EditLab(Action<LoadoutEditorViewModel> edit) => Do(() =>
+    public Task<Done> EditLab(Action<LoadoutEditorViewModel> edit) => Do(() =>
     {
         CheckNoDialog();
         edit(Lab);
@@ -81,7 +83,7 @@ public sealed partial class EditorHost(IElectronState state, LaunchArguments lau
 
     public Task<T> Read<T>(Func<ShellViewModel, T> read) => Thread.Call(() => read(Shell));
 
-    public Task Answer(string id, DialogChoice choice, string? path) => Do(() => _dialogs.Answer(id, choice, path));
+    public Task<Done> Answer(string id, DialogChoice choice, string? path) => Do(() => _dialogs.Answer(id, choice, path));
 
     /// <summary>Asks about unsaved edits in both games; completes when the player has answered.</summary>
     public async Task<bool> ConfirmExit() => await await Thread.Call(() =>
@@ -119,16 +121,29 @@ public sealed partial class EditorHost(IElectronState state, LaunchArguments lau
     }
 
     /// <summary>
+    /// A whole number of the contract, which are all long, as the int the editor takes. One that doesn't fit is refused as
+    /// the kit refuses a wrong type; <paramref name="field"/> is the variable's name, so give it the contract field's.
+    /// </summary>
+    public static int Whole(long value, [CallerArgumentExpression(nameof(value))] string field = "") =>
+        value is >= int.MinValue and <= int.MaxValue
+            ? (int)value
+            : throw new HostMethodException(JsonRpcErrorCodes.InvalidParams, $"{field} must be a number.", new { fields = new[] { field } });
+
+    /// <summary>The same for a number that may be left out.</summary>
+    public static int? Whole(long? value, [CallerArgumentExpression(nameof(value))] string field = "") =>
+        value is { } given ? Whole(given, field) : null;
+
+    /// <summary>
     /// Starts work that may wait for the player, without making the call wait too. async void: a failure is posted to the
     /// editor thread and reaches <see cref="OnUnhandled"/>.
     /// </summary>
     public static async void Begin(Func<Task> work) => await work();
 
-    /// <summary>Async so that the call has no result: the kit would send a returned Task&lt;bool&gt;'s value.</summary>
-    private async Task Do(Action work) => await Thread.Call(() =>
+    /// <summary>Answers null, not an empty <see cref="Done"/>: the wire has always carried <c>"result": null</c> for these.</summary>
+    private Task<Done> Do(Action work) => Thread.Call(() =>
     {
         work();
-        return true;
+        return (Done)null!;
     });
 
     private void CheckNothingModal()

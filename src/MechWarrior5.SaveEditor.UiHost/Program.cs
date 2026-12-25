@@ -12,12 +12,8 @@ builder.AddElectronHost(host =>
 builder.Services.AddSingleton(new LaunchArguments(args));
 builder.Services.AddSingleton<EditorHost>();
 builder.Services.AddHostedService(services => services.GetRequiredService<EditorHost>());
+builder.AddContract<IMw5SaveEditorMethods, EditorMethods>();
 
 var app = builder.Build();
 app.MapElectronHost();
-app.MapHostMethods<ShellMethods>();
-app.MapHostMethods<MercsMethods>();
-app.MapHostMethods<MercsPageMethods>();
-app.MapHostMethods<LabMethods>();
-app.MapHostMethods<ClansMethods>();
 app.Run();

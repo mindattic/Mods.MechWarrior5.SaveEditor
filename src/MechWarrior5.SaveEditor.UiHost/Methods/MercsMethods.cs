@@ -1,41 +1,54 @@
 using MechWarrior5.SaveEditor.Presentation.ViewModels;
+using MechWarrior5.SaveEditor.UiHost.Slices;
 
 namespace MechWarrior5.SaveEditor.UiHost.Methods;
 
-/// <summary>The Mercenaries editor: its save, navigation, and the Start and Settings pages.</summary>
-public sealed class MercsMethods(EditorHost editor)
+// The Mercenaries editor: its save, navigation, and the Start and Settings pages.
+public sealed partial class EditorMethods
 {
-    [HostMethod(Mw5SaveEditorMethodNames.MercsNavigate)]
-    public Task Navigate(Page page) => Main(vm => EditorHost.Run(vm.NavigateCommand, page));
+    public Task<Done> MercsNavigateAsync(MercsNavigateParams parameters, CancellationToken cancellationToken) => parameters switch
+    {
+        (Page: var page) => OnMercs(vm => EditorHost.Run(vm.NavigateCommand, page.As<Page>())),
+    };
 
-    [HostMethod(Mw5SaveEditorMethodNames.MercsBrowse)]
-    public Task Browse() => Main(vm => EditorHost.Run(vm.BrowseCommand));
+    public Task<Done> MercsBrowseAsync(NoParams parameters, CancellationToken cancellationToken) =>
+        OnMercs(vm => EditorHost.Run(vm.BrowseCommand));
 
-    [HostMethod(Mw5SaveEditorMethodNames.MercsSave)]
-    public Task Save() => Main(vm => EditorHost.Run(vm.SaveCommand));
+    public Task<Done> MercsSaveAsync(NoParams parameters, CancellationToken cancellationToken) =>
+        OnMercs(vm => EditorHost.Run(vm.SaveCommand));
 
-    [HostMethod(Mw5SaveEditorMethodNames.MercsSaveAs)]
-    public Task SaveAs() => Main(vm => EditorHost.Run(vm.SaveAsCommand));
+    public Task<Done> MercsSaveAsAsync(NoParams parameters, CancellationToken cancellationToken) =>
+        OnMercs(vm => EditorHost.Run(vm.SaveAsCommand));
 
-    [HostMethod(Mw5SaveEditorMethodNames.MercsClose)]
-    public Task Close() => Main(vm => EditorHost.Run(vm.CloseCommand));
+    public Task<Done> MercsCloseAsync(NoParams parameters, CancellationToken cancellationToken) =>
+        OnMercs(vm => EditorHost.Run(vm.CloseCommand));
 
-    [HostMethod(Mw5SaveEditorMethodNames.MercsSetSaveName)]
-    public Task SetSaveName(string name) => Main(vm => vm.SaveName = name);
+    public Task<Done> MercsSetSaveNameAsync(NameParams parameters, CancellationToken cancellationToken) => parameters switch
+    {
+        (Name: var name) => OnMercs(vm => vm.SaveName = name),
+    };
 
-    [HostMethod(Mw5SaveEditorMethodNames.MercsStartSelect)]
-    public Task StartSelect(string folder) => On<StartViewModel>(vm =>
-        vm.SelectedCampaign = RowIds.Pick(vm.Campaigns, c => c.Folder == folder));
+    public Task<Done> MercsStartSelectAsync(MercsStartSelectParams parameters, CancellationToken cancellationToken) => parameters switch
+    {
+        (Folder: var folder) => OnMercsPage<StartViewModel>(vm =>
+            vm.SelectedCampaign = RowIds.Pick(vm.Campaigns, c => c.Folder == folder)),
+    };
 
-    [HostMethod(Mw5SaveEditorMethodNames.MercsStartOpen)]
-    public Task StartOpen(string path) => On<StartViewModel>(vm =>
-        EditorHost.Run(vm.OpenCommand, RowIds.Pick(vm.Campaigns.SelectMany(c => c.Saves), s => s.Path == path)));
+    public Task<Done> MercsStartOpenAsync(PathParams parameters, CancellationToken cancellationToken) => parameters switch
+    {
+        (Path: var path) => OnMercsPage<StartViewModel>(vm =>
+            EditorHost.Run(vm.OpenCommand, RowIds.Pick(vm.Campaigns.SelectMany(c => c.Saves), s => s.Path == path))),
+    };
 
-    [HostMethod(Mw5SaveEditorMethodNames.MercsStartRescan)]
-    public Task StartRescan() => On<StartViewModel>(vm => EditorHost.Run(vm.RescanCommand));
+    public Task<Done> MercsStartRescanAsync(NoParams parameters, CancellationToken cancellationToken) =>
+        OnMercsPage<StartViewModel>(vm => EditorHost.Run(vm.RescanCommand));
 
-    [HostMethod(Mw5SaveEditorMethodNames.MercsSettingsEdit)]
-    public Task SettingsEdit(bool? addonsOff = null, string? gameFolder = null) => On<SettingsViewModel>(vm =>
+    public Task<Done> MercsSettingsEditAsync(MercsSettingsEditParams parameters, CancellationToken cancellationToken) => parameters switch
+    {
+        (AddonsOff: var addonsOff, GameFolder: var gameFolder) => MercsSettingsEdit(addonsOff, gameFolder),
+    };
+
+    private Task<Done> MercsSettingsEdit(bool? addonsOff, string? gameFolder) => OnMercsPage<SettingsViewModel>(vm =>
     {
         EditorHost.CheckFolder(gameFolder is null ? null : SettingsViewModel.GameFolderProblem(gameFolder), "gameFolder");
         if (addonsOff is { } newAddonsOff)
@@ -49,8 +62,12 @@ public sealed class MercsMethods(EditorHost editor)
         }
     });
 
-    [HostMethod(Mw5SaveEditorMethodNames.MercsSettingsSetAddon)]
-    public Task SettingsSetAddon(string name, bool on) => On<SettingsViewModel>(vm =>
+    public Task<Done> MercsSettingsSetAddonAsync(MercsSettingsSetAddonParams parameters, CancellationToken cancellationToken) => parameters switch
+    {
+        (Name: var name, On: var on) => MercsSettingsSetAddon(name, on),
+    };
+
+    private Task<Done> MercsSettingsSetAddon(string name, bool on) => OnMercsPage<SettingsViewModel>(vm =>
     {
         var addon = RowIds.Pick(vm.Addons, a => a.Name == name);
         if (!addon.CanToggle)
@@ -61,24 +78,23 @@ public sealed class MercsMethods(EditorHost editor)
         addon.IsOn = on;
     });
 
-    [HostMethod(Mw5SaveEditorMethodNames.MercsSettingsOpenAddonsFolder)]
-    public Task SettingsOpenAddonsFolder() => On<SettingsViewModel>(vm => EditorHost.Run(vm.OpenAddonsFolderCommand));
+    public Task<Done> MercsSettingsOpenAddonsFolderAsync(NoParams parameters, CancellationToken cancellationToken) =>
+        OnMercsPage<SettingsViewModel>(vm => EditorHost.Run(vm.OpenAddonsFolderCommand));
 
-    [HostMethod(Mw5SaveEditorMethodNames.MercsSettingsBrowseGameFolder)]
-    public Task SettingsBrowseGameFolder() => On<SettingsViewModel>(vm => EditorHost.Run(vm.BrowseGameFolderCommand));
+    public Task<Done> MercsSettingsBrowseGameFolderAsync(NoParams parameters, CancellationToken cancellationToken) =>
+        OnMercsPage<SettingsViewModel>(vm => EditorHost.Run(vm.BrowseGameFolderCommand));
 
-    [HostMethod(Mw5SaveEditorMethodNames.MercsSettingsRescanGame)]
-    public Task SettingsRescanGame() => On<SettingsViewModel>(vm =>
+    public Task<Done> MercsSettingsRescanGameAsync(NoParams parameters, CancellationToken cancellationToken) => OnMercsPage<SettingsViewModel>(vm =>
     {
         // A folder that was right when it was chosen may be gone by now.
         EditorHost.CheckFolder(SettingsViewModel.GameFolderProblem(vm.GameFolder), "gameFolder");
         EditorHost.Run(vm.RescanGameCommand);
     });
 
-    private Task Main(Action<MainViewModel> edit) => editor.Edit(shell => edit(shell.Mercs));
+    private Task<Done> OnMercs(Action<MainViewModel> edit) => editor.Edit(shell => edit(shell.Mercs));
 
     /// <summary>Runs on the page's view model, which exists on the wire only while its page is on screen.</summary>
-    private Task On<T>(Action<T> edit)
+    private Task<Done> OnMercsPage<T>(Action<T> edit)
         where T : class => editor.Edit(shell => edit(
             shell.Mercs.CurrentView as T ?? throw new HostMethodException(JsonRpcErrorCodes.NotFound, "That page isn't open.")));
 }

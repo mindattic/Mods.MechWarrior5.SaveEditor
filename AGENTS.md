@@ -14,6 +14,8 @@ context only:
     `src/MechWarrior5.SaveEditor.Presentation/Clans/` (no WPF).
   - Electron host: `src/MechWarrior5.SaveEditor.UiHost` serves the same view models over the Electron Bridge. A new
     command or page property needs its host method (`Methods/`) or slice field (`Slices/`) there too.
+    `Methods/EditorMethods` implements the generated interface, so the build fails while a method or parameter differs
+    from the contract; take parameters apart with the `switch` that names each field (M5SE-T294).
     Add it to `contract/mw5saveeditor.contract.ts` first and run `npm install && npm run build` in `contract/`, which
     typechecks it and regenerates the C# records and names in `contract/Generated/` that both folders use.
   - Electron app: `src/MechWarrior5.SaveEditor.Electron`. Run `npm install` and `npm run build` (typecheck and bundle) there;
