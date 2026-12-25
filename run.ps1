@@ -96,12 +96,17 @@ function Find-DeployLib {
 }
 
 . (Find-DeployLib)
-# An install from before the Electron app has only the WPF exe: Run opens that and says so. A Redeploy installs the
-# Electron app, so it isn't checked then. (Inside an if, so tools that read the override block don't see it.)
-$installed = Get-DeployTarget -RepoName (Split-Path -Leaf $PSScriptRoot) -AppsRoot $DeployLibAppsRoot
-if (-not $Redeploy -and -not (Test-Path -LiteralPath (Join-Path $installed $Override.ReleaseExe))) {
-    Write-Host '  The Electron app is not installed yet: Run opens the WPF editor. Redeploy installs it.' -ForegroundColor Yellow
-    $Override.ReleaseExe = $Override.Exe
+# An install from before the Electron app has only the WPF exe: Run opens that and says so. Decided when Run looks for
+# the exe, so a Redeploy picked from the menu (21) is already in place by then.
+$findAppExe = ${function:Find-AppExe}
+function Find-AppExe {
+    param([Parameter(Mandatory)][string]$Folder, [string]$RepoName, [hashtable]$Plan, [string]$Name)
+    $exe = & $findAppExe @PSBoundParameters
+    if (-not $exe -and $Name -eq $Override.ReleaseExe) {
+        $exe = & $findAppExe -Folder $Folder -Name $Override.Exe
+        if ($exe) { Write-Host '  The Electron app is not installed yet: opening the WPF editor. Redeploy installs it.' -ForegroundColor Yellow }
+    }
+    $exe
 }
 Invoke-AppRun -Repo $PSScriptRoot -Redeploy:$Redeploy -RunDebug:$RunDebug -RunRelease:$RunRelease -RunTour:$RunTour -DryRun:$DryRun `
     -AppArgs $AppArgs -Override $Override
