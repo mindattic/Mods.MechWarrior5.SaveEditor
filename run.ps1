@@ -33,6 +33,10 @@
     -Launch opens the editor afterwards, -LauncherOnly only rewrites the install folder's run.bat and the Desktop and
     Start-menu shortcuts.
 
+    Run (and the Desktop and Start-menu shortcuts' [1]) opens the Electron app, or the WPF editor while the Electron app
+    isn't installed (M5SE-T280). The WPF editor stays installed: MW5SaveEditor.exe in the install folder, or W in the
+    shortcuts' menu.
+
 .EXAMPLE
     .\run.ps1                    the menu
     .\run.ps1 -Redeploy -RunDebug --level 3     (a pass-through spelled like a common parameter, e.g. --verbose,
@@ -60,6 +64,8 @@ $ErrorActionPreference = 'Stop'
 # The override block: every key is optional; delete what you don't need. See deploy-lib.ps1's header for each key.
 $Override = @{
     Exe  = 'MW5SaveEditor.exe'
+    # What Run and the MindAttic Apps shortcut open (M5SE-T280); Exe is the fallback while it isn't installed.
+    ReleaseExe = 'Electron\MechWarrior5.SaveEditor.Electron.exe'
     Keep = @('settings.json', 'run.bat', 'Electron\resources\backend\settings.json')
     Plan = @{ Kind = 'outscript'; Script = "$PSScriptRoot\tools\deploy.ps1"; Param = 'Out' }
 }
@@ -90,5 +96,12 @@ function Find-DeployLib {
 }
 
 . (Find-DeployLib)
+# An install from before the Electron app has only the WPF exe: Run opens that and says so. A Redeploy installs the
+# Electron app, so it isn't checked then. (Inside an if, so tools that read the override block don't see it.)
+$installed = Get-DeployTarget -RepoName (Split-Path -Leaf $PSScriptRoot) -AppsRoot $DeployLibAppsRoot
+if (-not $Redeploy -and -not (Test-Path -LiteralPath (Join-Path $installed $Override.ReleaseExe))) {
+    Write-Host '  The Electron app is not installed yet: Run opens the WPF editor. Redeploy installs it.' -ForegroundColor Yellow
+    $Override.ReleaseExe = $Override.Exe
+}
 Invoke-AppRun -Repo $PSScriptRoot -Redeploy:$Redeploy -RunDebug:$RunDebug -RunRelease:$RunRelease -RunTour:$RunTour -DryRun:$DryRun `
     -AppArgs $AppArgs -Override $Override

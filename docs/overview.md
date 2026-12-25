@@ -154,6 +154,12 @@ dotnet build MechWarrior5.SaveEditor.sln -c Release
 dotnet run --project src/MechWarrior5.SaveEditor.App
 ```
 
+`dotnet run` above starts the WPF editor. A local install from the repo (`run.ps1`, needs Node.js too) puts both apps in the
+Release folder, and there the Electron app is the default: `run.ps1`'s Run and the Desktop and Start-menu shortcuts'
+`[1] Run` open `Electron\MechWarrior5.SaveEditor.Electron.exe`, or the WPF editor while the Electron app isn't
+installed. The WPF editor stays installed: run `MW5SaveEditor.exe` in the install folder, or pick `W` in the shortcuts'
+menu. The two apps keep separate settings. The NexusMods and GitHub download is still the WPF editor.
+
 | Project | What it is |
 | --- | --- |
 | `shared/src/MechWarrior5.Shared` | Lossless Unreal save engine: UE4 tagged properties (Mercs), and UE 5.4 type-name tags plus the `!GZIP` chunk archive and GVAS (Clans) |
@@ -163,7 +169,7 @@ dotnet run --project src/MechWarrior5.SaveEditor.App
 | `src/MechWarrior5.Clans.SaveEditor.Core` | MW5 Clans save model: inventory actors, mechs, progress, load-menu index |
 | `src/MechWarrior5.SaveEditor.Presentation` | UI strings in six languages and view models (shell, Start, Settings, Company, Mechs, Mech Lab, Inventory, Pilots, Factions; `Clans/`), no WPF |
 | `src/MechWarrior5.SaveEditor.UiHost` | Headless host of the same view models for the Electron app: state slices, host methods and dialogs over MindAttic.Components.Electron.Host |
-| `src/MechWarrior5.SaveEditor.Electron` | The Electron app on the MindAttic kit (`kit/*.tgz`), in progress: starts the UiHost and shows both games' title bar, themes, sidebars and every page of both games (the Mech Lab included) |
+| `src/MechWarrior5.SaveEditor.Electron` | The Electron app on the MindAttic kit (`kit/*.tgz`), the local install's default ([parity record](ELECTRON_PARITY.md)): starts the UiHost and shows both games' title bar, themes, sidebars and every page of both games (the Mech Lab included) |
 | `src/MechWarrior5.SaveEditor.App` | The WPF/MVVM app (`MW5SaveEditor.exe`): one shell per game |
 | `tests/` | NUnit tests (real-save tests are `[Explicit]` and read copies from `MW5_SAVE_DIR`) |
 
