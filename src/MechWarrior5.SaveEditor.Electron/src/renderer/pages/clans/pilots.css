@@ -1,0 +1,99 @@
+/* The Clans pilots page, from ClansPilotsView.xaml: a card per pilot, two to a row, and the page scrolls. */
+
+.star-page {
+  height: auto;
+  padding-bottom: 28px;
+  container-type: inline-size;
+}
+.star-page > .hud-page__header {
+  margin-bottom: 4px;
+}
+.star-hint,
+.star-none {
+  flex: none;
+  margin: 0 0 14px;
+  color: var(--hud-text-muted);
+  font-size: 14px;
+}
+.star-none {
+  font-size: 16px;
+}
+.star-cards {
+  display: grid;
+  flex: none;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+}
+@container (min-width: 720px) {
+  .star-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.star-card {
+  padding: 18px;
+}
+.star-card > header {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.star-card > header > h2 {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 22px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.star-card > header > .hud-btn {
+  flex: none;
+}
+.star-xp {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  margin-bottom: 14px;
+}
+.star-xp > .hud-label {
+  flex: 1;
+  min-width: 0;
+}
+.star-xp > .ma-field {
+  flex: none;
+  width: 130px;
+  margin-right: 4px;
+}
+.star-xp .ma-field > .hud-number {
+  text-align: right;
+}
+.star-xp > .hud-btn {
+  flex: none;
+}
+
+.star-skill {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, min(190px, 45%)) 28px;
+  column-gap: 12px;
+  align-items: center;
+}
+.star-skills {
+  margin: 4px 0 12px;
+  padding: 0;
+  list-style: none;
+}
+.star-skills > li {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--hud-line);
+}
+.star-skills b {
+  overflow: hidden;
+  font-size: 17px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.star-skills .hud-btn {
+  width: 28px;
+  height: 28px;
+}

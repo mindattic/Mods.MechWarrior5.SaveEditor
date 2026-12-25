@@ -769,6 +769,7 @@ public sealed record ClansPilotsSlice(
 public sealed record StackSlice(
     [property: JsonPropertyName("id")] string Id,
     [property: JsonPropertyName("label")] string Label,
+    [property: JsonPropertyName("asset")] string Asset,
     [property: JsonPropertyName("quantity")] long Quantity,
     [property: JsonPropertyName("isChecked")] bool IsChecked);
 

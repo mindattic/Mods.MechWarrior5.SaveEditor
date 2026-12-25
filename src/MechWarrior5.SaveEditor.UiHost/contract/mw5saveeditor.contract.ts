@@ -496,7 +496,11 @@ const clansInventory = t
   .object({
     filter: t.string(),
     checkedCount: t.integer(),
-    rows: t.array(t.object({ id: t.string(), label: t.string(), quantity: t.integer(), isChecked: t.boolean() }).named('StackSlice')),
+    rows: t.array(
+      t
+        .object({ id: t.string(), label: t.string(), asset: t.string(), quantity: t.integer(), isChecked: t.boolean() })
+        .named('StackSlice'),
+    ),
     catalog: choices,
     itemToAdd: text(),
     addCount: t.integer(),

@@ -1,10 +1,9 @@
-import { Button, cx, Range, TextArea, Textbox } from "@mindattic/electron-react";
+import { Button, cx, TextArea, Textbox } from "@mindattic/electron-react";
 import type { StateOf } from "@mindattic/electron-bridge/contract";
-import { useState } from "react";
 import type contract from "../../../../contract";
 import { host, useHostCommand } from "../../host";
 import { CheckList } from "../../hud/CheckList";
-import { HudCombo, HudNumber, type Choice } from "../../hud/fields";
+import { HudCombo, HudNumber, HudSlider, type Choice } from "../../hud/fields";
 import { PageHeader } from "../../hud/PageHeader";
 import { useLoc } from "../../loc";
 import { useFolderBox } from "../useFolderBox";
@@ -325,11 +324,12 @@ function Skills({ pilot }: PartProps) {
           <li key={index} className="pilots-skill">
             <b className={cx(!hasCap && "pilots-skill__parent")}>{name}</b>
             {hasCap ? (
-              <CapSlider
+              <HudSlider
                 id={`EditCap-${String(index)}`}
                 label={`${name} ${pilot.capHeader}`}
-                cap={cap}
-                ceiling={capCeiling}
+                value={cap}
+                // The active limit, or a higher cap the save already has, which showing it must not lower.
+                max={capCeiling}
                 onCommit={(to) => editSkill({ index, cap: to })}
               />
             ) : (
@@ -344,44 +344,6 @@ function Skills({ pilot }: PartProps) {
           </li>
         ))}
       </ul>
-    </div>
-  );
-}
-
-interface CapSliderProps {
-  readonly id: string;
-  readonly label: string;
-  readonly cap: number;
-  /** The active limit, or a higher cap the save already has, which showing it must not lower. */
-  readonly ceiling: number;
-  readonly onCommit: (cap: number) => Promise<unknown>;
-}
-
-/** Sends the cap once the slider is let go, not every one it passes. */
-function CapSlider({ id, label, cap, ceiling, onCommit }: CapSliderProps) {
-  const [draft, setDraft] = useState<number>();
-  const shown = draft ?? cap;
-  const commit = () => {
-    if (draft === undefined) return;
-    if (draft === cap) setDraft(undefined);
-    else
-      void onCommit(draft).then(() => {
-        setDraft((now) => (now === draft ? undefined : now));
-      });
-  };
-  return (
-    <div className="pilots-cap">
-      <Range
-        id={id}
-        aria-label={label}
-        max={ceiling}
-        value={shown}
-        onValueChange={setDraft}
-        onPointerUp={commit}
-        onKeyUp={commit}
-        onBlur={commit}
-      />
-      <output htmlFor={id}>{shown}</output>
     </div>
   );
 }

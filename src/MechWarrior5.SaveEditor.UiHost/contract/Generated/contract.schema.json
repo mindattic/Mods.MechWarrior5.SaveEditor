@@ -5232,6 +5232,9 @@
                   "label": {
                     "type": "string"
                   },
+                  "asset": {
+                    "type": "string"
+                  },
                   "quantity": {
                     "type": "integer"
                   },
@@ -5242,6 +5245,7 @@
                 "required": [
                   "id",
                   "label",
+                  "asset",
                   "quantity",
                   "isChecked"
                 ],

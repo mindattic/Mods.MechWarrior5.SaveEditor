@@ -239,6 +239,25 @@
 .ma-field > .hud-number {
   text-align: center;
 }
+/* A slider and its number (HudSlider). */
+.hud-slider {
+  display: flex;
+  align-items: center;
+}
+.hud-slider > .ma-range {
+  flex: 1;
+  min-width: 0;
+}
+.hud-slider .ma-range__input {
+  width: 0;
+}
+.hud-slider > output {
+  width: 28px;
+  color: var(--hud-accent-hot);
+  font-size: 19px;
+  font-weight: 700;
+  text-align: right;
+}
 :root[data-game] .ma-select {
   font-weight: 600;
 }

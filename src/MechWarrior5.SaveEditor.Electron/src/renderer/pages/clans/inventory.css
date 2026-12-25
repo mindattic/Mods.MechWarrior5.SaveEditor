@@ -1,0 +1,37 @@
+/* The Clans inventory page, from ClansInventoryView.xaml; what it shares with the Mercenaries one is in mercs/inventory.css. */
+
+.stock-columns--clans {
+  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+}
+.stock-search {
+  flex: none;
+  padding: 10px 18px 6px;
+}
+.stock-star .stock-row {
+  grid-template-columns: minmax(0, 1fr) 100px;
+}
+
+.stock-order {
+  flex: 1;
+  min-height: 0;
+  padding: 0 18px 18px;
+  overflow-y: auto;
+}
+.stock-order h2 {
+  font-size: 19px;
+}
+.stock-order .hud-label {
+  display: block;
+  margin: 12px 0 4px;
+}
+.stock-order__count {
+  width: 100px;
+}
+.stock-order > .hud-btn {
+  margin-top: 14px;
+}
+.stock-order p {
+  margin: 14px 0 0;
+  color: var(--hud-text-muted);
+  font-size: 14px;
+}

@@ -61,7 +61,7 @@ through one interface styled after the games' own HUDs.
   `CheckList` (the pilots page ticks pilots for batch edits, which WPF doesn't; the mechs and inventory pages' view models untick what a filter hides),
   `useTopModal` (a modal opened over another makes the one below inert, or their focus traps would fight),
   `MechArt` with its lightbox, the fields (`HudNumber` refuses anything but a whole number, as WPF does; the view
-  model limits it) and the button variants. The UiHost refuses a settings folder
+  model limits it; `HudSlider` sends its number once let go) and the button variants. The UiHost refuses a settings folder
   that is missing or isn't the game's (`SaveFolderProblem`, `GameFolderProblem`) before it is remembered. The close guard (`shell/exitCheck.ts`,
   `src/main/closeGuard.ts`) asks about unsaved changes before the window closes, and warns when the UiHost doesn't answer. The
   only web address it opens is `https://www.sarna.net` (`externalLinks` in `src/main/index.ts`, `hud/sarna.ts`). The

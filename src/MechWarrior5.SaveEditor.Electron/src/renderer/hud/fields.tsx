@@ -1,5 +1,6 @@
 import {
   cx,
+  Range,
   Select,
   TabStrip,
   Textbox,
@@ -7,7 +8,7 @@ import {
   type TabStripProps,
   type TextboxProps,
 } from "@mindattic/electron-react";
-import { useEffect, useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { refuseEdit } from "../host";
 import { useLoc } from "../loc";
 import { useFolderBox } from "../pages/useFolderBox";
@@ -62,6 +63,47 @@ export function HudNumber({ id, value, onCommit, long = false, className, ...pro
       {...props}
       {...box.props}
     />
+  );
+}
+
+export interface HudSliderProps {
+  readonly id: string;
+  /** The slider's accessible name. */
+  readonly label: string;
+  readonly value: number;
+  /** Default 0. */
+  readonly min?: number;
+  readonly max: number;
+  readonly onCommit: (value: number) => Promise<unknown>;
+}
+
+/** A slider with its number beside it. It sends the number once it is let go, not every one it passes. */
+export function HudSlider({ id, label, value, min, max, onCommit }: HudSliderProps) {
+  const [draft, setDraft] = useState<number>();
+  const shown = draft ?? value;
+  const commit = () => {
+    if (draft === undefined) return;
+    if (draft === value) setDraft(undefined);
+    else
+      void onCommit(draft).then(() => {
+        setDraft((now) => (now === draft ? undefined : now));
+      });
+  };
+  return (
+    <div className="hud-slider">
+      <Range
+        id={id}
+        aria-label={label}
+        min={min}
+        max={max}
+        value={shown}
+        onValueChange={setDraft}
+        onPointerUp={commit}
+        onKeyUp={commit}
+        onBlur={commit}
+      />
+      <output htmlFor={id}>{shown}</output>
+    </div>
   );
 }
 

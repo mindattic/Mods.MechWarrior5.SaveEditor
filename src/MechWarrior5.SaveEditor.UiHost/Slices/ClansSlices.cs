@@ -43,7 +43,7 @@ public static class ClansSlices
         ClansPilot.MaxRank);
 
     private static ClansInventorySlice Of(InventoryViewModel vm) => new(
-        vm.Filter, vm.CheckedCount, [.. vm.View.Select(r => new StackSlice(RowIds.Of(r), r.Label, r.Quantity, r.IsChecked))],
+        vm.Filter, vm.CheckedCount, [.. vm.View.Select(r => new StackSlice(RowIds.Of(r), r.Label, r.Asset, r.Quantity, r.IsChecked))],
         [.. vm.Catalog.Select(i => new Choice(i.Asset, i.Label, null))], vm.ItemToAdd?.Asset, vm.AddCount);
 
     private static ProgressSlice Of(ProgressViewModel vm) =>

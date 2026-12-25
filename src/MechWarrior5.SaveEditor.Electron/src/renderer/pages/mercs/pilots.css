@@ -201,22 +201,6 @@
 .pilots-skill__parent {
   color: var(--hud-accent);
 }
-.pilots-cap {
-  display: flex;
-  align-items: center;
+.pilots-skill > .hud-slider {
   margin-right: 16px;
-}
-.pilots-cap > .ma-range {
-  flex: 1;
-  min-width: 0;
-}
-.pilots-cap .ma-range__input {
-  width: 0;
-}
-.pilots-cap > output {
-  width: 28px;
-  color: var(--hud-accent-hot);
-  font-size: 19px;
-  font-weight: 700;
-  text-align: right;
 }
