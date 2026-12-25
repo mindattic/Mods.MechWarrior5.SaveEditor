@@ -1,0 +1,84 @@
+/* The Clans resources page, from ClansResourcesView.xaml: two panels side by side, then two as wide as the page whose
+   rows line up with them. The page scrolls. */
+
+.res-page {
+  height: auto;
+  container-type: inline-size;
+}
+.res-honor {
+  align-self: center;
+  color: var(--hud-accent-hot);
+}
+.res-panels {
+  display: grid;
+  flex: none;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+}
+.res-panels > .hud-panel {
+  padding: 14px 18px;
+}
+.res-panels h2 {
+  margin-bottom: 12px;
+  font-size: 19px;
+}
+.res-panels h2:has(+ p) {
+  margin-bottom: 4px;
+}
+.res-panels p {
+  margin: 0 0 12px;
+  color: var(--hud-text-muted);
+  font-size: 14px;
+}
+
+.res-amounts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  /* The gap between the panels and the padding on both sides of it. */
+  column-gap: 54px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.res-amounts > li {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.res-name {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.res-name > label {
+  font-size: 18px;
+  font-weight: 700;
+}
+.res-name > div {
+  color: var(--hud-text-muted);
+  font-size: 14px;
+}
+.res-amounts .ma-field {
+  flex: none;
+  width: 150px;
+  margin-right: 4px;
+}
+.res-amounts .ma-field > .hud-number {
+  text-align: right;
+}
+.res-amounts .hud-btn {
+  --ma-btn-pad-x: 8px;
+
+  flex: none;
+}
+
+@container (min-width: 980px) {
+  .res-panels,
+  .res-wide > .res-amounts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .res-wide {
+    grid-column: 1 / -1;
+  }
+}

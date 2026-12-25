@@ -1,0 +1,42 @@
+/* The Clans progress page, from ClansProgressView.xaml: the readouts, then two lists as tall as the longer one, which
+   scroll once they reach the bottom of the page. */
+
+.progress-readouts {
+  display: grid;
+  flex: none;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0 0 18px;
+  padding: 14px 18px;
+}
+.progress-readouts dd {
+  margin: 0;
+}
+
+.progress-columns {
+  display: grid;
+  flex: 0 1 auto;
+  grid-template-rows: minmax(0, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  min-height: 0;
+}
+/* The bottom margin keeps the last row clear of the cut corner. */
+.progress-list {
+  flex: 1;
+  min-height: 0;
+  margin: 8px 4px 14px 8px;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+.progress-list > li {
+  margin-bottom: 2px;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--hud-line);
+  background: var(--hud-panel);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.progress-list > li:hover {
+  background: var(--hud-panel-raised);
+}

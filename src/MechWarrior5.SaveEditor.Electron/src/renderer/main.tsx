@@ -8,6 +8,8 @@ import "./shell/shell.css";
 import "./pages/start.css";
 import "./pages/settings.css";
 import "./pages/clans/pilots.css";
+import "./pages/clans/progress.css";
+import "./pages/clans/resources.css";
 import "./pages/mercs/company.css";
 import "./pages/mercs/factions.css";
 import "./pages/mercs/inventory.css";
