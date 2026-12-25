@@ -10,6 +10,8 @@
   does) and opens nothing; [3] Exit (Q or X too); 21 = Redeploy, then Run (-Launch). This script itself never prompts, so agents and /release can run
   it unattended.
   settings.json beside the installed exe is kept across deploys.
+  The Electron app and its UiHost (tools\publish-electron.ps1, M5SE-T275; needs Node.js) are installed in the Electron
+  folder beside the exe. The UiHost has its own Addons and settings.json in Electron\resources\backend, kept the same way.
   The repo's run.ps1 is the shared run menu (MAT-T715): its Redeploy runs this script with -Out, and its -Launch,
   -Force, -Republish and -LauncherOnly switches run this script as below.
 .PARAMETER Force
@@ -165,7 +167,8 @@ $buildInputs = 'src', 'shared', 'assets', 'addons', 'Directory.Build.props', 'gl
 $buildKey = ($buildInputs | ForEach-Object { "$_=$(Invoke-Git rev-parse --verify --quiet "${commit}:$_")" }) -join ';'
 $stamp = Join-Path $dest 'deployed-build.txt'
 $deployedKey = if (Test-Path $stamp) { (Get-Content $stamp -TotalCount 1) } else { $null }
-$stale = $Out -or $Force -or $Republish -or -not (Test-Path $exe) -or $deployedKey -ne $buildKey
+$stale = $Out -or $Force -or $Republish -or -not (Test-Path $exe) -or $deployedKey -ne $buildKey -or
+  -not (Test-Path (Join-Path $dest 'Electron\MechWarrior5.SaveEditor.Electron.exe'))
 
 $snapshot = $null
 try {
@@ -183,9 +186,13 @@ try {
       -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=false `
       -p:DebugType=None -p:GenerateDocumentationFile=false -o $staged --nologo -v quiet
     if ($LASTEXITCODE -ne 0) { throw "dotnet publish failed ($LASTEXITCODE)" }
+    # The Electron app and its UiHost go in Electron beside it; built here too, so nothing is installed unless both build.
+    & (Join-Path $PSScriptRoot 'publish-electron.ps1') -Source $snapshot -Out (Join-Path $staged 'Electron')
 
     # Ask an open editor to close the normal way, so it can offer to save unsaved edits; never force-kill it.
-    $running = @(Get-Process $exeName -ErrorAction SilentlyContinue | Where-Object { $_.Path -and $_.Path -ieq $exe })
+    $editors = $exe, (Join-Path $dest 'Electron\MechWarrior5.SaveEditor.Electron.exe'), (Join-Path $dest 'Electron\resources\backend\MechWarrior5.SaveEditor.UiHost.exe')
+    $running = @(Get-Process $exeName, 'MechWarrior5.SaveEditor.Electron', 'MechWarrior5.SaveEditor.UiHost' -ErrorAction SilentlyContinue |
+        Where-Object { $_.Path -and $editors -contains $_.Path })
     foreach ($p in $running) { $null = $p.CloseMainWindow() }
     foreach ($p in $running) {
       if (-not $p.WaitForExit(120000)) { throw "$title is still open (it may be asking about unsaved changes). Close it, then run this again." }

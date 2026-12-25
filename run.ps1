@@ -27,7 +27,8 @@
     The repo's own differences go in the override block below (or in .agent\run.json; this block's keys win).
 
     MW5 Save Editor's Redeploy is tools\deploy.ps1 -Out: it builds the latest checked-in main (not the working tree)
-    in a temporary worktree, with the add-on packs, and asks an open editor to close first. The script's own switches
+    in a temporary worktree, with the add-on packs, and asks an open editor to close first. It also builds the Electron
+    app and its UiHost into the Electron folder beside the WPF exe (M5SE-T275). The script's own switches
     still work here and run it directly (MAT-T715): -Republish (or -Force) installs even when nothing changed,
     -Launch opens the editor afterwards, -LauncherOnly only rewrites the install folder's run.bat and the Desktop and
     Start-menu shortcuts.
@@ -59,7 +60,7 @@ $ErrorActionPreference = 'Stop'
 # The override block: every key is optional; delete what you don't need. See deploy-lib.ps1's header for each key.
 $Override = @{
     Exe  = 'MW5SaveEditor.exe'
-    Keep = @('settings.json', 'run.bat')
+    Keep = @('settings.json', 'run.bat', 'Electron\resources\backend\settings.json')
     Plan = @{ Kind = 'outscript'; Script = "$PSScriptRoot\tools\deploy.ps1"; Param = 'Out' }
 }
 
