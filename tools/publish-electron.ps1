@@ -19,6 +19,8 @@ $Source = (Resolve-Path -LiteralPath $Source).Path.TrimEnd('\')
 $Out = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($Out)
 $app = Join-Path $Source 'src\MechWarrior5.SaveEditor.Electron'
 $uiHost = Join-Path $Source '.uihost'
+# Checked up front: under Continue below, a missing command would leave the last exit code at 0.
+if (-not (Get-Command npm.cmd, npx.cmd -ErrorAction SilentlyContinue | Select-Object -Skip 1)) { throw 'Node.js (npm and npx on PATH) is needed to build the Electron app.' }
 
 dotnet publish (Join-Path $Source 'src\MechWarrior5.SaveEditor.UiHost\MechWarrior5.SaveEditor.UiHost.csproj') -c Release -r win-x64 --self-contained true `
     -p:DebugType=None -o $uiHost --nologo -v quiet
