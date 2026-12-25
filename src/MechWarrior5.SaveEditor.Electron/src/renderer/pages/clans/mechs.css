@@ -1,0 +1,76 @@
+/* The Clans mechs page, from ClansMechsView.xaml; what its rows share with the Mercenaries one is in mercs/mechs.css. */
+
+.star-mechs-summary {
+  flex: none;
+  margin-bottom: 6px;
+}
+.star-mechs-panel {
+  flex: 1;
+}
+.star-mechs-search {
+  flex: none;
+  padding: 0 18px 8px 10px;
+}
+.star-mechs .mechs-row {
+  grid-template-columns: 120px minmax(0, 1fr) max-content;
+}
+.star-mechs .mechs-portrait {
+  height: 90px;
+}
+.star-mechs .mechs-names > b {
+  font-size: 19px;
+}
+.star-mechs .mechs-names > span {
+  font-size: 16px;
+}
+.star-mechs .mechs-names > .star-mechs-gear {
+  font-size: 14px;
+}
+
+.star-mechs-status {
+  display: grid;
+}
+.star-mechs-status > span {
+  grid-area: 1 / 1;
+}
+.star-mechs-ready {
+  color: var(--hud-ok);
+}
+.star-mechs-damaged {
+  color: var(--hud-danger);
+}
+.star-mechs-hidden {
+  visibility: hidden;
+}
+
+/* The links and the count on one line, the buttons under them. */
+.star-mechs-batch {
+  display: flex;
+  flex: 1 0 100%;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.star-mechs-pair {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  min-width: 0;
+}
+.star-mechs-pair > .hud-btn {
+  flex: none;
+}
+.star-mechs-copies {
+  flex: none;
+  width: 48px;
+}
+.star-mechs-copies > .hud-number {
+  text-align: center;
+}
+.star-mechs-rename {
+  flex: 0 1 440px;
+}
+.star-mechs-rename > .ma-field {
+  flex: 1;
+  min-width: 0;
+}

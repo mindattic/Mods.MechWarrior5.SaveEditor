@@ -1,5 +1,7 @@
 import { Button, Textbox } from "@mindattic/electron-react";
+import { useEffect } from "react";
 import { host, useHostCommand } from "../../host";
+import { forgetPictures } from "../../hud/MechArt";
 import { PageHeader } from "../../hud/PageHeader";
 import { useLoc } from "../../loc";
 import { useFolderBox } from "../useFolderBox";
@@ -11,8 +13,12 @@ export function ClansSettingsPage() {
   const chooseOodle = useHostCommand("clans.settings.chooseOodle");
   const searchAgain = useHostCommand("clans.settings.searchAgain");
 
+  // Another Oodle DLL or a new search may find the game's own pictures where Mercenaries' ones stood in.
+  const artStatus = settings?.artStatus;
+  useEffect(forgetPictures, [artStatus]);
+
   if (!settings) return null;
-  const { saveFolder, folderExists, artStatus, compatibilitySummary, compatibility, mods } = settings;
+  const { saveFolder, folderExists, compatibilitySummary, compatibility, mods } = settings;
 
   return (
     <div className="hud-page settings-page">

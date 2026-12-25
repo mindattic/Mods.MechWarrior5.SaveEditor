@@ -16,6 +16,7 @@ import "./pages/mercs/inventory.css";
 import "./pages/clans/inventory.css";
 import "./pages/mercs/lab.css";
 import "./pages/mercs/mechs.css";
+import "./pages/clans/mechs.css";
 import "./pages/mercs/pilots.css";
 import "./pages/mercs/traits.css";
 import { createBridge } from "@mindattic/electron-react";

@@ -54,6 +54,11 @@ export function useMechPicture(art: ArtRef | null): MechPicture {
   return { url: kept.get(key) ?? (loaded?.key === key ? loaded.url : undefined) };
 }
 
+/** Asks for every picture again: the Clans settings page may have found better ones than those kept. */
+export function forgetPictures(): void {
+  kept.clear();
+}
+
 function keep(key: string, url: string): string {
   const [oldest] = kept.keys();
   if (oldest !== undefined && kept.size >= KEEP) kept.delete(oldest);
